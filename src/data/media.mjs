@@ -58,6 +58,9 @@ export const MEDIA = [
   { file: 'assets/img/excursions/boat-cat-jacuzzi.webp', credit: owner, shows: { en: 'The jacuzzi on the deck of a catamaran', es: 'El jacuzzi en la cubierta de un catamarán' } },
   { file: 'assets/img/pages/excursions.webp', credit: owner, shows: SHOWS.puntaRusia },
 
+  // Brand (the logo the owner supplied)
+  { file: 'assets/img/logo.webp', credit: owner, shows: { en: 'Discover Sosúa logo: palm trees, the sun and the bay above the name', es: 'Logotipo de Discover Sosúa: palmeras, el sol y la bahía sobre el nombre' } },
+
   // Home
   { file: 'assets/img/hero-poster.webp', credit: owner, shows: SHOWS.aerial },
   { file: 'assets/img/snorkel.webp', credit: owner, shows: SHOWS.snorkel },

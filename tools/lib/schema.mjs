@@ -10,7 +10,7 @@
 import { absoluteUrl } from './seo.mjs';
 import { imageSize } from './image-size.mjs';
 import { checkedOn } from './freshness.mjs';
-import { BRAND, EMAIL, pagePath } from '../../src/site.mjs';
+import { BRAND, LOGO, EMAIL, pagePath } from '../../src/site.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
 import { t } from '../../src/text.mjs';
 import { media } from '../../src/data/media.mjs';
@@ -61,7 +61,8 @@ export function breadcrumbNode(pageId, lang) {
  * @returns {object} Organization.
  */
 export function organizationNode() {
-  return { '@type': 'Organization', '@id': ORGANIZATION_ID, name: BRAND, url: absoluteUrl('/'), email: EMAIL };
+  const logo = { '@type': 'ImageObject', url: absoluteUrl(`/${LOGO}`), ...imageSize(LOGO) };
+  return { '@type': 'Organization', '@id': ORGANIZATION_ID, name: BRAND, url: absoluteUrl('/'), email: EMAIL, logo };
 }
 
 /**

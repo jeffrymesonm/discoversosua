@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seoHeadTags, sitemapXml, jsonLdScript, absoluteUrl } from '../lib/seo.mjs';
-import { breadcrumbNode, websiteNode, restaurantListNode, excursionListNode, placeNode, webPageNode, venueListNode } from '../lib/schema.mjs';
+import { breadcrumbNode, organizationNode, websiteNode, restaurantListNode, excursionListNode, placeNode, webPageNode, venueListNode } from '../lib/schema.mjs';
 import { checkedOn } from '../lib/freshness.mjs';
 import { PAGES, LANGS, ORIGIN } from '../../src/site.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
@@ -72,6 +72,12 @@ test('breadcrumb and website nodes', () => {
   assert.equal(crumb['@type'], 'BreadcrumbList');
   assert.deepEqual(crumb.itemListElement.map((i) => i.item), [`${ORIGIN}/es/`, `${ORIGIN}/es/live-music/`]);
   assert.equal(websiteNode('en').name, 'Discover Sosúa');
+});
+
+test('the publisher has its logo, large enough for Google (112 px)', () => {
+  const { logo } = organizationNode();
+  assert.equal(logo.url, `${ORIGIN}/assets/img/logo.webp`);
+  assert.ok(logo.width >= 112 && logo.height >= 112);
 });
 
 test('restaurants are listed with their cuisine and point at their card', () => {

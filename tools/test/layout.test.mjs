@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PAGES, LANGS, EMAIL, SISTER, relativeHref } from '../../src/site.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { PAGES, LANGS, EMAIL, SISTER, relativeHref, rootPrefix } from '../../src/site.mjs';
 import { UI, ui } from '../../src/i18n/ui.mjs';
 import { bookingSoon, formatUsd, img, pageHero } from '../../src/components.mjs';
 import { renderDocument } from '../../src/layout.mjs';
-import { imageSize } from '../lib/image-size.mjs';
+import { ROOT, imageSize } from '../lib/image-size.mjs';
 
 const doc = (pageId, lang) => renderDocument({ pageId, lang, title: 'T', description: 'D', main: '<main id="main"><h1>X</h1></main>', jsonLd: [], scripts: [] });
 
@@ -50,6 +52,31 @@ test('the language switch leads to the same page in the other language', () => {
   for (const p of PAGES) for (const lang of LANGS) {
     const other = lang === 'en' ? 'es' : 'en';
     assert.ok(doc(p.id, lang).includes(`href="${relativeHref(p.id, lang, p.id, other)}" hreflang="${other}"`), `${p.id}/${lang}`);
+  }
+});
+
+test('every page links the icons at the site root, at an address that never changes', () => {
+  for (const p of PAGES) for (const lang of LANGS) {
+    const icons = [...doc(p.id, lang).matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(icons, ['favicon.ico', 'favicon.svg', 'favicon-96x96.png', 'apple-touch-icon.png'].map((f) => rootPrefix(p.id, lang) + f), `${p.id}/${lang}`);
+  }
+});
+
+test('the icon files have the sizes their links announce, with 48 px for Google', () => {
+  const bytes = (file) => fs.readFileSync(path.join(ROOT, file));
+  const ico = bytes('favicon.ico');
+  assert.deepEqual(Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + 16 * i]), [16, 32, 48]);
+  const pngSize = (file) => [bytes(file).readUInt32BE(16), bytes(file).readUInt32BE(20)];
+  assert.deepEqual(pngSize('favicon-96x96.png'), [96, 96]);
+  assert.deepEqual(pngSize('apple-touch-icon.png'), [180, 180]);
+  assert.match(bytes('favicon.svg').toString('utf8'), /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 96 96">/);
+});
+
+test('the bar shows the logo, and its link names the brand', () => {
+  for (const p of PAGES) for (const lang of LANGS) {
+    const link = doc(p.id, lang).match(/<a class="site-nav__logo"[^>]*>.*?<\/a>/)[0];
+    assert.ok(link.includes(`aria-label="${ui('nav.homeLabel', lang)}"`), `${p.id}/${lang}`);
+    assert.ok(link.includes(`src="${rootPrefix(p.id, lang)}assets/img/logo.webp"`), `${p.id}/${lang}`);
   }
 });
 

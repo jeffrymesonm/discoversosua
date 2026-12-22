@@ -9,7 +9,7 @@ import { esc, attr } from '../tools/lib/html.mjs';
 import { seoHeadTags, jsonLdScript, absoluteUrl } from '../tools/lib/seo.mjs';
 import { graph, webPageNode, breadcrumbNode } from '../tools/lib/schema.mjs';
 import { imageSize } from '../tools/lib/image-size.mjs';
-import { BRAND, EMAIL, SISTER, PAGES, LANGS, relativeHref, rootPrefix } from './site.mjs';
+import { BRAND, LOGO, EMAIL, SISTER, PAGES, LANGS, relativeHref, rootPrefix } from './site.mjs';
 import { ui } from './i18n/ui.mjs';
 import { t } from './text.mjs';
 import { media } from './data/media.mjs';
@@ -17,8 +17,26 @@ import { media } from './data/media.mjs';
 /** Scripts every page loads, in order; a page's own scripts go before "menu". */
 const COMMON_SCRIPTS = { before: ['fit-text', 'words'], after: ['menu', 'scroll-effects', 'reveal', 'footer-year'] };
 
-/** Mark for the browser tab: turquoise disc with a cream diving mask. */
-const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230b6b74'/%3E%3Cpath d='M9 10h14a3.5 3.5 0 0 1 3.5 3.5v3.5a5 5 0 0 1-5 5c-3.2 0-3-4.2-5.5-4.2s-2.3 4.2-5.5 4.2a5 5 0 0 1-5-5v-3.5a3.5 3.5 0 0 1 3.5-3.5z' fill='%23f5f0e8'/%3E%3C/svg%3E";
+/**
+ * The icon files at the site root: the tab, bookmarks and Google's results show them. Search engines
+ * ask for an address that does not change, so they are linked without a content version.
+ */
+const ICONS = [
+  { rel: 'icon', file: 'favicon.ico', attrs: 'sizes="48x48"' },
+  { rel: 'icon', file: 'favicon.svg', attrs: 'type="image/svg+xml" sizes="any"' },
+  { rel: 'icon', file: 'favicon-96x96.png', attrs: 'type="image/png" sizes="96x96"' },
+  { rel: 'apple-touch-icon', file: 'apple-touch-icon.png', attrs: 'sizes="180x180"' },
+];
+
+/**
+ * The logo image. It has no alt text of its own: the link around it names the brand.
+ * @param {string} prefix - Path back to the site root.
+ * @returns {string} The tag.
+ */
+function logo(prefix) {
+  const { width, height } = imageSize(LOGO);
+  return `<img class="site-nav__logo-img" src="${attr(prefix + LOGO)}" width="${width}" height="${height}" alt="" decoding="async">`;
+}
 
 /**
  * Before first paint: flags JavaScript (the CSS hides what the scripts animate in) and shows the
@@ -73,7 +91,7 @@ function header(pageId, lang) {
   }).join('\n        ');
   return `<header class="site-nav" data-menu-root>
     <div class="site-nav__bar container">
-      <a class="site-nav__logo" href="${href('home')}" aria-label="${attr(ui('nav.homeLabel', lang))}">${esc(BRAND)}</a>
+      <a class="site-nav__logo" href="${href('home')}" aria-label="${attr(ui('nav.homeLabel', lang))}">${logo(rootPrefix(pageId, lang))}</a>
       <div class="site-nav__actions">
         <div class="lang-switch card glass" role="group" aria-label="${attr(ui('nav.language', lang))}">
           ${langOptions(pageId, lang, 'short')}
@@ -159,7 +177,7 @@ export function renderDocument({ pageId, lang, title, description, main, jsonLd,
   <meta name="description" content="${attr(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#f5f0e8">
-  <link rel="icon" href="${FAVICON}">
+  ${ICONS.map(({ rel, file, attrs }) => `<link rel="${rel}" href="${prefix}${file}" ${attrs}>`).join('\n  ')}
   ${seoHeadTags({ pageId, lang })}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${attr(BRAND)}">
