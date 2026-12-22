@@ -7,6 +7,7 @@ import { formatUsd } from '../../src/format.mjs';
 import { RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { VENUES } from '../../src/data/music.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
+import { BUSES } from '../../src/data/buses.mjs';
 
 test('every question has both languages and its sources', () => {
   assert.deepEqual(checkEntries('faq', FAQS), []);
@@ -52,8 +53,29 @@ test('excursion answers carry every price of the data', () => {
   }
 });
 
-test('getting-around answers give no fares yet', () => {
-  for (const f of faqsOf('getting-around')) assert.doesNotMatch(`${f.answer.en} ${f.answer.es}`, /\$/, f.id);
+/** The answer of a question of getting around. */
+const ride = (id, lang) => faqsOf('getting-around').find((f) => f.id === id).answer[lang];
+
+test('an answer with an old fare gives its date and says that it may cost more today', () => {
+  for (const f of faqsOf('getting-around')) {
+    if (/2020/.test(f.answer.es)) assert.match(f.answer.es, /hoy puede costar más/, f.id);
+    if (/2020/.test(f.answer.en)) assert.match(f.answer.en, /may cost more today/, f.id);
+  }
+});
+
+test('the buses to Santo Domingo leave every 30 minutes, as the answer says', () => {
+  const [bus] = BUSES.destinations;
+  const at = bus.departures.map((row) => Number(row.slice(0, 2)) * 60 + Number(row.slice(3, 5)));
+  assert.ok(at.slice(1).every((time, i) => time - at[i] === 30));
+});
+
+test('getting around answers how much it costs, at what time it leaves and whether to book', () => {
+  assert.equal(ride('sosua-to-puerto-plata', 'es'), 'En carro público, por RD$100 por persona de día y RD$120 de noche (desde las 6:00 PM). En Sosúa se toma en la carretera principal, frente a la estación de gasolina Texaco. Precios navideños de la lista de los choferes, válidos del 9 de diciembre de 2026 al 1 de enero de 2027. También pasan guaguas, y con Caribe Tours cuesta RD$50.');
+  assert.match(ride('sosua-to-cabarete', 'es'), /junio de 2020.*RD\$30 por persona/);
+  assert.equal(ride('caribe-tours-santo-domingo', 'en'), 'Every 30 minutes from 4:50 AM to 6:20 PM, 28 departures a day to the 27 de Febrero terminal, for RD$600–650. The ones that leave at 50 minutes past the hour take the bypass and arrive about an hour sooner. Times from the Caribe Tours website, looked up on December 22, 2026.');
+  assert.match(ride('caribe-tours-santiago', 'es'), /^RD\$250 con Caribe Tours\..*Canabacoa \(28 salidas al día, de 4:50 AM a 6:20 PM\)/);
+  assert.match(ride('caribe-tours-book', 'es'), /^No hace falta reservar\..*15 minutos antes/);
+  assert.match(ride('car-to-airport', 'es'), /te dejan en el peaje.*RD\$60 por persona, de día y de noche/);
 });
 
 test('the questions every visitor asks before flying are answered, each on its page', () => {

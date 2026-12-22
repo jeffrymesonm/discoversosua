@@ -5,31 +5,10 @@
 import { esc, attr } from '../tools/lib/html.mjs';
 import { dateLine } from './components.mjs';
 import { BUSES } from './data/buses.mjs';
-import { formatDop, formatTime } from './format.mjs';
+import { busSummary, departuresOf } from './bus-summary.mjs';
+import { formatDop } from './format.mjs';
 import { ui } from './i18n/ui.mjs';
 import { t } from './text.mjs';
-
-/** The departures of a destination, ready to print. */
-const departuresOf = (destination) => destination.departures.map((row) => {
-  const [leaves, arrives, fare] = row.split(' ');
-  return { leaves: formatTime(leaves), arrives: formatTime(arrives), fare: Number(fare) };
-});
-
-/**
- * A destination in a few words.
- * @param {object} destination - One of BUSES.destinations.
- * @param {string} lang - Language code.
- * @returns {{fare: string, buses: string}} Its fare ("RD$600–650" when it depends on the bus) and how
- *   many buses there are and between what times.
- */
-export function busSummary(destination, lang) {
-  const rows = departuresOf(destination);
-  const fares = [...new Set(rows.map((r) => r.fare))].sort((a, b) => a - b);
-  return {
-    fare: fares.length > 1 ? `${formatDop(fares[0])}–${fares[fares.length - 1]}` : formatDop(fares[0]),
-    buses: ui('buses.summary', lang).replace('{n}', rows.length).replace('{first}', rows[0].leaves).replace('{last}', rows[rows.length - 1].leaves),
-  };
-}
 
 /** One destination, with its departures folded. */
 function destinationBlock(destination, lang) {

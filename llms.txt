@@ -18,7 +18,7 @@ Facts last checked: 2026-12-22
 - [Live music](https://discoversosua.com/live-music/): Where to hear live bands in Sosúa: Castaway’s and The Finish Line on Wednesday, the Hard Rock Cafe and Hotel Voramar on Friday, Smiley’s Bar on Saturday.
 - [Activities](https://discoversosua.com/activities/): What to do in Sosúa: swim at Playa Sosúa, watch the sunset at Playa Alicia, snorkel and dive on the reefs, visit the Jewish Museum or see whales in winter.
 - [Excursions](https://discoversosua.com/excursions/): Four excursions from Sosúa and what they cost: Puerto Plata with a guide, Cayo Arena by boat, horseback riding and a private catamaran from Sosúa beach.
-- [Getting around](https://discoversosua.com/getting-around/): How to move around Sosúa: the center on foot, guaguas, shared cars and motoconchos for short trips, taxis, and the Caribe Tours bus to Santo Domingo.
+- [Getting around](https://discoversosua.com/getting-around/): Guaguas and shared cars from Sosúa to Puerto Plata and Cabarete, with their routes and fares, and Caribe Tours times to Santiago and Santo Domingo.
 - [Tips](https://discoversosua.com/tips/): Before you visit Sosúa: the free e-ticket, the airport 15 to 20 minutes away, paying in pesos, plugs, the best months for diving, tap water and safety.
 - [Blog](https://discoversosua.com/blog/): Articles about Sosúa: its history and the Jewish settlers, its cheese, its two neighborhoods, its reefs, and how to get around and to Samaná.
 
@@ -218,11 +218,31 @@ Not in the center, which you can cover on foot. For longer trips there are guagu
 
 ### How do I get from Sosúa to Cabarete?
 
-By taxi in about 15 minutes, agreeing on the fare first, or in a guagua, the shared vans you wave down on the main road and pay in small bills.
+By taxi in about 15 minutes, agreeing on the fare first, or in a guagua, the shared vans you wave down on the main road and pay in small bills. The latest guagua fare list we have, from June 2020, says RD$30 per person; it may cost more today.
+
+### How do I get from Sosúa to Puerto Plata, and what does it cost?
+
+In a shared car (carro público), for RD$100 per person by day and RD$120 at night (from 6:00 PM). In Sosúa you catch it on the main road, in front of the Texaco gas station. Holiday fares from the drivers’ list, valid from December 9, 2026 to January 1, 2027. Guaguas go there too, and with Caribe Tours it is RD$50.
+
+### Do the shared cars from Sosúa go to Puerto Plata airport?
+
+Only to the entrance: they drop you at the toll booth and do not go up to the terminal. From Sosúa it is RD$60 per person, day or night. Holiday fares from the drivers’ list, valid from December 9, 2026 to January 1, 2027.
 
 ### Is there a bus from Sosúa to Santo Domingo?
 
 Yes, with Caribe Tours. Long-distance buses between Sosúa and Santo Domingo, by way of Puerto Plata and Santiago, in about 5 hours. The station is on the highway, a walk of 10 to 15 minutes from town. The air conditioning is strong, so bring something warm.
+
+### What time do Caribe Tours buses leave Sosúa for Santo Domingo?
+
+Every 30 minutes from 4:50 AM to 6:20 PM, 28 departures a day to the 27 de Febrero terminal, for RD$600–650. The ones that leave at 50 minutes past the hour take the bypass and arrive about an hour sooner. Times from the Caribe Tours website, looked up on December 22, 2026.
+
+### How much is the bus from Sosúa to Santiago?
+
+RD$250 with Caribe Tours. It has three stations there: Canabacoa (28 departures a day, from 4:50 AM to 6:20 PM), Las Colinas (14 departures a day, from 5:20 AM to 6:20 PM) and Los Jardines (14 departures a day, from 5:20 AM to 6:20 PM). Times from the Caribe Tours website, looked up on December 22, 2026.
+
+### Do I need to book the Caribe Tours bus in Sosúa?
+
+There is no need to book. Be at the terminal 15 minutes before the bus you want, buy the ticket at the office and get on.
 
 ### Do I have to fill in an e-ticket to visit Sosúa?
 
@@ -331,7 +351,7 @@ Dairy products are, according to the virtual museum of the settlers: the factory
 - [Música en vivo (español)](https://discoversosua.com/es/live-music/): Dónde escuchar bandas en vivo en Sosúa: Castaway’s y The Finish Line el miércoles, Hard Rock Cafe y Hotel Voramar el viernes, Smiley’s Bar el sábado.
 - [Actividades (español)](https://discoversosua.com/es/activities/): Qué hacer en Sosúa: bañarte en Playa Sosúa, ver el atardecer en Playa Alicia, snorkel y buceo en los arrecifes, el Museo Judío o las ballenas en invierno.
 - [Excursiones (español)](https://discoversosua.com/es/excursions/): Cuatro excursiones desde Sosúa y lo que cuestan: Puerto Plata con guía, Cayo Arena en barco, una cabalgata y un catamarán privado desde la playa de Sosúa.
-- [Transporte (español)](https://discoversosua.com/es/getting-around/): Cómo moverse por Sosúa: el centro a pie, guaguas, carros públicos y motoconchos para trayectos cortos, taxis y el autobús de Caribe Tours a Santo Domingo.
+- [Transporte (español)](https://discoversosua.com/es/getting-around/): Guaguas y carros públicos de Sosúa a Puerto Plata y Cabarete, con sus rutas y precios, y los horarios de Caribe Tours a Santiago y Santo Domingo.
 - [Consejos (español)](https://discoversosua.com/es/tips/): Antes de visitar Sosúa: el e-ticket gratis, el aeropuerto a entre 15 y 20 minutos, pagar en pesos, enchufes, los mejores meses para bucear, agua y seguridad.
 - [Blog (español)](https://discoversosua.com/es/blog/): Artículos sobre Sosúa: su historia y los colonos judíos, su queso, sus dos barrios, sus arrecifes, cómo moverte y cómo llegar a Samaná.
 - [La historia de Sosúa (español)](https://discoversosua.com/es/blog/historia-de-sosua/): Cómo un puerto bananero de la costa norte se convirtió en refugio de judíos que escaparon de la Europa nazi, y qué queda de esa historia en Sosúa.

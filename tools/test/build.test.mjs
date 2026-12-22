@@ -110,10 +110,10 @@ test('eat: five restaurants and the honest ranking line', () => {
   assert.ok(page('eat', 'en').includes('Based on Restaurant Guru and local food guides, December 2026'));
 });
 
-test('getting around shows the fares of the planner and the buses, and no other price yet', () => {
-  const en = page('getting-around', 'en');
+test('getting around shows the fares of the planner, the buses and their questions, and no other price yet', () => {
+  const en = page('getting-around', 'en').split('<main')[1];
   assert.match(text(en), /RD\$/);
-  assert.doesNotMatch(text(en.replace(/<section[^>]*id="(route|buses)"[\s\S]*?<\/section>/g, '')), /\$/);
+  assert.doesNotMatch(text(en.replace(/<section[^>]*(id="(route|buses)"|aria-labelledby="faq-title")[\s\S]*?<\/section>/g, '')), /\$/);
 });
 
 test('tips: no useful-websites block while it is empty', () => {

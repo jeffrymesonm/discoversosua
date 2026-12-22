@@ -7,13 +7,18 @@
  * question lives on one page only, so no two pages mark up the same question. The questions of the
  * blog posts are written with each post and join the list here, with the post's sources.
  */
-import { formatUsd, listPhrase, lowerFirst } from '../format.mjs';
+import { formatDop, formatTime, formatUsd, listPhrase, longDate, longMonth, lowerFirst } from '../format.mjs';
+import { busSummary } from '../bus-summary.mjs';
+import { fareDates } from '../route-planner.mjs';
+import { ui } from '../i18n/ui.mjs';
 import { SOSUA } from './place.mjs';
 import { RANKING, RESTAURANTS } from './restaurants.mjs';
 import { VENUES, DAY_NAMES, musicDays } from './music.mjs';
 import { ACTIVITIES } from './activities.mjs';
 import { EXCURSIONS } from './excursions.mjs';
 import { TRANSPORT, TRANSPORT_NOTE } from './transport.mjs';
+import { LINES } from './routes.mjs';
+import { BUSES } from './buses.mjs';
 import { TIPS } from './tips.mjs';
 import { POSTS, postPageId } from './blog/index.mjs';
 
@@ -89,6 +94,36 @@ const mainBeach = activity('playa-sosua');
 const alicia = activity('playa-alicia');
 const museum = activity('jewish-museum');
 const publicRides = TRANSPORT.filter((m) => m.group === 'public');
+const line = (id) => find(LINES, id);
+const bus = (id) => find(BUSES.destinations, id);
+
+/**
+ * The row of a drivers' sheet for a ride, in either direction.
+ * @param {string} lineId - Line.
+ * @param {string} a - Stop id.
+ * @param {string} b - Stop id.
+ * @returns {{day: number, night?: number}} The row.
+ * @throws {Error} When the sheet does not have the ride.
+ */
+function fareOf(lineId, a, b) {
+  const row = line(lineId).fares.find((f) => (f.from === a && f.to?.includes(b)) || (f.from === b && f.to?.includes(a)));
+  if (!row) throw new Error(`faq: no fare ${lineId} ${a} ${b}`);
+  return row;
+}
+
+/** What a guagua costs, with the date of its sheet: it is years old. */
+function guaguaFare(a, b, lang) {
+  const { day } = fareOf('guagua', a, b);
+  const month = longMonth(line('guagua').days.since, lang);
+  return lang === 'en'
+    ? `The latest guagua fare list we have, from ${month}, says ${formatDop(day)} per person; it may cost more today.`
+    : `La última lista de precios de las guaguas que tenemos, de ${month}, dice ${formatDop(day)} por persona; hoy puede costar más.`;
+}
+
+/** Where the times of the buses come from, and when they were looked up. */
+const busesChecked = (lang) => (lang === 'en'
+  ? `Times from the Caribe Tours website, looked up on ${longDate(BUSES.checked, lang)}.`
+  : `Horarios de la web de Caribe Tours, consultados el ${longDate(BUSES.checked, lang)}.`);
 
 /** Questions about one excursion's price: the question is written, the answer comes from the data. */
 const EXCURSION_QUESTIONS = {
@@ -268,11 +303,38 @@ export const FAQS = [
     id: 'sosua-to-cabarete',
     page: 'getting-around',
     question: { en: 'How do I get from Sosúa to Cabarete?', es: '¿Cómo ir de Sosúa a Cabarete?' },
-    answer: {
-      en: 'By taxi in about 15 minutes, agreeing on the fare first, or in a guagua, the shared vans you wave down on the main road and pay in small bills.',
-      es: 'En taxi en unos 15 minutos, con el precio acordado antes, o en guagua, las vans compartidas que se paran en la carretera principal y se pagan con billetes pequeños.',
-    },
-    sources: sourcesOf(transport('taxi'), transport('guagua')),
+    answer: both((lang) => `${lang === 'en'
+      ? 'By taxi in about 15 minutes, agreeing on the fare first, or in a guagua, the shared vans you wave down on the main road and pay in small bills.'
+      : 'En taxi en unos 15 minutos, con el precio acordado antes, o en guagua, las vans compartidas que se paran en la carretera principal y se pagan con billetes pequeños.'} ${guaguaFare('sosua', 'cabarete', lang)}`),
+    sources: sourcesOf(transport('taxi'), transport('guagua'), line('guagua')),
+  },
+  {
+    id: 'sosua-to-puerto-plata',
+    page: 'getting-around',
+    question: { en: 'How do I get from Sosúa to Puerto Plata, and what does it cost?', es: '¿Cómo ir de Sosúa a Puerto Plata y cuánto cuesta?' },
+    answer: both((lang) => {
+      const { day, night } = fareOf('carro', 'sosua', 'puerto-plata');
+      const from = formatTime(line('carro').nightFrom);
+      const board = lowerFirst(line('carro').board.sosua.text[lang]);
+      const { fare } = busSummary(bus('bus-puerto-plata'), lang);
+      return lang === 'en'
+        ? `In a shared car (carro público), for ${formatDop(day)} per person by day and ${formatDop(night)} at night (from ${from}). In Sosúa you catch it ${board} ${fareDates(line('carro'), lang)} Guaguas go there too, and with Caribe Tours it is ${fare}.`
+        : `En carro público, por ${formatDop(day)} por persona de día y ${formatDop(night)} de noche (desde las ${from}). En Sosúa se toma ${board} ${fareDates(line('carro'), lang)} También pasan guaguas, y con Caribe Tours cuesta ${fare}.`;
+    }),
+    sources: sourcesOf(line('carro'), line('guagua'), BUSES),
+  },
+  {
+    id: 'car-to-airport',
+    page: 'getting-around',
+    question: { en: 'Do the shared cars from Sosúa go to Puerto Plata airport?', es: '¿Los carros públicos de Sosúa llegan al aeropuerto de Puerto Plata?' },
+    answer: both((lang) => {
+      const { day, night } = fareOf('carro', 'sosua', 'airport');
+      if (day !== night) throw new Error('faq: the fare to the airport now changes at night');
+      return lang === 'en'
+        ? `Only to the entrance: they drop you at the toll booth and do not go up to the terminal. From Sosúa it is ${formatDop(day)} per person, day or night. ${fareDates(line('carro'), lang)}`
+        : `Solo hasta la entrada: te dejan en el peaje y no llegan hasta la terminal. Desde Sosúa cuesta ${formatDop(day)} por persona, de día y de noche. ${fareDates(line('carro'), lang)}`;
+    }),
+    sources: sourcesOf(line('carro')),
   },
   {
     id: 'bus-santo-domingo',
@@ -280,6 +342,39 @@ export const FAQS = [
     question: { en: 'Is there a bus from Sosúa to Santo Domingo?', es: '¿Hay autobús de Sosúa a Santo Domingo?' },
     answer: both((lang) => `${lang === 'en' ? 'Yes, with Caribe Tours.' : 'Sí, con Caribe Tours.'} ${transport('caribe-tours').body[lang]}`),
     sources: sourcesOf(transport('caribe-tours')),
+  },
+  {
+    id: 'caribe-tours-santo-domingo',
+    page: 'getting-around',
+    question: { en: 'What time do Caribe Tours buses leave Sosúa for Santo Domingo?', es: '¿A qué hora salen los autobuses de Caribe Tours de Sosúa a Santo Domingo?' },
+    answer: both((lang) => {
+      const { fare, count, first, last } = busSummary(bus('santo-domingo-27-de-febrero'), lang);
+      return lang === 'en'
+        ? `Every 30 minutes from ${first} to ${last}, ${count} departures a day to the 27 de Febrero terminal, for ${fare}. The ones that leave at 50 minutes past the hour take the bypass and arrive about an hour sooner. ${busesChecked(lang)}`
+        : `Cada 30 minutos, de ${first} a ${last}: ${count} salidas al día hasta la terminal de la 27 de Febrero, por ${fare}. Los que salen a las y 50 van por la Circunvalación y llegan alrededor de una hora antes. ${busesChecked(lang)}`;
+    }),
+    sources: sourcesOf(BUSES),
+  },
+  {
+    id: 'caribe-tours-santiago',
+    page: 'getting-around',
+    question: { en: 'How much is the bus from Sosúa to Santiago?', es: '¿Cuánto cuesta el autobús de Sosúa a Santiago?' },
+    answer: both((lang) => {
+      const stations = ['santiago-canabacoa', 'santiago-las-colinas', 'santiago-los-jardines'].map((id) => ({ name: bus(id).name[lang].match(/\((.+)\)/)[1], ...busSummary(bus(id), lang) }));
+      if (new Set(stations.map((s) => s.fare)).size > 1) throw new Error('faq: the fare to Santiago now depends on the station');
+      const list = listPhrase(stations.map((s) => `${s.name} (${s.buses})`), lang);
+      return lang === 'en'
+        ? `${stations[0].fare} with Caribe Tours. It has three stations there: ${list}. ${busesChecked(lang)}`
+        : `${stations[0].fare} con Caribe Tours. Allí tiene tres terminales: ${list}. ${busesChecked(lang)}`;
+    }),
+    sources: sourcesOf(BUSES),
+  },
+  {
+    id: 'caribe-tours-book',
+    page: 'getting-around',
+    question: { en: 'Do I need to book the Caribe Tours bus in Sosúa?', es: '¿Hay que reservar el autobús de Caribe Tours en Sosúa?' },
+    answer: both((lang) => ui('buses.text', lang)),
+    sources: sourcesOf(BUSES),
   },
 
   {

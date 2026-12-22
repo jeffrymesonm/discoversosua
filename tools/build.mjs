@@ -31,7 +31,7 @@ import { renderDocument } from '../src/layout.mjs';
 import { formatUsd } from '../src/components.mjs';
 import { formatTime } from '../src/format.mjs';
 import { fareDates, fareRows } from '../src/route-planner.mjs';
-import { busSummary } from '../src/bus-times.mjs';
+import { busSummary } from '../src/bus-summary.mjs';
 import { renderNotFound } from '../src/pages/not-found.mjs';
 import * as home from '../src/pages/home.mjs';
 import * as eat from '../src/pages/eat.mjs';

@@ -56,8 +56,8 @@ export const post = {
       heading: { en: 'Carros públicos', es: 'Carros públicos' },
       body: [
         { p: {
-          en: 'They work the same way. The driver honks to ask if you want a ride, and you squeeze in with whoever is already inside. They make fewer stops than a guagua, so they are usually faster, and some still run at night, for a higher fare.',
-          es: 'Funcionan igual. El chofer toca bocina para preguntarte si vas, y te acomodas con quienes ya estén dentro. Paran menos que la guagua, así que suelen ser más rápidos, y algunos siguen de noche, con un pasaje más alto.',
+          en: 'They work the same way. The driver honks to ask if you want a ride, and you squeeze in with whoever is already inside. They make fewer stops than a guagua, so they are usually faster, and some still run at night, for a higher fare. See [the fare of each ride](page:getting-around#route).',
+          es: 'Funcionan igual. El chofer toca bocina para preguntarte si vas, y te acomodas con quienes ya estén dentro. Paran menos que la guagua, así que suelen ser más rápidos, y algunos siguen de noche, con un pasaje más alto. Mira [el precio de cada trayecto](page:getting-around#route).',
         } },
       ],
     },
@@ -80,8 +80,8 @@ export const post = {
       heading: { en: 'To Santiago and Santo Domingo', es: 'A Santiago y Santo Domingo' },
       body: [
         { p: {
-          en: '[Caribe Tours](page:getting-around#caribe-tours) buses go from Sosúa to Santo Domingo by way of Puerto Plata and Santiago in about 5 hours. The station is a 10 to 15 minute walk from the center. Bring a sweater: the air conditioning is strong. For the peninsula to the east, see [how to get to Samaná](post:samana).',
-          es: 'Los autobuses de [Caribe Tours](page:getting-around#caribe-tours) van de Sosúa a Santo Domingo por Puerto Plata y Santiago en unas 5 horas. La estación está a entre 10 y 15 minutos a pie del centro. Lleva un abrigo: el aire acondicionado es fuerte. Para ir a la península, al este, mira [cómo llegar a Samaná](post:samana).',
+          en: '[Caribe Tours](page:getting-around#buses) buses go from Sosúa to Santo Domingo by way of Puerto Plata and Santiago in about 5 hours. The station is a 10 to 15 minute walk from the center. Bring a sweater: the air conditioning is strong. For the peninsula to the east, see [how to get to Samaná](post:samana).',
+          es: 'Los autobuses de [Caribe Tours](page:getting-around#buses) van de Sosúa a Santo Domingo por Puerto Plata y Santiago en unas 5 horas. La estación está a entre 10 y 15 minutos a pie del centro. Lleva un abrigo: el aire acondicionado es fuerte. Para ir a la península, al este, mira [cómo llegar a Samaná](post:samana).',
         } },
       ],
     },

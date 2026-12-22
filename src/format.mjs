@@ -67,6 +67,16 @@ export function longDate(iso, lang) {
 }
 
 /**
+ * The month of a YYYY-MM-DD date in words: "June 2020" / "junio de 2020".
+ * @param {string} iso - Date, YYYY-MM-DD.
+ * @param {string} lang - Language code.
+ * @returns {string} The month and its year.
+ */
+export function longMonth(iso, lang) {
+  return new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+}
+
+/**
  * The text with its first letter in lower case (for a sentence that continues after a colon).
  * @param {string} text - Text.
  * @returns {string} The text.

@@ -94,7 +94,7 @@ export const UI = {
     'excursions.people': 'People included',
     'excursions.extra': 'Each extra person',
     'excursions.note': 'Prices in US dollars.',
-    'route.title': 'Plan your ride',
+    'route.title': 'Guaguas and shared cars: plan your ride',
     'route.text': 'Choose where you are and where you are going to see what to take, where to catch it, what it passes and what it costs. Everything runs along the coast road between Puerto Plata and Río San Juan.',
     'route.from': 'Where are you?',
     'route.to': 'Where are you going?',
@@ -179,8 +179,8 @@ export const UI = {
     'page.excursions.lead': 'Four trips with their full price list: Puerto Plata with a guide, the Cayo Arena sandbar, a ride on horseback and a private catamaran that leaves from Sosúa’s own beach. For the first three, pickup at your hotel is included.',
 
 
-    'page.getting-around.title': 'Getting around Sosúa: taxi, guagua and bus',
-    'page.getting-around.description': 'How to move around Sosúa: the center on foot, guaguas, shared cars and motoconchos for short trips, taxis, and the Caribe Tours bus to Santo Domingo.',
+    'page.getting-around.title': 'Getting around Sosúa: routes, fares and bus times',
+    'page.getting-around.description': 'Guaguas and shared cars from Sosúa to Puerto Plata and Cabarete, with their routes and fares, and Caribe Tours times to Santiago and Santo Domingo.',
     'page.getting-around.h1': 'Getting around Sosúa',
     'page.getting-around.lead': 'Walk around the center. For Cabarete or Puerto Plata, wave down a guagua or a shared car on the main road, or take a taxi with the fare agreed first. Motoconchos do the short hops, and Caribe Tours buses go to Santiago and Santo Domingo.',
 
@@ -279,7 +279,7 @@ export const UI = {
     'excursions.people': 'Personas incluidas',
     'excursions.extra': 'Cada persona extra',
     'excursions.note': 'Precios en dólares estadounidenses.',
-    'route.title': 'Elige tu ruta',
+    'route.title': 'Guaguas y carros públicos: elige tu ruta',
     'route.text': 'Elige dónde estás y a dónde vas para ver qué tomar, dónde, por dónde pasa y cuánto cuesta. Todo va por la carretera de la costa, entre Puerto Plata y Río San Juan.',
     'route.from': '¿Dónde estás?',
     'route.to': '¿A dónde vas?',
@@ -364,8 +364,8 @@ export const UI = {
     'page.excursions.lead': 'Cuatro paseos con su lista completa de precios: Puerto Plata con guía, el banco de arena de Cayo Arena, una cabalgata y un catamarán privado que sale de la misma playa de Sosúa. En los tres primeros, la recogida en tu hotel está incluida.',
 
 
-    'page.getting-around.title': 'Cómo moverse por Sosúa: taxi, guagua y autobús',
-    'page.getting-around.description': 'Cómo moverse por Sosúa: el centro a pie, guaguas, carros públicos y motoconchos para trayectos cortos, taxis y el autobús de Caribe Tours a Santo Domingo.',
+    'page.getting-around.title': 'Cómo moverse por Sosúa: rutas, precios y horarios',
+    'page.getting-around.description': 'Guaguas y carros públicos de Sosúa a Puerto Plata y Cabarete, con sus rutas y precios, y los horarios de Caribe Tours a Santiago y Santo Domingo.',
     'page.getting-around.h1': 'Cómo moverse por Sosúa',
     'page.getting-around.lead': 'El centro se camina. Para ir a Cabarete o a Puerto Plata, para una guagua o un carro público en la carretera principal, o toma un taxi con el precio ya acordado. Los motoconchos sirven para trayectos cortos, y los autobuses de Caribe Tours van a Santiago y Santo Domingo.',
 

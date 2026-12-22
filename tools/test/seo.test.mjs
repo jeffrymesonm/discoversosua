@@ -39,6 +39,14 @@ test('titles fit in a search result (60 characters) and descriptions in 160', ()
   }
 });
 
+test('getting around is found by its routes, fares and bus times', () => {
+  const said = (lang) => `${ui('page.getting-around.title', lang)} ${ui('page.getting-around.description', lang)}`;
+  for (const word of ['rutas', 'precios', 'horarios', 'guaguas', 'Caribe Tours', 'Sosúa']) assert.match(said('es'), new RegExp(word, 'i'), word);
+  for (const word of ['routes', 'fares', 'times', 'guaguas', 'Caribe Tours', 'Sosúa']) assert.match(said('en'), new RegExp(word, 'i'), word);
+  assert.match(ui('route.title', 'es'), /guaguas y carr/i);
+  assert.match(ui('route.title', 'en'), /guaguas and/i);
+});
+
 test('Sosúa is identified by Wikipedia and Wikidata, with its coordinates and province', () => {
   const place = placeNode('en', { full: true });
   assert.ok(place.sameAs.includes('https://www.wikidata.org/wiki/Q1639488'));
