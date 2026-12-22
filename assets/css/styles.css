@@ -1754,6 +1754,288 @@ html:not(.js) .menu-toggle {
   padding: 0.5rem 0.75rem 0.25rem;
 }
 
+/* Route planner: the two places, then what runs between them next to the ride drawn as a line of stops. */
+.route {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xl);
+}
+
+.route[hidden],
+.route [hidden] {
+  display: none;
+}
+
+.route__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.route__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.route__label {
+  font-weight: 600;
+}
+
+.route__select {
+  position: relative;
+  display: block;
+}
+
+.route__select select {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: 0 3rem 0 1.25rem;
+  border: 1px solid rgba(18, 40, 43, 0.55); /* 3:1 on the card, so the field can be seen */
+  border-radius: 999px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-white);
+  color: var(--color-fg);
+  font: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.route__select svg {
+  position: absolute;
+  top: 50%;
+  right: 1.1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  rotate: 90deg;
+  translate: 0 -50%;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+
+.route__swap {
+  justify-self: center;
+  width: var(--control-h);
+  padding: 0;
+}
+
+.route__swap svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.route__result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 2.5rem;
+}
+
+/* What runs between the two places, one after another. */
+.ways {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.way:not([hidden]) ~ .way {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(18, 40, 43, 0.15);
+}
+
+.way__name {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.way__map {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.way__prices td {
+  color: var(--color-accent-dark);
+  font-size: clamp(1.05rem, 5.4vw, 1.5rem); /* day and night fit side by side on a phone */
+  white-space: nowrap;
+}
+
+.way .trip__price + .trip__price {
+  margin-top: 0.5rem;
+}
+
+.way__ended {
+  padding: 0.75rem 1rem;
+  border: 1.5px dashed var(--color-accent);
+  border-radius: 1rem;
+  font-weight: 600;
+}
+
+/* The line runs behind the dots, from the first stop to the last. */
+.ride {
+  --dot: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ride > li {
+  position: relative;
+  padding-left: calc(var(--dot) + 1rem);
+}
+
+.ride > li:not(:last-child) {
+  padding-bottom: 1.25rem;
+}
+
+.ride > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: -0.6rem;
+  left: calc(var(--dot) / 2 - 2px);
+  width: 4px;
+  background: var(--color-accent);
+}
+
+.ride__stop::after {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border: 4px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.ride__name {
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+.ride__label {
+  color: var(--color-accent-dark);
+  font-weight: 600;
+}
+
+.ride__passes {
+  margin-top: 0.35rem;
+  color: var(--color-muted);
+}
+
+.ride__passes li {
+  position: relative;
+  padding-block: 0.15rem;
+}
+
+.ride__passes li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.9rem - 6px);
+  left: calc(-1rem - var(--dot) / 2 - 6px);
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.route-list summary {
+  width: fit-content;
+  padding-block: 0.5rem;
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.route-list .table-wrap {
+  max-width: 44rem;
+  margin-bottom: 1rem;
+}
+
+/* Caribe Tours: one card per destination, which opens on all its departures. */
+.buses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+}
+
+.bus {
+  border-radius: var(--radius);
+}
+
+.bus__summary {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.25rem 3.5rem 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.bus__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a minus when the card is open. */
+.bus__summary::before,
+.bus__summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.5rem;
+  width: 1rem;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.bus:not([open]) > .bus__summary::after {
+  rotate: 90deg;
+}
+
+.bus__name {
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.bus__meta {
+  color: var(--color-muted);
+}
+
+.bus__meta strong {
+  color: var(--color-accent-dark);
+}
+
+/* Its cells have 0.35rem at the sides, so the text lines up with the name above. */
+.bus .price-table {
+  width: calc(100% - 2.3rem);
+  margin: 0 1.15rem 1.25rem;
+}
+
+.bus .price-table tbody {
+  white-space: nowrap;
+}
+
+.source-link a {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* "Keep exploring" at the end of every inner page. */
 .next {
   display: flex;
@@ -1811,6 +2093,29 @@ html:not(.js) .menu-toggle {
 
   .info-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .buses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .route {
+    padding: 2rem;
+  }
+
+  .route__form {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+  }
+
+  /* Side by side, the places swap left and right. */
+  .route__swap svg {
+    rotate: 90deg;
+  }
+
+  .route__result {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 3rem;
   }
 
   .nights {

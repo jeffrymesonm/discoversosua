@@ -29,6 +29,9 @@ import { UI, ui } from '../src/i18n/ui.mjs';
 import { t } from '../src/text.mjs';
 import { renderDocument } from '../src/layout.mjs';
 import { formatUsd } from '../src/components.mjs';
+import { formatTime } from '../src/format.mjs';
+import { fareDates, fareRows } from '../src/route-planner.mjs';
+import { busSummary } from '../src/bus-times.mjs';
 import { renderNotFound } from '../src/pages/not-found.mjs';
 import * as home from '../src/pages/home.mjs';
 import * as eat from '../src/pages/eat.mjs';
@@ -43,6 +46,8 @@ import { VENUES, DAY_NAMES, musicDays } from '../src/data/music.mjs';
 import { RANKING, RESTAURANTS } from '../src/data/restaurants.mjs';
 import { ACTIVITIES } from '../src/data/activities.mjs';
 import { TRANSPORT } from '../src/data/transport.mjs';
+import { LINES } from '../src/data/routes.mjs';
+import { BUSES } from '../src/data/buses.mjs';
 import { TIPS, USEFUL_SITES } from '../src/data/tips.mjs';
 import { MEDIA } from '../src/data/media.mjs';
 import { SOSUA } from '../src/data/place.mjs';
@@ -94,7 +99,7 @@ function withBanner(text) {
 function validate() {
   const problems = [
     ...checkEntries('excursions', EXCURSIONS), ...checkEntries('venues', VENUES), ...checkEntries('restaurants', RESTAURANTS),
-    ...checkEntries('activities', ACTIVITIES), ...checkEntries('transport', TRANSPORT),
+    ...checkEntries('activities', ACTIVITIES), ...checkEntries('transport', TRANSPORT), ...checkEntries('routes', LINES), ...checkEntries('buses', [BUSES]),
     ...checkEntries('tips', TIPS), ...(USEFUL_SITES.length ? checkEntries('useful-sites', USEFUL_SITES) : []),
     ...checkEntries('place', [SOSUA]), ...checkEntries('faq', FAQS), ...checkEntries('blog', POSTS),
   ];
@@ -152,7 +157,10 @@ function llmsTxt() {
     '## Activities', '', `Page: ${page('activities')}`, '',
     ...ACTIVITIES.map((a) => `- ${t(a.name, lang)}${a.bookable ? ' (bookable soon)' : ''}: ${t(a.body, lang)}`), '',
     '## Getting around', '', `Page: ${page('getting-around')}`, '',
-    ...TRANSPORT.map((m) => `- ${t(m.name, lang)}: ${t(m.body, lang)}`), '',
+    ...TRANSPORT.map((m) => `- ${t(m.name, lang)}: ${t(m.body, lang)}`),
+    ...LINES.map((l) => `- Fares per person, ${t(l.name, lang)}. ${t(l.about, lang)} ${fareDates(l, lang)} ${l.nightFrom ? `Night fares start at ${formatTime(l.nightFrom)}. ` : ''}${fareRows(l, lang).map((r) => `${r.ride} ${r.day}${r.night ? ` by day, ${r.night} at night` : ''}`).join('; ')}.`), '',
+    `### ${ui('buses.title', lang)}`, '', `${ui('buses.text', lang)} ${ui('buses.where', lang)} ${ui('buses.bypass', lang)} Looked up on ${BUSES.checked}: ${BUSES.site}`, '',
+    ...BUSES.destinations.map((d) => { const { fare, buses } = busSummary(d, lang); return `- ${t(d.name, lang)}: ${fare}, ${buses}`; }), '',
     '## Tips', '', `Page: ${page('tips')}`, '',
     ...TIPS.map((tip) => `- ${t(tip.title, lang)}: ${t(tip.body, lang)}${tip.link ? ` ${t(tip.link.label, lang)}: ${tip.link.url}` : ''}`), '',
     '## Blog', '', `Page: ${page('blog')}`, '',

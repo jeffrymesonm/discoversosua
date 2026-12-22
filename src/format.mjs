@@ -16,6 +16,25 @@ export function formatUsd(usd) {
 }
 
 /**
+ * A price in Dominican pesos, the way fares are written in the country.
+ * @param {number} dop - Amount, whole pesos.
+ * @returns {string} E.g. "RD$100".
+ */
+export function formatDop(dop) {
+  return `RD$${String(dop).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+}
+
+/**
+ * A time of the day, the way the country writes it.
+ * @param {string} time - "HH:MM", 24 h.
+ * @returns {string} E.g. "4:50 AM".
+ */
+export function formatTime(time) {
+  const [hour, minute] = time.split(':');
+  return `${Number(hour) % 12 || 12}:${minute} ${Number(hour) < 12 ? 'AM' : 'PM'}`;
+}
+
+/**
  * Weekdays written as a phrase: "Wednesday and Thursday" / "Miércoles y jueves" (Spanish writes
  * day names in lower case inside a sentence).
  * @param {number[]} days - Weekdays, 0 = Sunday.

@@ -2,10 +2,12 @@
  * transport.mjs — How to get around Sosúa and beyond, in three groups: public transport, private
  * taxi, and long-distance buses. Each entry says only what the cited pages say; what the user told
  * about transport in Cabarete is not claimed for Sosúa.
- * `price` stays null until the user sends the fares; the page shows no price meanwhile.
+ * `price` stays null until the user sends the fares; the page shows no price meanwhile. The fares of
+ * the shared cars and the guaguas are in routes.mjs.
  */
 
 const DRR = { url: 'https://drrevealed.com/blog/travel-guides/sos-a-travel-guide-2026-everything-you-need-to-know-before-you-go', checked: '2026-12-22' };
+const USER = { by: 'user', checked: '2026-12-22' };
 const WIKIVOYAGE = { url: 'https://en.wikivoyage.org/wiki/Sosua', checked: '2026-12-22' };
 
 /** Groups, in page order. */
@@ -38,11 +40,11 @@ export const TRANSPORT = [
     group: 'public',
     name: { en: 'Carros públicos (shared cars)', es: 'Carros públicos' },
     body: {
-      en: 'Cars that run along the same main road and pick up passengers on the way. You flag them down, like a guagua.',
-      es: 'Carros que recorren la misma carretera y recogen pasajeros por el camino. Se paran con la mano, igual que una guagua.',
+      en: 'Cars that run along the same main road and pick up passengers on the way. You flag them down, like a guagua. Each one takes 6 passengers, 4 in the back and 2 in the front; pay for both front seats if you want room.',
+      es: 'Carros que recorren la misma carretera y recogen pasajeros por el camino. Se paran con la mano, igual que una guagua. En cada uno van 6 pasajeros, 4 atrás y 2 delante; paga los dos puestos de delante si quieres ir cómodo.',
     },
     price: null,
-    sources: [WIKIVOYAGE],
+    sources: [WIKIVOYAGE, USER],
   },
   {
     id: 'motoconcho',
