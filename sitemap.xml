@@ -86,6 +86,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/getting-around/"/>
   </url>
   <url>
+    <loc>https://discoversosua.com/health-and-services/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/health-and-services/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/health-and-services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/health-and-services/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/es/health-and-services/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/health-and-services/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/health-and-services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/health-and-services/"/>
+  </url>
+  <url>
     <loc>https://discoversosua.com/tips/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/tips/"/>

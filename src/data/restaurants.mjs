@@ -5,6 +5,8 @@
  * Guru, Century 21 Perdomo, Gio in the DR, Travel North Coast and Find My Food Stu). Waterfront and
  * Casa Veintiuno are in all five and NLB in four. Several are in three: the tie goes to the best
  * rating on Restaurant Guru, then to the most votes there. Each line says only what the guides say.
+ *
+ * `map` is the Google Maps search of the place (src/maps.mjs), opened on 2026-12-22.
  */
 
 const RG = { url: 'https://restaurantguru.com/Sosua', checked: '2026-12-22' };
@@ -27,6 +29,7 @@ export const RESTAURANTS = [
   {
     id: 'waterfront-playa-alicia',
     name: 'Waterfront Playa Alicia',
+    map: { query: 'Waterfront Playa Alicia Sosúa', kind: 'phone' },
     cuisine: { en: 'Seafood', es: 'Pescados y mariscos' },
     why: {
       en: 'It sits above Playa Alicia and looks west over the bay, so sunset is the hour to be here. The menu mixes seafood with Dominican and American dishes.',
@@ -37,6 +40,7 @@ export const RESTAURANTS = [
   {
     id: 'casa-veintiuno',
     name: 'Casa Veintiuno',
+    map: { query: 'Casa Veintiuno Sosúa', kind: 'phone' },
     cuisine: { en: 'European', es: 'Europea' },
     why: {
       en: 'The dining room of a boutique hotel opened by a Belgian couple. The menu changes daily with what is fresh, and it is the place for a special dinner. Book ahead in high season.',
@@ -47,6 +51,7 @@ export const RESTAURANTS = [
   {
     id: 'nlb',
     name: 'NLB (Nelson’s Lounge & Bistro)',
+    map: { query: 'NLB Nelson’s Lounge & Bistro Sosúa' },
     cuisine: { en: 'Pizza and bistro food', es: 'Pizza y cocina de bistró' },
     why: {
       en: 'Just east of the center, with pizza, a long menu and a play area where the children stay busy while you eat.',
@@ -57,6 +62,7 @@ export const RESTAURANTS = [
   {
     id: 'restaurant-maria',
     name: 'Restaurant Maria',
+    map: { query: 'Restaurant Maria Sosúa Ocean Village' },
     cuisine: { en: 'Mexican and international', es: 'Mexicana e internacional' },
     why: {
       en: 'Inside Sosúa Ocean Village, on a terrace facing the Atlantic and Mount Isabel de Torres.',
@@ -67,6 +73,7 @@ export const RESTAURANTS = [
   {
     id: 'dolci-e-sapori',
     name: 'Dolci e Sapori',
+    map: { query: 'Dolci e Sapori Sosúa' },
     cuisine: { en: 'Italian bakery and kitchen', es: 'Pastelería y cocina italiana' },
     why: {
       en: 'On Pedro Clisante street, a bakery and a restaurant in one: pastries and coffee in the morning, pizza and dinner later on.',

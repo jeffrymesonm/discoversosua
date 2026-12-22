@@ -39,8 +39,8 @@ test('the best-restaurants answer names the five and says where the ranking come
 
 test('the live music answer names every place under its day, and says to check first', () => {
   const f = FAQS.find((x) => x.id === 'where-live-music');
-  assert.equal(f.answer.en, 'On Wednesday: Castaway’s Clubhouse & Eatery and The Finish Line. On Friday: Hard Rock Cafe Sosúa and Hotel Voramar. On Saturday: Hard Rock Cafe Sosúa, Smiley’s Bar and The Finish Line. Bands change, so check with the place before you go.');
-  assert.equal(f.answer.es, 'El miércoles: Castaway’s Clubhouse & Eatery y The Finish Line. El viernes: Hard Rock Cafe Sosúa y Hotel Voramar. El sábado: Hard Rock Cafe Sosúa, Smiley’s Bar y The Finish Line. Las bandas cambian, así que confirma con el lugar antes de ir.');
+  assert.equal(f.answer.en, 'On Wednesday: The Finish Line. On Friday: Hard Rock Cafe Sosúa and Hotel Voramar. On Saturday: Hard Rock Cafe Sosúa, Smiley’s Bar and The Finish Line. Some nights, on no fixed day: Chill & Grill. Bands change, so check with the place before you go.');
+  assert.equal(f.answer.es, 'El miércoles: The Finish Line. El viernes: Hard Rock Cafe Sosúa y Hotel Voramar. El sábado: Hard Rock Cafe Sosúa, Smiley’s Bar y The Finish Line. Algunas noches, sin día fijo: Chill & Grill. Las bandas cambian, así que confirma con el lugar antes de ir.');
   for (const v of VENUES) assert.ok(f.answer.en.includes(v.name), v.name);
 });
 

@@ -19,6 +19,8 @@ const CDC = { url: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/domi
 const CLIMATE = { url: 'https://www.climatestotravel.com/climate/dominican-republic', checked: '2026-12-22' };
 /** The regional 911 center, which names Sosúa among the towns it covers. */
 const PRESIDENCY_911 = { url: 'https://presidencia.gob.do/noticias/presidente-abinader-inaugura-centro-de-operaciones-tecnologicas-del-sistema-9-1-1', checked: '2026-12-22' };
+/** The tourist police itself: it took back the name POLITUR in May 2021 (Police Law 590-16). */
+const POLITUR = { url: 'https://politur.gob.do/', checked: '2026-12-22' };
 /** Driving times to Sosúa from each airport. */
 const SG = { by: 'internal', note: 'sgcaribbeantransfertours sosua.html (driving times)', checked: '2026-12-22' };
 
@@ -197,10 +199,10 @@ export const TIPS = [
     group: 'safety',
     title: { en: '911 works in Sosúa', es: 'El 911 funciona en Sosúa' },
     body: {
-      en: 'One number for police, ambulance and firefighters. The tourist police, CESTUR, look after visitors and help if you have to report something.',
-      es: 'Un solo número para policía, ambulancia y bomberos. La policía de turismo, CESTUR, atiende a los visitantes y ayuda si tienes que denunciar algo.',
+      en: 'One number for police, ambulance and firefighters. The tourist police, POLITUR, look after visitors and help if you have to report something.',
+      es: 'Un solo número para policía, ambulancia y bomberos. La policía de turismo, POLITUR, atiende a los visitantes y ayuda si tienes que denunciar algo.',
     },
-    sources: [GODR_TIPS, PRESIDENCY_911, CANADA],
+    sources: [GODR_TIPS, PRESIDENCY_911, CANADA, POLITUR],
   },
   {
     id: 'night',

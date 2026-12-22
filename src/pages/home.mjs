@@ -12,12 +12,12 @@
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { organizationNode, websiteNode, placeNode } from '../../tools/lib/schema.mjs';
-import { img, formatUsd, dayList, photoNote, faqSection, postCards } from '../components.mjs';
+import { img, formatUsd, venueNights, photoNote, faqSection, postCards } from '../components.mjs';
 import { SISTER, relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { RESTAURANTS } from '../data/restaurants.mjs';
-import { VENUES, NIGHTS, DAY_NAMES, musicDays } from '../data/music.mjs';
+import { VENUES, DAY_NAMES, musicDays, venueDays } from '../data/music.mjs';
 import { ACTIVITIES } from '../data/activities.mjs';
 import { EXCURSIONS } from '../data/excursions.mjs';
 import { POSTS } from '../data/blog/index.mjs';
@@ -46,16 +46,6 @@ function to(lang, page, anchor) {
 }
 
 /**
- * The days of a venue's nights, e.g. "Wednesday and Thursday".
- * @param {string} venueId - Venue id.
- * @param {string} lang - Language code.
- * @returns {string} Day names.
- */
-function venueDays(venueId, lang) {
-  return dayList(NIGHTS.filter((n) => n.venue === venueId).map((n) => n.day), lang);
-}
-
-/**
  * A weekday in three letters, e.g. "Wed" or "Mié".
  * @param {number} day - Weekday, 0 = Sunday.
  * @param {string} lang - Language code.
@@ -66,13 +56,14 @@ function shortDay(day, lang) {
 }
 
 /**
- * Short weekday names of a venue's nights, e.g. "Wed · Thu" (the mark of its guide card).
+ * Short weekday names of a venue's nights, e.g. "Wed · Thu" (the mark of its guide card), or "Live"
+ * when it has no fixed night.
  * @param {string} venueId - Venue id.
  * @param {string} lang - Language code.
  * @returns {string} Short day names.
  */
 function venueMark(venueId, lang) {
-  return NIGHTS.filter((n) => n.venue === venueId).map((n) => shortDay(n.day, lang)).join(' · ');
+  return venueDays(venueId).map((day) => shortDay(day, lang)).join(' · ') || ui('music.live', lang);
 }
 
 /**
@@ -95,7 +86,7 @@ function whereInShort(venues, lang) {
 function guideCards(lang) {
   return [
     ...RESTAURANTS.map((r) => ({ category: 'eat', href: to(lang, 'eat', r.id), title: r.name, meta: ui('eat.listTitle', lang), mark: t(r.cuisine, lang) })),
-    ...VENUES.map((v) => ({ category: 'live-music', href: to(lang, 'live-music', v.id), title: v.name, meta: venueDays(v.id, lang), mark: venueMark(v.id, lang) })),
+    ...VENUES.map((v) => ({ category: 'live-music', href: to(lang, 'live-music', v.id), title: v.name, meta: venueNights(v.id, lang), mark: venueMark(v.id, lang) })),
     ...ACTIVITIES.filter((a) => a.photo).map((a) => ({
       category: 'activities', href: to(lang, 'activities', a.id), title: t(a.name, lang),
       meta: ui('nav.activities', lang), photo: a.photo.src,
@@ -229,17 +220,17 @@ export function render(lang) {
         <h2 class="section__title display" id="plan-title" data-words>${esc(ui('home.planTitle', lang))}</h2>
       </div>
       <div class="container">
-        <ul class="highlight-grid highlight-grid--three">
-          ${['getting-around', 'tips'].map((id, i) => `<li data-reveal style="--delay: ${i * 80}ms">
+        <ul class="highlight-grid highlight-grid--plan">
+          ${['getting-around', 'services', 'tips'].map((id, i) => `<li data-reveal style="--delay: ${i * 80}ms">
             <a class="guide-item__card card" href="${to(lang, id)}">
               ${img({ file: `assets/img/pages/${id}.webp`, lang, prefix, className: 'guide-item__img', decorative: true })}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(ui(`page.${id}.h1`, lang))}</span>
-                <span class="guide-item__text">${esc(ui(`page.${id}.lead`, lang))}</span>
+                <span class="guide-item__text">${esc(ui(`page.${id}.lead`, lang))}</span>${photoNote(`assets/img/pages/${id}.webp`, lang, 'span')}
               </span>
             </a>
           </li>`).join('\n          ')}
-          <li data-reveal style="--delay: 160ms">
+          <li data-reveal style="--delay: 240ms">
             <a class="guide-item__card card" href="${attr(t(SISTER.url, lang))}" rel="noopener">
               ${img({ file: 'assets/img/sister.webp', lang, prefix, className: 'guide-item__img', decorative: true })}
               <span class="guide-item__body">

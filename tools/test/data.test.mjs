@@ -57,12 +57,12 @@ test('each "from" price is the lowest price of its excursion', () => {
 
 test('live music: Wednesday, Friday and Saturday, as the local guide lists them', () => {
   assert.deepEqual(musicDays().map(({ day, venues }) => [day, venues.map((v) => v.id)]), [
-    [3, ['castaways', 'finish-line']],
+    [3, ['finish-line']],
     [5, ['hard-rock', 'voramar']],
     [6, ['hard-rock', 'smileys', 'finish-line']],
   ]);
   for (const night of NIGHTS) assert.ok(VENUES.some((v) => v.id === night.venue), night.venue);
-  for (const v of VENUES) assert.ok(NIGHTS.some((n) => n.venue === v.id), `${v.id} has no night`);
+  assert.deepEqual(VENUES.filter((v) => !NIGHTS.some((n) => n.venue === v.id)).map((v) => v.id), ['chill-and-grill'], 'the only one with no fixed night');
 });
 
 test('each place with music has a web source', () => {

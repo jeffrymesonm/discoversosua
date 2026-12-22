@@ -1147,7 +1147,7 @@ html:not(.js) .menu-toggle {
   line-height: 1.5;
 }
 
-/* Four excursions, then three planning cards, under the guide. */
+/* Four excursions, then four planning cards, under the guide. */
 .highlight-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1157,15 +1157,13 @@ html:not(.js) .menu-toggle {
   list-style: none;
 }
 
-/* Three cards with a paragraph each: one per row on phones, with a wide photo. */
-@media (max-width: 767px) {
-  .highlight-grid--three {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* Cards with a paragraph each: one per row on phones and two from 768 px, with a wide photo. */
+.highlight-grid--plan {
+  grid-template-columns: minmax(0, 1fr);
+}
 
-  .highlight-grid--three .guide-item__img {
-    aspect-ratio: 16 / 9;
-  }
+.highlight-grid--plan .guide-item__img {
+  aspect-ratio: 16 / 9;
 }
 
 .section__more {
@@ -1210,8 +1208,8 @@ html:not(.js) .menu-toggle {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .highlight-grid--three {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .highlight-grid--plan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .guide-grid {

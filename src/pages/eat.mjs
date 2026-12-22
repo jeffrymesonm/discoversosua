@@ -1,10 +1,11 @@
 /**
  * eat.mjs — /eat/: the top 5 restaurants, with the line that says where the ranking comes from.
- * Cards have no photos: there are no licensed photos of these restaurants.
+ * Cards have no photos: there are no licensed photos of these restaurants. Each one links to Google
+ * Maps, for the way there and its phone.
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { restaurantListNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, faqSection, postsSection } from '../components.mjs';
+import { pageHero, nextLinks, faqSection, postsSection, mapAction } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { RANKING, RESTAURANTS } from '../data/restaurants.mjs';
@@ -18,6 +19,7 @@ export function render(lang) {
           <h3 class="info-card__title display">${esc(r.name)}</h3>
           <p class="info-card__meta">${esc(t(r.cuisine, lang))}</p>
           <p class="info-card__text">${esc(t(r.why, lang))}</p>
+          ${mapAction(r.map, r.name, lang)}
         </li>`).join('\n        ');
   const main = `<main id="main" data-menu-inert>
     ${pageHero({ pageId: 'eat', lang })}

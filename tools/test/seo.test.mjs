@@ -18,10 +18,10 @@ test('canonical and reciprocal hreflang alternates', () => {
   assert.ok(tags.includes('<meta property="og:locale" content="es_ES">'));
 });
 
-test('sitemap lists the 28 pages, each with the day its facts were checked', () => {
+test('sitemap lists the 30 pages, each with the day its facts were checked', () => {
   const xml = sitemapXml();
-  assert.equal((xml.match(/<loc>/g) || []).length, 28);
-  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 28);
+  assert.equal((xml.match(/<loc>/g) || []).length, 30);
+  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 30);
   assert.ok(xml.includes(`<loc>${ORIGIN}/getting-around/</loc>\n    <lastmod>${checkedOn('getting-around')}</lastmod>`));
 });
 
@@ -101,11 +101,11 @@ test('restaurants are listed with their cuisine and point at their card', () => 
 
 test('places with live music are typed by what their sources say they are', () => {
   assert.deepEqual(venueListNode('es').itemListElement.map((i) => [i.item['@type'], i.item.url]), [
-    ['Restaurant', `${ORIGIN}/es/live-music/#castaways`],
     ['BarOrPub', `${ORIGIN}/es/live-music/#finish-line`],
     ['Restaurant', `${ORIGIN}/es/live-music/#hard-rock`],
     ['Hotel', `${ORIGIN}/es/live-music/#voramar`],
     ['BarOrPub', `${ORIGIN}/es/live-music/#smileys`],
+    ['Restaurant', `${ORIGIN}/es/live-music/#chill-and-grill`],
   ]);
 });
 

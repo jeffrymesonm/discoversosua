@@ -18,6 +18,8 @@ import { media } from '../../src/data/media.mjs';
 import { SOSUA } from '../../src/data/place.mjs';
 import { RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { VENUES } from '../../src/data/music.mjs';
+import { SERVICES } from '../../src/data/services.mjs';
+import { mapUrl } from '../../src/maps.mjs';
 import { ACTIVITIES } from '../../src/data/activities.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
@@ -34,6 +36,9 @@ const PLACE_ID = absoluteUrl('/#sosua');
 const pageUrl = (pageId, lang) => absoluteUrl(pagePath(pageId, lang));
 const websiteId = (lang) => `${pageUrl('home', lang)}#website`;
 const address = { '@type': 'PostalAddress', addressLocality: SOSUA.name, addressRegion: SOSUA.province, addressCountry: SOSUA.country.code };
+
+/** The address of a place: in Sosúa unless its entry names another town of the province. */
+const addressOf = ({ town }) => (town ? { ...address, addressLocality: town } : address);
 
 /**
  * The page's nodes as one JSON-LD document.
@@ -141,7 +146,7 @@ export function restaurantListNode(lang) {
     '@type': 'ItemList', name: ui('page.eat.h1', lang),
     itemListElement: RESTAURANTS.map((r, i) => ({
       '@type': 'ListItem', position: i + 1,
-      item: { '@type': 'Restaurant', '@id': `${url}#${r.id}`, url: `${url}#${r.id}`, name: r.name, servesCuisine: t(r.cuisine, lang), description: t(r.why, lang), address },
+      item: { '@type': 'Restaurant', '@id': `${url}#${r.id}`, url: `${url}#${r.id}`, name: r.name, servesCuisine: t(r.cuisine, lang), description: t(r.why, lang), address, hasMap: mapUrl(r.map.query) },
     })),
   };
 }
@@ -157,7 +162,23 @@ export function venueListNode(lang) {
     '@type': 'ItemList', name: ui('music.venuesTitle', lang),
     itemListElement: VENUES.map((v, i) => ({
       '@type': 'ListItem', position: i + 1,
-      item: { '@type': v.type, '@id': `${url}#${v.id}`, url: `${url}#${v.id}`, name: v.name, description: t(v.description, lang), address },
+      item: { '@type': v.type, '@id': `${url}#${v.id}`, url: `${url}#${v.id}`, name: v.name, description: t(v.description, lang), address, hasMap: mapUrl(v.map.query) },
+    })),
+  };
+}
+
+/**
+ * The services that are one place (not the lists of dentists or banks), each pointing at its card.
+ * @param {string} lang - Language code.
+ * @returns {object} ItemList of hospitals, pharmacies, supermarkets...
+ */
+export function serviceListNode(lang) {
+  const url = pageUrl('services', lang);
+  return {
+    '@type': 'ItemList', name: ui('page.services.h1', lang),
+    itemListElement: SERVICES.filter((s) => s.type).map((s, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      item: { '@type': s.type, '@id': `${url}#${s.id}`, url: `${url}#${s.id}`, name: t(s.name, lang), description: t(s.text, lang), address: addressOf(s), hasMap: mapUrl(s.map.query) },
     })),
   };
 }

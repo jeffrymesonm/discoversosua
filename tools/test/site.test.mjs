@@ -9,7 +9,7 @@ test('site constants', () => {
   assert.equal(basePath('https://discoversosua.com'), '/');
   assert.equal(BRAND, 'Discover Sosúa');
   assert.deepEqual(LANGS, ['en', 'es']);
-  assert.deepEqual(PAGES.map((p) => p.id), ['home', 'eat', 'live-music', 'activities', 'excursions', 'getting-around', 'tips', 'blog']);
+  assert.deepEqual(PAGES.map((p) => p.id), ['home', 'eat', 'live-music', 'activities', 'excursions', 'getting-around', 'services', 'tips', 'blog']);
   assert.deepEqual(SITE_PAGES.slice(0, PAGES.length), PAGES);
   assert.ok(SITE_PAGES.slice(PAGES.length).every((p) => p.id.startsWith('blog/')));
 });
@@ -27,6 +27,7 @@ test('pageFile: folder index files', () => {
   assert.equal(pageFile('home', 'en'), 'index.html');
   assert.equal(pageFile('home', 'es'), 'es/index.html');
   assert.equal(pageFile('getting-around', 'en'), 'getting-around/index.html');
+  assert.equal(pageFile('services', 'es'), 'es/health-and-services/index.html');
   assert.equal(pageFile('eat', 'es'), 'es/eat/index.html');
 });
 

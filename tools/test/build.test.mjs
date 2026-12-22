@@ -23,8 +23,8 @@ before(() => {
   ({ files } = build({ root: ROOT, outDir }));
 });
 
-test('writes the 28 pages and the site files', () => {
-  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 28);
+test('writes the 30 pages and the site files', () => {
+  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 30);
   for (const p of SITE_PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
   for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'feed.xml', 'es/feed.xml']) assert.ok(files.includes(f), f);
 });
@@ -96,7 +96,7 @@ test('live music: the three days in order, each with its places, and where the n
     const nights = page(id, 'en').match(/<li class="night card"[\s\S]*?<\/ul>/g).map((li) => [
       li.match(/class="night__day[^>]*>([^<]+)</)[1], ...[...li.matchAll(/class="night__venue"[^>]*>([^<]+)</g)].map((m) => m[1])]);
     assert.deepEqual(nights, [
-      ['Wednesday', 'Castaway’s Clubhouse &amp; Eatery', 'The Finish Line'],
+      ['Wednesday', 'The Finish Line'],
       ['Friday', 'Hard Rock Cafe Sosúa', 'Hotel Voramar'],
       ['Saturday', 'Hard Rock Cafe Sosúa', 'Smiley’s Bar', 'The Finish Line'],
     ], id);
@@ -132,8 +132,8 @@ test('tips: a heading per group, a card with its anchor per tip, official links'
 
 test('the home page and llms.txt lead to the sister guide of Cabarete', () => {
   for (const lang of LANGS) {
-    const card = page('home', lang).match(/<ul class="highlight-grid highlight-grid--three">[\s\S]*?<\/ul>/)[0];
-    assert.equal(count(card, 'class="guide-item__card card"'), 3, lang);
+    const card = page('home', lang).match(/<ul class="highlight-grid highlight-grid--plan">[\s\S]*?<\/ul>/)[0];
+    assert.equal(count(card, 'class="guide-item__card card"'), 4, lang);
     assert.ok(card.includes(`<a class="guide-item__card card" href="${SISTER.url[lang]}" rel="noopener">`), lang);
   }
   assert.ok(read('llms.txt').includes('Discover Cabarete, https://discovercabarete.com/'));
@@ -154,7 +154,7 @@ test('local scripts and styles carry a content version', () => {
 test('llms.txt and robots.txt', () => {
   const llms = read('llms.txt');
   for (const name of ['Punta Rusia', 'Smiley’s Bar', 'Casa Veintiuno', 'Booking is open for the four excursions', 'Book on SG Caribbean: https://caribbeansgtransferstours.com/excursions.html#tour-city', 'Book on Pop Catamaran Tours: https://popcatamarantours.com/catamaran-sosua/']) assert.ok(llms.includes(name), name);
-  for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Is the tap water in Sosúa safe to drink?',
+  for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Is the tap water in Sosúa safe to drink?', '## Health and services', 'Centro Médico Bournigal', 'Chill & Grill: ',
     `Page: ${ORIGIN}/eat/`, `${ORIGIN}/es/tips/`, `Contact: ${EMAIL}`]) assert.ok(llms.includes(part), part);
   const robots = read('robots.txt');
   assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`));

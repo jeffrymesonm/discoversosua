@@ -11,8 +11,9 @@ import { longDate } from './format.mjs';
 import { faqsOf } from './data/faq.mjs';
 import { postPageId, postsFor } from './data/blog/index.mjs';
 import { checkedOn } from '../tools/lib/freshness.mjs';
+import { mapUrl } from './maps.mjs';
 
-export { formatUsd, dayList } from './format.mjs';
+export { formatUsd, dayList, venueNights } from './format.mjs';
 
 /**
  * The phase-1 booking label. The only place it is written: phase 2 replaces this function.
@@ -31,6 +32,19 @@ export function bookingSoon(lang) {
  */
 export function bookingAction({ booking }, lang) {
   return `<a class="btn btn--primary" href="${attr(t(booking.url, lang))}" rel="noopener">${esc(ui('booking.on', lang).replace('{site}', booking.site))}</a>`;
+}
+
+/**
+ * What closes the card of a place: the button to Google Maps. The name of the place follows the
+ * label for screen readers, which may read the links of a page out of their cards.
+ * @param {{query: string, kind?: 'place'|'phone'|'spot'|'list'}} map - What to search for and what
+ *   the map gives (see src/maps.mjs).
+ * @param {string} name - Title of the card.
+ * @param {string} lang - Language code.
+ * @returns {string} Markup.
+ */
+export function mapAction({ query, kind = 'place' }, name, lang) {
+  return `<div class="info-card__actions"><a class="btn btn--secondary" href="${attr(mapUrl(query))}" rel="noopener">${esc(ui(`map.${kind}`, lang))}<span class="sr-only">: ${esc(name)}</span></a></div>`;
 }
 
 /**

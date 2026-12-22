@@ -3,7 +3,7 @@
  * from components.mjs so the data (the frequently asked questions) can use them too.
  */
 import { ui } from './i18n/ui.mjs';
-import { DAY_NAMES } from './data/music.mjs';
+import { DAY_NAMES, venueDays } from './data/music.mjs';
 
 /**
  * A price in US dollars, the Dominican way (comma for thousands, point for cents), in both languages.
@@ -44,6 +44,17 @@ export function formatTime(time) {
 export function dayList(days, lang) {
   const names = days.map((d, i) => (lang === 'es' && i > 0 ? DAY_NAMES[lang][d].toLowerCase() : DAY_NAMES[lang][d]));
   return listPhrase(names, lang);
+}
+
+/**
+ * When there is music at a place, as a phrase.
+ * @param {string} venueId - Venue id.
+ * @param {string} lang - Language code.
+ * @returns {string} E.g. "Wednesday and Saturday", or that it has no fixed night.
+ */
+export function venueNights(venueId, lang) {
+  const days = venueDays(venueId);
+  return days.length ? dayList(days, lang) : ui('music.noFixedNight', lang);
 }
 
 /**

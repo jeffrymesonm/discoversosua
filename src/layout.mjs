@@ -136,7 +136,7 @@ function footer(pageId, lang) {
             ${['eat', 'live-music', 'activities', 'excursions'].map(link).join('\n            ')}
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 100ms">
-            ${['getting-around', 'tips', 'blog', 'home'].map(link).join('\n            ')}
+            ${['getting-around', 'services', 'tips', 'blog', 'home'].map(link).join('\n            ')}
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 200ms">
             ${LANGS.map(langLink).join('\n            ')}

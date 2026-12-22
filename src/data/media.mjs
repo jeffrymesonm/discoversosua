@@ -44,6 +44,7 @@ const SRC = {
 
 const SHOWS = {
   aerial: { en: 'Playa Sosúa from the air: the turquoise bay, rows of umbrellas on the sand and the hotels of the town behind', es: 'Playa Sosúa desde el aire: la bahía turquesa, filas de sombrillas en la arena y los hoteles del pueblo detrás' },
+  town: { en: 'Sosúa from the air: the town on the cliff, Playa Alicia below it and the bay of Playa Sosúa behind', es: 'Sosúa desde el aire: el pueblo sobre el acantilado, Playa Alicia al pie y la bahía de Playa Sosúa detrás' },
   bay: { en: 'Sosúa bay seen from the cliff, with the beach on the far side', es: 'La bahía de Sosúa vista desde el acantilado, con la playa al otro lado' },
   headland: { en: 'A golden beach in Sosúa below a headland with hotels', es: 'Una playa dorada de Sosúa al pie de un saliente con hoteles' },
   snorkel: { en: 'A snorkeler underwater, surrounded by striped fish', es: 'Una persona haciendo snorkel bajo el agua, rodeada de peces rayados' },
@@ -92,13 +93,14 @@ export const MEDIA = [
   { file: 'assets/img/pages/live-music.webp', credit: SRC.guitarStage, shows: SHOWS.guitarStage },
   { file: 'assets/img/pages/activities.webp', credit: SRC.bay, shows: SHOWS.bay },
   { file: 'assets/img/pages/getting-around.webp', credit: SRC.charamicos, shows: SHOWS.charamicos },
+  { file: 'assets/img/pages/services.webp', credit: SRC.townAerial, shows: SHOWS.town },
   { file: 'assets/img/pages/tips.webp', credit: SRC.headland, shows: SHOWS.headland },
   { file: 'assets/img/pages/blog.webp', credit: SRC.beachBlog, shows: { en: 'Playa Sosúa: clear turquoise water, a few bathers and the hotels on the headland across the bay', es: 'Playa Sosúa: agua turquesa y clara, algunos bañistas y los hoteles sobre el saliente al otro lado de la bahía' } },
 
   // Blog
   { file: 'assets/img/blog/sosua-history.webp', credit: SRC.settlersWorkshop, shows: { en: 'Settlers at long rows of tables in the straw bag workshop of Sosúa, in the 1940s', es: 'Colonos ante largas filas de mesas en el taller de bolsos de paja de Sosúa, en los años 40' } },
   { file: 'assets/img/blog/sosua-cheese.webp', credit: SRC.cheeses, place: { en: 'Puglia, Italy', es: 'Apulia, Italia' }, shows: { en: 'Wheels of cheese aging on wooden shelves', es: 'Quesos madurando en estantes de madera' } },
-  { file: 'assets/img/blog/el-batey-los-charamicos.webp', credit: SRC.townAerial, shows: { en: 'Sosúa from the air: the town on the cliff, Playa Alicia below it and the bay of Playa Sosúa behind', es: 'Sosúa desde el aire: el pueblo sobre el acantilado, Playa Alicia al pie y la bahía de Playa Sosúa detrás' } },
+  { file: 'assets/img/blog/el-batey-los-charamicos.webp', credit: SRC.townAerial, shows: SHOWS.town },
   { file: 'assets/img/blog/snorkeling-diving.webp', credit: SRC.coral, shows: { en: 'Golden branching coral and a blue sea fan on a reef in Sosúa', es: 'Coral dorado en ramas y un abanico de mar azul en un arrecife de Sosúa' } },
   { file: 'assets/img/blog/samana.webp', credit: SRC.lasTerrenas, place: { en: 'Las Terrenas, Samaná', es: 'Las Terrenas, Samaná' }, shows: { en: 'A beach in Las Terrenas, with palm trees leaning over the sand', es: 'Una playa de Las Terrenas, con palmeras inclinadas sobre la arena' } },
   { file: 'assets/img/blog/public-transport.webp', credit: SRC.guagua, place: { en: 'north coast', es: 'costa norte' }, shows: { en: 'People getting into a white guagua, with two motorbikes parked in front', es: 'Gente subiendo a una guagua blanca, con dos motos estacionadas delante' } },

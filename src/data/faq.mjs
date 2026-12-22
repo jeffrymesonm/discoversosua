@@ -13,12 +13,13 @@ import { fareDates } from '../route-planner.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { SOSUA } from './place.mjs';
 import { RANKING, RESTAURANTS } from './restaurants.mjs';
-import { VENUES, DAY_NAMES, musicDays } from './music.mjs';
+import { VENUES, DAY_NAMES, musicDays, venueDays } from './music.mjs';
 import { ACTIVITIES } from './activities.mjs';
 import { EXCURSIONS } from './excursions.mjs';
 import { TRANSPORT, TRANSPORT_NOTE } from './transport.mjs';
 import { LINES } from './routes.mjs';
 import { BUSES } from './buses.mjs';
+import { SERVICES } from './services.mjs';
 import { TIPS } from './tips.mjs';
 import { POSTS, postPageId } from './blog/index.mjs';
 
@@ -88,7 +89,10 @@ function priceSentence(e, lang) {
 const restaurant = (id) => find(RESTAURANTS, id);
 const activity = (id) => find(ACTIVITIES, id);
 const transport = (id) => find(TRANSPORT, id);
+const service = (id) => find(SERVICES, id);
 const tip = (id) => find(TIPS, id);
+/** Places with live music but no fixed night. */
+const someNights = both((lang) => listPhrase(VENUES.filter((v) => !venueDays(v.id).length).map((v) => v.name), lang));
 const snorkel = activity('snorkel-diving');
 const mainBeach = activity('playa-sosua');
 const alicia = activity('playa-alicia');
@@ -213,7 +217,9 @@ export const FAQS = [
     answer: both((lang) => musicDays().map(({ day, venues }) => {
       const places = listPhrase(venues.map((v) => v.name), lang);
       return lang === 'en' ? `On ${DAY_NAMES.en[day]}: ${places}.` : `El ${DAY_NAMES.es[day].toLowerCase()}: ${places}.`;
-    }).concat(lang === 'en' ? 'Bands change, so check with the place before you go.' : 'Las bandas cambian, así que confirma con el lugar antes de ir.').join(' ')),
+    }).concat(lang === 'en'
+      ? [`Some nights, on no fixed day: ${someNights.en}.`, 'Bands change, so check with the place before you go.']
+      : [`Algunas noches, sin día fijo: ${someNights.es}.`, 'Las bandas cambian, así que confirma con el lugar antes de ir.']).join(' ')),
     sources: sourcesOf(...VENUES),
   },
   {
@@ -375,6 +381,41 @@ export const FAQS = [
     question: { en: 'Do I need to book the Caribe Tours bus in Sosúa?', es: '¿Hay que reservar el autobús de Caribe Tours en Sosúa?' },
     answer: both((lang) => ui('buses.text', lang)),
     sources: sourcesOf(BUSES),
+  },
+
+  {
+    id: 'nearest-hospital',
+    page: 'services',
+    question: { en: 'Is there a hospital in Sosúa?', es: '¿Hay hospital en Sosúa?' },
+    answer: both((lang) => (lang === 'en'
+      ? `Yes, ${service('centro-medico-cabarete').name.en}. ${service('centro-medico-cabarete').text.en} In Puerto Plata there is a bigger one, ${service('bournigal').name.en}. In an emergency, dial 911.`
+      : `Sí, el ${service('centro-medico-cabarete').name.es}. ${service('centro-medico-cabarete').text.es} En Puerto Plata hay uno más grande, el ${service('bournigal').name.es}. En una emergencia, marca el 911.`)),
+    sources: sourcesOf(service('centro-medico-cabarete'), service('bournigal'), service('call-911')),
+  },
+  {
+    id: 'pharmacy-late',
+    page: 'services',
+    question: { en: 'Is there a pharmacy open at night in Sosúa?', es: '¿Hay una farmacia abierta de noche en Sosúa?' },
+    answer: both((lang) => (lang === 'en'
+      ? `Until 11 PM, yes: ${service('farmacia-carol').name.en}, next to Sirena Market on the main road, which Google Maps lists as open until that time every day. For a medical emergency during the night, go to ${service('centro-medico-cabarete').name.en}.`
+      : `Hasta las 11 de la noche, sí: ${service('farmacia-carol').name.es}, al lado de Sirena Market en la carretera principal, que según Google Maps abre hasta esa hora todos los días. Si es una emergencia médica de madrugada, ve al ${service('centro-medico-cabarete').name.es}.`)),
+    sources: sourcesOf(service('farmacia-carol'), service('centro-medico-cabarete')),
+  },
+  {
+    id: 'atms',
+    page: 'services',
+    question: { en: 'Where are the banks and ATMs in Sosúa?', es: '¿Dónde están los bancos y cajeros de Sosúa?' },
+    answer: both((lang) => service('banks').text[lang]),
+    sources: sourcesOf(service('banks')),
+  },
+  {
+    id: 'groceries',
+    page: 'services',
+    question: { en: 'Where can I buy groceries in Sosúa?', es: '¿Dónde hago la compra en Sosúa?' },
+    answer: both((lang) => (lang === 'en'
+      ? `At ${service('playero').name.en}, on the main road where you turn into El Batey, or at ${service('sirena-market').name.en}, farther along toward Cabarete, which Google Maps lists as open 24 hours. For water, bread or a snack there are colmados, the small corner shops of every neighborhood.`
+      : `En el ${service('playero').name.es}, en la carretera principal, a la entrada de El Batey, o en ${service('sirena-market').name.es}, más adelante hacia Cabarete, que según Google Maps abre las 24 horas. Para agua, pan o algo de picar están los colmados, las tiendas pequeñas de cada barrio.`)),
+    sources: sourcesOf(service('playero'), service('sirena-market'), service('colmados')),
   },
 
   {

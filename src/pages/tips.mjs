@@ -45,7 +45,7 @@ export function render(lang) {
 
     ${faqSection('tips', lang)}
 
-    ${nextLinks('tips', lang, [{ page: 'getting-around', key: 'link.gettingAround' }, { page: 'excursions', key: 'link.excursions' }])}
+    ${nextLinks('tips', lang, [{ page: 'services', key: 'link.services' }, { page: 'getting-around', key: 'link.gettingAround' }, { page: 'excursions', key: 'link.excursions' }])}
   </main>`;
   return { title: ui('page.tips.title', lang), description: ui('page.tips.description', lang), main, jsonLd: [], scripts: [] };
 }

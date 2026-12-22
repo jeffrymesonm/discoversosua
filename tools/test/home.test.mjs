@@ -60,7 +60,7 @@ test('the opening exists only on the home page, and only JavaScript starts it', 
     assert.match(h, /assets\/js\/intro-gate\.js\?v=/);
     assert.match(h, /assets\/css\/mask\.css\?v=/);
   }
-  for (const id of ['eat', 'live-music', 'activities', 'excursions', 'getting-around', 'tips']) {
+  for (const id of ['eat', 'live-music', 'activities', 'excursions', 'getting-around', 'services', 'tips']) {
     for (const l of LANGS) assert.doesNotMatch(page(id, l), /preloader\.js|intro-gate\.js|data-preloader/, `${id}/${l}`);
   }
 });
@@ -98,11 +98,11 @@ test('the tonight card is about real places, so it shows no stock photo', () => 
 test('the tonight card gets each night with how many places have music, picking none', () => {
   const nights = (lang) => JSON.parse(page('home', lang).match(/data-nights="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
   assert.deepEqual(nights('en'), [
-    { day: 3, where: '2\u00A0places' },
+    { day: 3, where: 'The Finish Line' },
     { day: 5, where: '2\u00A0places' },
     { day: 6, where: '3\u00A0places' },
   ]);
-  assert.deepEqual(nights('es').map((n) => n.where), ['2\u00A0sitios', '2\u00A0sitios', '3\u00A0sitios']);
+  assert.deepEqual(nights('es').map((n) => n.where), ['The Finish Line', '2\u00A0sitios', '3\u00A0sitios']);
   assert.match(page('home', 'es'), /data-day-names="\[&quot;Dom&quot;,&quot;Lun&quot;,&quot;Mar&quot;,&quot;Mié&quot;/);
 });
 

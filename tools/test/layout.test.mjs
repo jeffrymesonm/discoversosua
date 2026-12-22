@@ -128,7 +128,7 @@ test('day lists read naturally in each language', () => {
 });
 
 test('inner pages mark the session, so going home later skips the opening', () => {
-  for (const id of ['eat', 'live-music', 'activities', 'excursions', 'getting-around', 'tips']) {
+  for (const id of ['eat', 'live-music', 'activities', 'excursions', 'getting-around', 'services', 'tips']) {
     for (const lang of LANGS) assert.match(doc(id, lang), /sessionStorage\.setItem\('ds-intro-seen', '1'\)/, `${id}/${lang}`);
   }
   for (const lang of LANGS) assert.doesNotMatch(doc('home', lang), /sessionStorage\.setItem\('ds-intro-seen'/);

@@ -1,13 +1,14 @@
 /**
  * live-music.mjs — /live-music/: the days with live music and who plays where (other days have no
- * fixed night in the guide and are not shown), where those nights come from, and what each place is.
+ * fixed night in the guide and are not shown), where those nights come from, and what each place is,
+ * with its link to Google Maps.
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { venueListNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, dayList, faqSection } from '../components.mjs';
+import { pageHero, nextLinks, venueNights, faqSection, mapAction } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
-import { VENUES, NIGHTS, DAY_NAMES, musicDays } from '../data/music.mjs';
+import { VENUES, DAY_NAMES, musicDays } from '../data/music.mjs';
 
 /**
  * @param {string} lang - Language code.
@@ -20,14 +21,12 @@ export function render(lang) {
             ${venues.map((v) => `<li><a class="night__venue" href="#${attr(v.id)}">${esc(v.name)}</a></li>`).join('\n            ')}
           </ul>
         </li>`).join('\n        ');
-  const places = VENUES.map((v, i) => {
-    const when = dayList(NIGHTS.filter((n) => n.venue === v.id).map((n) => n.day), lang);
-    return `<article class="info-card card" id="${attr(v.id)}" data-reveal style="--delay: ${(i % 3) * 80}ms">
+  const places = VENUES.map((v, i) => `<article class="info-card card" id="${attr(v.id)}" data-reveal style="--delay: ${(i % 3) * 80}ms">
           <h3 class="info-card__title display">${esc(v.name)}</h3>
-          <p class="info-card__meta">${esc(when)}</p>
+          <p class="info-card__meta">${esc(venueNights(v.id, lang))}</p>
           <p class="info-card__text">${esc(t(v.description, lang))}</p>
-        </article>`;
-  }).join('\n        ');
+          ${mapAction(v.map, v.name, lang)}
+        </article>`).join('\n        ');
   const main = `<main id="main" data-menu-inert>
     ${pageHero({ pageId: 'live-music', lang })}
 

@@ -58,5 +58,5 @@ test('self-hosted fonts are present', () => {
 });
 
 test('photos that need a credit are used only on activity cards and in the blog, where the note prints it', () => {
-  for (const m of MEDIA.filter((x) => x.credit.licenseUrl)) assert.match(m.file, /^assets\/img\/(activities\/|blog\/|pages\/blog\.webp$)/, m.file);
+  for (const m of MEDIA.filter((x) => x.credit.licenseUrl)) assert.match(m.file, /^assets\/img\/(activities\/|blog\/|pages\/(blog|services)\.webp$)/, m.file);
 });
