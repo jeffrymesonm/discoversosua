@@ -1,0 +1,1941 @@
+/*
+ * styles.css — Discover Sosúa. Adapted from the team's cream-paper template: handwritten
+ * display face, framed hero, photo trail and filterable grid, recoloured for the sea.
+ * Order: fonts · tokens · base · shared pieces (card, buttons, label) · backdrop · nav + menu ·
+ * hero · mood (photo trail) · guide grid · footer · animation states · reduced motion.
+ * The pages' own blocks (page header, info cards, tables) come at the end.
+ * Breakpoints (min-width): 768 md · 1024 lg · 1280 xl · 1536 2xl.
+ */
+
+/* ============ Fonts (self-hosted, SIL OFL 1.1: assets/fonts/OFL.txt) ============ */
+@font-face {
+  font-family: "Shantell Sans";
+  src: url("../fonts/shantell-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============ Tokens ============ */
+:root {
+  --color-bg: #f5f0e8;
+  --color-fg: #12282b;
+  --color-card: #ede7db;
+  --color-white: #ffffff;
+  --color-accent: #0b6b74;
+  --color-accent-dark: #095a62;
+  --color-muted: rgba(18, 40, 43, 0.72); /* AA (≥ 4.5:1) on the page and on cards */
+
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Shantell Sans", "Segoe Print", "Bradley Hand", cursive;
+  /* Shantell Sans axes: informal letterforms and a bouncing baseline (more bounce on wordmarks). */
+  --display-axes: "INFM" 100, "BNCE" 60, "SPAC" 0;
+  --wordmark-axes: "INFM" 100, "BNCE" 80, "SPAC" 0;
+
+  --radius: 1.75rem;
+  --max-w: 72rem;
+  --gutter: 1.5rem;
+  --pad: 0.25rem;        /* padding of photo cards; labels sit 2 × --pad from the edge */
+  --gap: 0.75rem;        /* gap and padding inside event cards */
+  --control-h: 3.35rem;  /* buttons, filters, menu toggle */
+
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-menu: cubic-bezier(0.9, 0, 0.1, 1);
+  --ease-menu-item: cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --pad: 0.5rem;
+    --gap: 0.875rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --pad: 0.75rem;
+    --gap: 1rem;
+  }
+}
+
+/* ============ Base ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* While the menu is open the page behind it must not scroll. The scrollbar gutter stays
+   reserved (no layout jump) and shows the root background, so it turns dark halfway
+   through the menu's wipe; the page itself is painted by .backdrop. */
+html.menu-open {
+  overflow: hidden;
+  background: var(--color-fg);
+  transition: background-color 0s linear 0.35s;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: inherit;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ============ Shared pieces ============ */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Handwritten display face: every title, card label and the wordmarks. */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Giant brand name in the hero and the footer. fit-text.js sets the exact size from the real
+   text width; this starting size (container width / 8, right for "Discover Sosúa") keeps it
+   inside the container without JavaScript. Adjust the divisor if the brand name changes length. */
+.wordmark {
+  font-size: calc((min(100vw, var(--max-w)) - 2 * var(--gutter)) / 8);
+  font-variation-settings: var(--wordmark-axes);
+  font-weight: 650;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+/* Cream "paper" surface: soft gradient, hairline border, tiny shadow. */
+.card {
+  border: 1px solid var(--color-card);
+  background: linear-gradient(to bottom right, rgba(237, 231, 219, 0.8), rgba(237, 231, 219, 0.4));
+  box-shadow: var(--shadow-soft);
+}
+
+/* Frosted variant for pieces that sit over photos or scrolling content. */
+.glass {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control-h);
+  min-height: var(--control-h);
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Sea-turquoise button with a long, layered shadow and a light inner top edge. */
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-white);
+  box-shadow:
+    inset 0 3px 1px 0 rgba(245, 240, 232, 0.2),
+    0 0.84px 0.5px -0.31px rgba(18, 40, 43, 0.13),
+    0 1.99px 1.19px -0.63px rgba(18, 40, 43, 0.13),
+    0 3.63px 2.18px -0.94px rgba(18, 40, 43, 0.13),
+    0 6.04px 3.62px -1.25px rgba(18, 40, 43, 0.13),
+    0 9.75px 5.85px -1.56px rgba(18, 40, 43, 0.13),
+    0 15.96px 9.57px -1.88px rgba(18, 40, 43, 0.13),
+    0 27.48px 16.49px -2.19px rgba(18, 40, 43, 0.13),
+    0 50px 30px -2.5px rgba(18, 40, 43, 0.13);
+}
+
+.btn--primary:hover {
+  background: var(--color-accent-dark);
+}
+
+.btn--secondary {
+  border: 1px solid var(--color-white);
+  background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.8), var(--color-white));
+  color: var(--color-fg);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn--secondary:hover {
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+/* "Booking opens soon": shaped like a button so it sits where the booking button will go in
+   phase 2, but it is plain text (no link, no focus), so nothing on the page is a dead control. */
+.btn--soon {
+  border: 1.5px dashed var(--color-accent);
+  background: transparent;
+  color: var(--color-accent-dark);
+  cursor: default;
+}
+
+.btn--soon:hover {
+  transform: none;
+}
+
+/* Frosted name tag at the bottom of a photo card. */
+.label {
+  position: absolute;
+  right: calc(var(--pad) * 2);
+  bottom: calc(var(--pad) * 2);
+  left: calc(var(--pad) * 2);
+  padding: var(--pad);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+/* Long names wrap onto a second line instead of being cut off. Sizes follow the card
+   width: two columns on phones, three on tablets, four from 1024 px; small floating cards. */
+.label__text {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .guide-item .label__text {
+    font-size: 1.375rem;
+    line-height: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .guide-item .label__text {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .float-card .label__text {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+/* Centered section header (tag, title, intro). */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-block: 5rem;
+}
+
+.section__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.section__title {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.section__text {
+  font-size: 1rem;
+  line-height: 1.375;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .section {
+    gap: 2.5rem;
+  }
+
+  .section__title {
+    max-width: 80%;
+    font-size: 3.75rem;
+  }
+
+  .section__text {
+    max-width: 70%;
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .section__title {
+    font-size: 4.5rem;
+  }
+
+  .section__text {
+    font-size: 1.25rem;
+  }
+}
+
+/* ============ Backdrop: blurred light-and-shadow shapes, fixed behind everything ============ */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--color-bg);
+  pointer-events: none;
+}
+
+.backdrop__shapes {
+  position: absolute;
+  inset: 0;
+  filter: blur(64px);
+}
+
+.backdrop__shape {
+  position: absolute;
+  border-radius: 100%;
+  background: var(--color-fg);
+}
+
+.backdrop__shape:nth-child(1) {
+  top: 0;
+  left: 50%;
+  width: 9vw;
+  height: 110vh;
+  height: 110lvh;
+  opacity: 0.15;
+  translate: -120% -50%;
+  rotate: -52.5deg;
+}
+
+.backdrop__shape:nth-child(2) {
+  top: -20vh;
+  right: 2.5vw;
+  width: 12.5vw;
+  height: 100vh;
+  height: 100lvh;
+  opacity: 0.15;
+  rotate: -60deg;
+}
+
+.backdrop__shape:nth-child(3) {
+  top: -20vh;
+  left: 2vw;
+  width: 15vw;
+  height: 150vh;
+  height: 150lvh;
+  opacity: 0.2;
+  rotate: -45deg;
+}
+
+.backdrop__shape:nth-child(4) {
+  top: -30vh;
+  left: 0;
+  width: 10vw;
+  height: 70vh;
+  height: 70lvh;
+  opacity: 0.15;
+  rotate: -45deg;
+}
+
+.backdrop__shape:nth-child(5) {
+  bottom: -40vh;
+  left: 0;
+  width: 120vw;
+  height: 50vh;
+  height: 50lvh;
+  opacity: 0.1;
+  rotate: -20deg;
+}
+
+/* ============ Nav bar + fullscreen menu ============ */
+.site-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.site-nav__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.site-nav__bar > * {
+  pointer-events: auto;
+}
+
+/* The brand gets a frosted pill once the page scrolls, so it stays readable over content. */
+.site-nav__logo {
+  position: relative;
+  isolation: isolate;
+  margin-left: -1rem;
+  padding: 0.625rem 1rem;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+  white-space: nowrap;
+  transition: color 0.5s ease;
+}
+
+.site-nav__logo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--color-card);
+  border-radius: inherit;
+  background: rgba(237, 231, 219, 0.75);
+  box-shadow: var(--shadow-soft);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.is-scrolled .site-nav__logo::before {
+  opacity: 1;
+}
+
+.menu-open .site-nav__logo {
+  color: var(--color-bg);
+}
+
+.menu-open .site-nav__logo::before {
+  opacity: 0;
+}
+
+.site-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Phones: the brand, the "Excursions" button and the menu button don't fit on one row, so the bar
+   drops "Excursions" (the hero button and the menu still lead there). */
+@media (max-width: 479px) {
+  .site-nav__cta {
+    display: none;
+  }
+}
+
+/* Without JavaScript the menu cannot open: hide its button (the footer links every page). */
+html:not(.js) .menu-toggle {
+  display: none;
+}
+
+.menu-toggle {
+  position: relative;
+  flex: none;
+  width: var(--control-h);
+  padding: 0;
+}
+
+.menu-toggle__line {
+  position: absolute;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--color-bg);
+  transform: translateY(-4px);
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle__line + .menu-toggle__line {
+  transform: translateY(4px);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line {
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line + .menu-toggle__line {
+  transform: rotate(-45deg);
+}
+
+/* ES / EN switch: frosted pill in the bar (tablet and up), text buttons inside the menu. */
+.lang-switch {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  height: var(--control-h);
+  padding: 0.3125rem;
+  border-radius: 999px;
+}
+
+.lang-switch__option {
+  height: 100%;
+  min-width: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.lang-switch__option:hover {
+  color: var(--color-fg);
+}
+
+.lang-switch__option[aria-current="true"] {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+@media (min-width: 768px) {
+  .site-nav .lang-switch {
+    display: flex;
+  }
+}
+
+.lang-switch--menu {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  display: flex;
+  height: 2.75rem;
+  transform: translateX(-50%);
+}
+
+.lang-switch--menu .lang-switch__option {
+  padding: 0 1rem;
+  color: rgba(245, 240, 232, 0.65);
+}
+
+.lang-switch--menu .lang-switch__option:hover {
+  color: var(--color-bg);
+}
+
+.lang-switch--menu .lang-switch__option[aria-current="true"] {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+.menu .lang-switch__option:focus-visible,
+.menu__link:focus-visible {
+  outline-color: var(--color-bg);
+}
+
+/* Menu rows clip their overflow (for the slide-up), so the focus ring is drawn inside. */
+.menu__link:focus-visible {
+  outline-offset: -4px;
+}
+
+/* The overlay wipes down from the top edge (clip-path) and the links slide up behind masks. */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-fg);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+  visibility: hidden;
+  pointer-events: auto;
+  transition: clip-path 0.7s var(--ease-menu), visibility 0s linear 0.7s;
+}
+
+.menu.is-open {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  visibility: visible;
+  transition: clip-path 0.7s var(--ease-menu), visibility 0s;
+}
+
+.menu__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu__item {
+  overflow: hidden;
+}
+
+.menu__item:not(:last-child) {
+  border-bottom: 1px solid rgba(245, 240, 232, 0.2);
+}
+
+.menu__link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  color: var(--color-bg);
+  transform: translateY(100%);
+  /* Closing: last link leaves first. --count is set by menu.js (defaults to 3). */
+  transition: transform 0.5s var(--ease-menu-item) calc((var(--count, 3) - 1 - var(--i)) * 50ms);
+}
+
+.menu.is-open .menu__link {
+  transform: translateY(0);
+  transition-delay: calc(300ms + var(--i) * 50ms);
+}
+
+.menu__label {
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition: margin 0.3s ease;
+}
+
+.menu__icon {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  transition: transform 0.3s ease, margin 0.3s ease;
+}
+
+.menu__link:hover .menu__label,
+.menu__link:focus-visible .menu__label {
+  margin-left: 1rem;
+}
+
+.menu__link:hover .menu__icon,
+.menu__link:focus-visible .menu__icon {
+  margin-right: 1rem;
+  transform: rotate(45deg);
+}
+
+@media (min-width: 768px) {
+  .menu__label {
+    font-size: 6rem;
+  }
+
+  .menu__icon {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+
+/* ============ Hero ============ */
+.hero {
+  position: relative;
+  overflow-x: clip;
+  padding: 6.25rem 0 5rem;
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.hero__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+
+/* fit-text.js sets the exact font size so the wordmark spans the container.
+   The bottom padding leaves room for letters that bounce below the line. */
+.hero__title {
+  width: 100%;
+  padding-bottom: 0.14em;
+}
+
+.hero__text {
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.375;
+  text-align: right;
+  text-wrap: balance;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.hero__media {
+  position: relative;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hero__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: rgba(18, 40, 43, 0.05);
+}
+
+.hero__video,
+.hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Floating cards that overlap the hero frame. */
+.float-card {
+  position: absolute;
+  z-index: 2;
+  width: 7rem;
+}
+
+.float-card--left {
+  bottom: 30%;
+  left: 3.25rem;
+}
+
+.float-card--right {
+  bottom: 14%;
+  right: 3.25rem;
+}
+
+.float-card__inner {
+  position: relative;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+
+.float-card__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.float-card--right .float-card__img {
+  aspect-ratio: 1;
+}
+
+/* The tonight card is about real places, so it says "Live music" by hand instead of showing a stock photo. */
+.float-card__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 4;
+  padding: 0 0.25rem 4rem; /* the two-line label sits over the lower half */
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--color-accent), #0e8a95);
+  color: var(--color-bg);
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: 7.5rem;
+  }
+
+  .hero__inner {
+    gap: 3rem;
+  }
+
+  .hero__text {
+    width: 50%;
+    font-size: 1.125rem;
+  }
+
+  .hero__actions {
+    margin-top: 0.5rem;
+  }
+
+  .hero__frame {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .float-card--left {
+    left: max(5rem, calc((100% - var(--max-w)) / 2 - 2rem));
+  }
+
+  .float-card--right {
+    right: max(5rem, calc((100% - var(--max-w)) / 2 - 2rem));
+  }
+}
+
+@media (min-width: 1280px) {
+  .float-card__mark {
+    padding-bottom: 5.5rem;
+  }
+
+  .hero__media {
+    padding: 0.75rem;
+  }
+
+  .float-card {
+    width: 12rem;
+  }
+
+  .float-card--left {
+    left: max(7.5rem, calc((100% - var(--max-w)) / 2 - 4.5rem));
+  }
+
+  .float-card--right {
+    right: max(7.5rem, calc((100% - var(--max-w)) / 2 - 4.5rem));
+  }
+}
+
+@media (min-width: 1536px) {
+  .hero__text {
+    font-size: 1.25rem;
+  }
+
+  .hero__media {
+    padding: 1rem;
+  }
+
+  .float-card {
+    width: 13rem;
+  }
+
+  .float-card--left {
+    left: max(8rem, calc((100% - var(--max-w)) / 2 - 5rem));
+  }
+
+  .float-card--right {
+    right: max(8rem, calc((100% - var(--max-w)) / 2 - 5rem));
+  }
+}
+
+/* ============ Mood: centered prompt with a photo trail behind it ============ */
+.mood {
+  position: relative;
+  overflow-x: clip;
+  padding-block: 15rem;
+}
+
+.mood__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.mood__title {
+  font-size: 1.875rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.mood__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.trail {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.trail__item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(9rem, 22vw, 15rem);
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.trail__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .mood__title {
+    font-size: 3rem;
+  }
+
+  .mood__actions {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .mood__title {
+    font-size: 3.75rem;
+  }
+}
+
+/* ============ Guide: filters + card grid ============ */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.filter {
+  position: relative;
+  isolation: isolate;
+  min-height: var(--control-h);
+  padding: 0 2rem;
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 1rem;
+  transition: color 0.3s ease, transform 0.3s var(--ease-out);
+}
+
+.filter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-fg);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.filter:hover {
+  transform: translateY(-2px);
+}
+
+.filter[aria-pressed="true"] {
+  color: var(--color-bg);
+}
+
+.filter[aria-pressed="true"]::before {
+  opacity: 1;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.guide-item[hidden] {
+  display: none;
+}
+
+/* Guide card: a photo (or the category written by hand) above the name and one line of detail.
+   The whole card is the link. */
+.guide-item__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: var(--pad) var(--pad) 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.guide-item__card:hover {
+  transform: translateY(-3px);
+}
+
+.guide-item__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - var(--pad));
+}
+
+.guide-item__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--radius) - var(--pad));
+  background: linear-gradient(135deg, rgba(11, 107, 116, 0.16), rgba(11, 107, 116, 0.05));
+  color: var(--color-accent);
+  font-size: clamp(1.4rem, 3vw, 2.25rem);
+}
+
+.guide-item__mark--long {
+  padding-inline: 0.25rem;
+  font-size: clamp(1rem, 2.1vw, 1.65rem);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.guide-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-inline: 0.75rem;
+}
+
+.guide-item__title {
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.guide-item__meta {
+  color: var(--color-accent-dark);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.guide-item__text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Four excursions, then three planning cards, under the guide. */
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Three cards with a paragraph each: one per row on phones, with a wide photo. */
+@media (max-width: 767px) {
+  .highlight-grid--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .highlight-grid--three .guide-item__img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.section__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* Cards that a filter brings back slide in one after another (--order set by guide-filter.js). */
+.guide-item.is-entering {
+  animation: item-in 0.55s var(--ease-out) both;
+  animation-delay: calc(var(--order, 0) * 60ms);
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.guide-grid.is-leaving {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+@media (min-width: 768px) {
+  .filters {
+    margin-top: 0.75rem;
+  }
+
+  .guide-item__title {
+    font-size: 1.4rem;
+  }
+
+  .highlight-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .highlight-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .guide-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .guide-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .guide-grid {
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .guide-grid {
+    gap: 1.25rem;
+  }
+}
+
+/* ============ Footer ============ */
+.site-footer {
+  margin-top: 5rem;
+  padding-block: 3.75rem;
+  border-radius: 2rem 2rem 0 0;
+  overflow: hidden;
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-bg);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* fit-text.js scales the wordmark to the full container width. */
+.site-footer__brand {
+  padding-block: 2.5rem;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  transition: opacity 0.3s ease;
+}
+
+.footer-link:hover {
+  opacity: 0.75;
+}
+
+.footer-link__icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.site-footer__contact {
+  overflow-wrap: anywhere;
+}
+
+.site-footer__sister a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* A little smaller on 320px phones, so the address stays on one line. */
+.site-footer__email {
+  font-size: min(1rem, 4.6vw);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: opacity 0.3s ease;
+}
+
+.site-footer__email:hover {
+  opacity: 0.75;
+}
+
+.site-footer__legal {
+  color: rgba(245, 240, 232, 0.6);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    gap: 5rem;
+  }
+
+  .site-footer__nav {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* ============ Inner pages: header, blocks, cards, tables ============ */
+.page-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 7rem;
+}
+
+.page-hero__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 54rem;
+}
+
+.page-hero__title {
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  line-height: 1;
+  padding-bottom: 0.1em;
+  text-wrap: balance;
+}
+
+.page-hero__lead {
+  max-width: 46rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.page-hero__media {
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.page-hero__frame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: rgba(18, 40, 43, 0.05);
+}
+
+.page-hero__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 4rem 1rem;
+}
+
+.block__title {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.block__text {
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Links to a card (#la-casita-de-papi) stop below the fixed bar. */
+.info-card {
+  position: relative;
+  scroll-margin-top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xl);
+}
+
+.info-card__media {
+  margin: -1rem -1rem 0.5rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 0.5rem);
+}
+
+.info-card__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+
+.info-card__title {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.info-card__meta {
+  color: var(--color-accent-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.info-card__text {
+  line-height: 1.55;
+}
+
+.info-card__actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.source-note {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.source-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* "Facts checked on …" under the quick answer of an inner page. */
+.page-hero__checked {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Frequently asked questions: one card per question, the answer always visible. One column on
+   phones, two from 1024 px. */
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.faq__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+}
+
+.faq__question {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.faq__answer {
+  line-height: 1.55;
+}
+
+/* Live music: one card per day that has it. On phones one row each (day, then places); from 768 px
+   three cards side by side. */
+.nights {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.night {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xl);
+}
+
+.night__day {
+  color: var(--color-accent);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.night__venues {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.night__venue {
+  display: inline-block;
+  padding-block: 0.3rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.3s ease;
+}
+
+.night__venue:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Excursions: photo + body, prices and the booking label. */
+.trips {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.trip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: var(--gap);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xl);
+  scroll-margin-top: 6rem;
+}
+
+.trip__media {
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 0.25rem);
+  aspect-ratio: 4 / 3;
+}
+
+.trip__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trip__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.25rem 0.5rem 0.75rem;
+}
+
+.trip__title {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.trip__summary {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.45;
+}
+
+.facts li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 0.2rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.trip__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+}
+
+.trip__price strong {
+  color: var(--color-accent-dark);
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 1.75rem;
+  font-weight: 650;
+}
+
+.trip__price span {
+  color: var(--color-muted);
+}
+
+/* Wide tables scroll sideways inside their card instead of widening the page. */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.price-table caption {
+  margin-bottom: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.price-table th,
+.price-table td {
+  padding: 0.55rem 0.35rem;
+  border-bottom: 1px solid var(--color-card);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-table thead th {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.price-table tbody th {
+  font-weight: 500;
+}
+
+.boats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boats figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.boats__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 0.75rem);
+}
+
+.boats figcaption {
+  font-size: 0.85rem;
+}
+
+/* Each boat opens its page on the site that books it: the underline says so. */
+.boats__link {
+  display: block;
+  border-radius: calc(var(--radius) - 0.75rem);
+}
+
+.boats__link figcaption {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.boats__link:hover figcaption {
+  color: var(--color-accent-dark);
+}
+
+.trip__actions {
+  padding-top: 0.25rem;
+}
+
+/* A long label takes two lines on a narrow phone instead of leaving the card. */
+.trip__actions .btn,
+.info-card__actions .btn {
+  max-width: 100%;
+  padding-block: 0.6rem;
+  text-align: center;
+  white-space: normal;
+}
+
+/* Under a photo: "Photo: <place>" when it shows another place than the one named next to it, or its
+   author and license when the license asks for them. */
+.photo-note {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.photo-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.page-hero__media .photo-note {
+  padding: 0.5rem 0.75rem 0.25rem;
+}
+
+/* "Keep exploring" at the end of every inner page. */
+.next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 5rem 1rem;
+  text-align: center;
+}
+
+.next__title {
+  font-size: 2rem;
+}
+
+.next__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block: 6rem;
+}
+
+.not-found__brand {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+}
+
+.not-found__title {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.05;
+}
+
+@media (min-width: 768px) {
+  .page-hero {
+    padding-top: 8.5rem;
+  }
+
+  .page-hero__frame {
+    aspect-ratio: 21 / 9;
+  }
+
+  .block__title {
+    font-size: 3rem;
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .night {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 1.5rem;
+  }
+
+  .boats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .next__title {
+    font-size: 2.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .info-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .info-grid--wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faq {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+  }
+
+  .trip__media {
+    position: sticky;
+    top: 6rem;
+    aspect-ratio: 4 / 5;
+  }
+
+  .trip__body {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+}
+
+/* ============ Animation states (only with JS; see the <head> script) ============ */
+
+/* Hero entrance, started by html.hero-in (intro.js, or the <head> safety timer). */
+.js .hero__title {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.js .hero__actions,
+.js .hero__media {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.js .hero__actions {
+  transition-delay: 0.55s;
+}
+
+.js .hero__media {
+  transition-delay: 0.7s;
+}
+
+.js .float-card__inner {
+  opacity: 0;
+  scale: 0.85;
+  transition: opacity 0.8s var(--ease-out) 1.1s, scale 0.8s var(--ease-out) 1.1s;
+}
+
+.hero-in .hero__title,
+.hero-in .hero__actions,
+.hero-in .hero__media,
+.hero-in .float-card__inner {
+  opacity: 1;
+  transform: none;
+  scale: 1;
+}
+
+/* Word-by-word blur-in (words.js wraps each word in .word). */
+.js [data-words] .word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.6s var(--ease-out), filter 0.6s var(--ease-out);
+  transition-delay: calc(var(--w, 0) * 40ms + var(--words-delay, 0ms));
+}
+
+.js .hero__text {
+  --words-delay: 250ms;
+}
+
+.js [data-words].is-in .word,
+.hero-in .hero__text .word {
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* Scroll reveals (reveal.js adds .is-visible once). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+
+.js [data-reveal="fade"] {
+  transform: none;
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============ Reduced motion: everything is shown at once, nothing drifts ============ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .js .hero__title,
+  .js .hero__actions,
+  .js .hero__media,
+  .js .float-card__inner,
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    scale: 1;
+  }
+
+  .js [data-words] .word {
+    opacity: 1;
+    filter: none;
+  }
+}

@@ -1,0 +1,209 @@
+/*
+ * preloader.css — The opening of the home page, adapted from the construction template's preloader.
+ * Turquoise screen; a window shaped like a diving mask (--mask-shape, generated into mask.css)
+ * shows Sosúa photos while a counter rolls from 00 to 100, then opens into the hero photo
+ * (--mask-frame, the same number of points, so the browser can morph one into the other).
+ * Only shown while <html> has .is-preloading (set by assets/js/intro-gate.js) and not yet .preloader-done.
+ */
+
+html.is-preloading:not(.preloader-done) {
+  overflow: hidden;
+  background-color: var(--color-accent);
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1500; /* above the fixed bar (1000), below the skip link (2000) */
+  display: none;
+}
+
+.is-preloading:not(.preloader-done) .preloader {
+  display: block;
+}
+
+/* The hero frame stays hidden under the preloader's copy until the copy has landed on it. */
+.is-preloading:not(.preloader-done) .hero__media {
+  visibility: hidden;
+}
+
+.preloader.is-placing {
+  pointer-events: none;
+}
+
+.preloader__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transition: opacity 0.8s var(--ease-in-out);
+}
+
+.preloader.is-placing .preloader__bg {
+  opacity: 0;
+}
+
+/*
+ * The window sits exactly over the hero frame (preloader.js copies its box), shrunk and moved to
+ * the middle of the screen, cut to the mask's outline. The exit flattens the mask into the
+ * rectangle and finally drops the transform so it lands on the real photo.
+ */
+.preloader__window {
+  --dx: 0px;
+  --dy: 0px;
+  --s: 0.58;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) scale(var(--s));
+  transform-origin: 50% 50%;
+  clip-path: var(--mask-shape);
+  /* No transform transition while counting: a re-layout (fonts, resize) must not drift. */
+  transition:
+    opacity 0.5s var(--ease-out),
+    clip-path 0.6s var(--ease-in-out);
+  will-change: transform;
+}
+
+.preloader.is-ready .preloader__window {
+  opacity: 1;
+}
+
+.preloader.is-flattening .preloader__window {
+  clip-path: var(--mask-frame);
+}
+
+.preloader.is-placing .preloader__window {
+  transform: translate(0px, 0px) scale(1);
+  transition:
+    opacity 0.5s var(--ease-out),
+    clip-path 0.6s var(--ease-in-out),
+    transform 0.9s var(--ease-in-out);
+}
+
+.preloader__window img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preloader__slides {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.45s ease;
+}
+
+.preloader__slides img {
+  opacity: 0;
+}
+
+.preloader__slides img.is-active {
+  opacity: 1;
+}
+
+.preloader.is-expanding .preloader__slides {
+  opacity: 0;
+}
+
+.preloader__meta {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.preloader.is-ready .preloader__meta {
+  opacity: 1;
+}
+
+.preloader.is-expanding .preloader__meta {
+  opacity: 0;
+}
+
+.preloader__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-bg);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+  transition: transform 0.3s var(--ease-out);
+}
+
+/* Rolling counter: each digit is a strip of 0–9 that slides to the current value. */
+.preloader__count {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: flex;
+  color: var(--color-bg);
+  font-family: var(--font-display);
+  /* No bouncing baseline here: the digits roll inside 1em-tall slots. */
+  font-variation-settings: "INFM" 100, "BNCE" 0, "SPAC" 0;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.count__slot {
+  display: block;
+  width: 1ch;
+  height: 1em;
+  overflow: hidden;
+  transition: width 0.3s var(--ease-out);
+}
+
+.count__slot--hundreds {
+  width: 0;
+}
+
+.preloader__count.is-full .count__slot--hundreds {
+  width: 1ch;
+}
+
+.count__strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.count__strip span {
+  display: block;
+  height: 1em;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .preloader__count {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .preloader__count {
+    font-size: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none !important;
+  }
+}
+
+/* While the opening plays, the hero frame skips its own fade-in: the window lands on it, so it must
+   already be in place when the preloader hands over. */
+.js.is-preloading .hero__media {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}

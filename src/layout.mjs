@@ -1,0 +1,213 @@
+/**
+ * layout.mjs — The page shell around every page's <main>: <head> (meta, SEO, social previews and
+ * the page's JSON-LD graph, fonts, styles),
+ * the fixed bar with the full-screen menu and the EN/ES switch, and the footer with the giant
+ * handwritten brand. Its links lead to real pages.
+ * The layout adds no <h1>: each page brings exactly one.
+ */
+import { esc, attr } from '../tools/lib/html.mjs';
+import { seoHeadTags, jsonLdScript, absoluteUrl } from '../tools/lib/seo.mjs';
+import { graph, webPageNode, breadcrumbNode } from '../tools/lib/schema.mjs';
+import { imageSize } from '../tools/lib/image-size.mjs';
+import { BRAND, EMAIL, SISTER, PAGES, LANGS, relativeHref, rootPrefix } from './site.mjs';
+import { ui } from './i18n/ui.mjs';
+import { t } from './text.mjs';
+import { media } from './data/media.mjs';
+
+/** Scripts every page loads, in order; a page's own scripts go before "menu". */
+const COMMON_SCRIPTS = { before: ['fit-text', 'words'], after: ['menu', 'scroll-effects', 'reveal', 'footer-year'] };
+
+/** Mark for the browser tab: turquoise disc with a cream diving mask. */
+const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230b6b74'/%3E%3Cpath d='M9 10h14a3.5 3.5 0 0 1 3.5 3.5v3.5a5 5 0 0 1-5 5c-3.2 0-3-4.2-5.5-4.2s-2.3 4.2-5.5 4.2a5 5 0 0 1-5-5v-3.5a3.5 3.5 0 0 1 3.5-3.5z' fill='%23f5f0e8'/%3E%3C/svg%3E";
+
+/**
+ * Before first paint: flags JavaScript (the CSS hides what the scripts animate in) and shows the
+ * hero anyway after a few seconds if the scripts never run (later on the home page while the
+ * opening plays). Inner pages also mark the session as seen, so a visitor who arrives on an inner
+ * page does not get the opening when they go to the home page afterwards.
+ * @param {string} pageId - Current page.
+ * @returns {string} The inline script.
+ */
+function headScript(pageId) {
+  const markSeen = pageId === 'home' ? '' : `
+      try { window.sessionStorage.setItem('ds-intro-seen', '1'); } catch (error) { /* no storage */ }`;
+  return `<script>
+    (function (root) {
+      root.classList.add('js');${markSeen}
+      setTimeout(function () { root.classList.add('hero-in'); }, root.classList.contains('is-preloading') ? 7000 : 3500);
+    })(document.documentElement);
+  </script>`;
+}
+
+/**
+ * The EN/ES switch: links to the same page in each language, the current one marked.
+ * @param {string} pageId - Current page.
+ * @param {string} lang - Current language.
+ * @param {'short'|'long'} form - "EN" in the bar, "English" in the menu.
+ * @returns {string} The options.
+ */
+function langOptions(pageId, lang, form) {
+  return LANGS.map((other) => {
+    const label = form === 'short' ? other.toUpperCase() : ui(`lang.${other}`, lang);
+    const current = other === lang ? ' aria-current="true"' : '';
+    return `<a class="lang-switch__option" href="${attr(relativeHref(pageId, lang, pageId, other))}" hreflang="${other}" lang="${other}"${current}>${esc(label)}</a>`;
+  }).join('\n          ');
+}
+
+/**
+ * The fixed bar and the full-screen menu.
+ * @param {string} pageId - Current page.
+ * @param {string} lang - Language code.
+ * @returns {string} Markup.
+ */
+function header(pageId, lang) {
+  const href = (id) => attr(relativeHref(pageId, lang, id, lang));
+  const links = PAGES.map((p, i) => {
+    const current = p.id === pageId ? ' aria-current="page"' : '';
+    return `<li class="menu__item">
+          <a class="menu__link" href="${href(p.id)}"${current} style="--i: ${i}">
+            <span class="menu__label">${esc(ui(`nav.${p.id}`, lang))}</span>
+            <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"></use></svg>
+          </a>
+        </li>`;
+  }).join('\n        ');
+  return `<header class="site-nav" data-menu-root>
+    <div class="site-nav__bar container">
+      <a class="site-nav__logo" href="${href('home')}" aria-label="${attr(ui('nav.homeLabel', lang))}">${esc(BRAND)}</a>
+      <div class="site-nav__actions">
+        <div class="lang-switch card glass" role="group" aria-label="${attr(ui('nav.language', lang))}">
+          ${langOptions(pageId, lang, 'short')}
+        </div>
+        <a class="btn btn--primary site-nav__cta" href="${href('excursions')}">${esc(ui('nav.cta', lang))}</a>
+        <button class="btn btn--primary menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
+                aria-label="${attr(ui('menu.open', lang))}" data-label-open="${attr(ui('menu.open', lang))}" data-label-close="${attr(ui('menu.close', lang))}" data-menu-toggle>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="menu" id="site-menu" aria-label="${attr(ui('nav.main', lang))}" data-menu inert>
+      <ul class="menu__list">
+        ${links}
+      </ul>
+      <div class="lang-switch lang-switch--menu" role="group" aria-label="${attr(ui('nav.language', lang))}">
+          ${langOptions(pageId, lang, 'long')}
+      </div>
+    </nav>
+  </header>`;
+}
+
+/**
+ * The footer: the giant brand, links to every page and both languages, the sister guide and the
+ * email address.
+ * @param {string} pageId - Current page.
+ * @param {string} lang - Language code.
+ * @returns {string} Markup.
+ */
+function footer(pageId, lang) {
+  const link = (id) => `<li><a class="footer-link" href="${attr(relativeHref(pageId, lang, id, lang))}"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui(`nav.${id}`, lang))}</span></a></li>`;
+  const langLink = (other) => `<li><a class="footer-link" href="${attr(relativeHref(pageId, lang, pageId, other))}" hreflang="${other}" lang="${other}"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui(`lang.${other}`, lang))}</span></a></li>`;
+  return `<footer class="site-footer" data-menu-inert>
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand display wordmark" data-fit="fill" aria-hidden="true">${esc(BRAND)}</p>
+      <div class="site-footer__bottom">
+        <nav class="site-footer__nav" aria-label="${attr(ui('footer.nav', lang))}">
+          <ul class="footer-links" data-reveal>
+            ${['eat', 'live-music', 'activities', 'excursions'].map(link).join('\n            ')}
+          </ul>
+          <ul class="footer-links" data-reveal style="--delay: 100ms">
+            ${['getting-around', 'tips', 'home'].map(link).join('\n            ')}
+          </ul>
+          <ul class="footer-links" data-reveal style="--delay: 200ms">
+            ${LANGS.map(langLink).join('\n            ')}
+          </ul>
+        </nav>
+        <p class="site-footer__sister">${esc(ui('footer.sister', lang))} <a href="${attr(t(SISTER.url, lang))}" rel="noopener">${esc(SISTER.name)}</a></p>
+        <p class="site-footer__contact">${esc(ui('footer.email', lang))} <a class="site-footer__email" href="mailto:${attr(EMAIL)}">${esc(EMAIL)}</a></p>
+        <p class="site-footer__legal">© <span data-year>2026</span> ${esc(BRAND)} · ${esc(ui('footer.note', lang))}</p>
+      </div>
+    </div>
+  </footer>`;
+}
+
+/**
+ * A whole page.
+ * @param {{pageId: string, lang: string, title: string, description: string, main: string,
+ *   jsonLd: object[], scripts: string[], styles?: string[], head?: string, bodyStart?: string,
+ *   ogImage?: string}} page - jsonLd: the page's own nodes (the layout adds the WebPage and the
+ *   breadcrumb); scripts/styles: file names without folder or extension;
+ *   head: extra tags before the head script (the home's intro gate); bodyStart: markup before
+ *   the bar (the home's opening); ogImage: path from the root (default: the page photo).
+ * @returns {string} The HTML document.
+ */
+export function renderDocument({ pageId, lang, title, description, main, jsonLd, scripts, styles = [], head = '', bodyStart = '', ogImage }) {
+  const prefix = rootPrefix(pageId, lang);
+  const image = ogImage || (pageId === 'home' ? 'assets/img/hero-poster.webp' : `assets/img/pages/${pageId}.webp`);
+  const { width, height } = imageSize(image);
+  const imageAlt = t(media(image).shows, lang);
+  const nodes = [webPageNode({ pageId, lang, title, description, image }), breadcrumbNode(pageId, lang), ...jsonLd];
+  const sheets = ['styles', ...styles].map((name) => `<link rel="stylesheet" href="${prefix}assets/css/${name}.css">`).join('\n  ');
+  const order = [...COMMON_SCRIPTS.before, ...scripts.filter((s) => ![...COMMON_SCRIPTS.before, ...COMMON_SCRIPTS.after].includes(s)), ...COMMON_SCRIPTS.after];
+  const scriptTags = [...new Set(order)].map((name) => `<script src="${prefix}assets/js/${name}.js"></script>`).join('\n  ');
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${attr(description)}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#f5f0e8">
+  <link rel="icon" href="${FAVICON}">
+  ${seoHeadTags({ pageId, lang })}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${attr(BRAND)}">
+  <meta property="og:title" content="${attr(title)}">
+  <meta property="og:description" content="${attr(description)}">
+  <meta property="og:image" content="${attr(absoluteUrl(`/${image}`))}">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="${width}">
+  <meta property="og:image:height" content="${height}">
+  <meta property="og:image:alt" content="${attr(imageAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="${attr(imageAlt)}">
+  ${head}${headScript(pageId)}
+  <link rel="preload" href="${prefix}assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${prefix}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  ${sheets}
+  ${jsonLdScript(graph(nodes))}
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M7 7h10v10M7 17 17 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__shapes">
+      <span class="backdrop__shape"></span>
+      <span class="backdrop__shape"></span>
+      <span class="backdrop__shape"></span>
+      <span class="backdrop__shape"></span>
+      <span class="backdrop__shape"></span>
+    </div>
+  </div>
+  ${bodyStart}
+  <a class="skip-link" href="#main">${esc(ui('nav.skip', lang))}</a>
+
+  ${header(pageId, lang)}
+
+  ${main}
+
+  ${footer(pageId, lang)}
+
+  ${scriptTags}
+</body>
+</html>
+`;
+}

@@ -1,0 +1,87 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkEntries } from '../lib/data-check.mjs';
+import { RANKING, RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { ACTIVITIES } from '../../src/data/activities.mjs';
+import { TRANSPORT, TRANSPORT_NOTE } from '../../src/data/transport.mjs';
+import { TIPS, TIP_GROUPS, USEFUL_SITES } from '../../src/data/tips.mjs';
+import { VENUES } from '../../src/data/music.mjs';
+
+const COLLECTIONS = { RESTAURANTS, ACTIVITIES, TRANSPORT, TIPS };
+
+test('every researched entry has sources and both languages', () => {
+  for (const [name, entries] of Object.entries(COLLECTIONS)) assert.deepEqual(checkEntries(name, entries), [], name);
+});
+
+test('restaurants: a top 5 with an honest ranking line', () => {
+  assert.equal(RESTAURANTS.length, 5);
+  const labels = {
+    tripadvisor: { en: 'Ranking from Tripadvisor, December 2026', es: 'Ranking de Tripadvisor, diciembre de 2026' },
+    guides: { en: 'Based on Restaurant Guru and local food guides, December 2026', es: 'Según Restaurant Guru y guías gastronómicas locales, diciembre de 2026' },
+  };
+  assert.deepEqual(RANKING.label, labels[RANKING.kind]);
+  assert.match(RANKING.url, /^https:\/\//);
+  if (RANKING.kind !== 'tripadvisor') assert.doesNotMatch(JSON.stringify(RANKING), /Tripadvisor/);
+});
+
+test('activities: the four the user will sell are bookable, in order', () => {
+  assert.deepEqual(ACTIVITIES.filter((a) => a.bookable).map((a) => a.id),
+    ['dominican-cooking', 'neighborhood-tour', 'laguna-dudu-playa-grande', 'whale-watching']);
+  assert.deepEqual(ACTIVITIES.filter((a) => !a.bookable).map((a) => a.id),
+    ['playa-sosua', 'playa-alicia', 'snorkel-diving', 'jewish-museum', 'live-music']);
+  assert.equal(ACTIVITIES.find((a) => a.id === 'live-music').page, 'live-music');
+  for (const a of ACTIVITIES.filter((x) => x.id !== 'live-music')) assert.equal(a.photo.src, `assets/img/activities/${a.id}.webp`);
+});
+
+test('transport: the options that sources confirm for Sosúa, grouped, no prices yet', () => {
+  assert.deepEqual(TRANSPORT.map((m) => [m.group, m.id]), [
+    ['public', 'guagua'], ['public', 'carrito'], ['public', 'motoconcho'],
+    ['private', 'taxi'],
+    ['intercity', 'caribe-tours'],
+  ]);
+  assert.ok(TRANSPORT.every((m) => m.price === null));
+});
+
+test('transport: the note about walking has its source', () => {
+  assert.deepEqual(checkEntries('transport-notes', [TRANSPORT_NOTE]), []);
+  assert.match(TRANSPORT_NOTE.body.en, /on foot/);
+});
+
+test('tips: grouped in page order, and no useful websites until the user sends them', () => {
+  assert.deepEqual(TIP_GROUPS, ['before', 'money', 'health', 'safety']);
+  assert.deepEqual(TIPS.map((tip) => tip.group), [...TIPS].sort((a, b) => TIP_GROUPS.indexOf(a.group) - TIP_GROUPS.indexOf(b.group)).map((tip) => tip.group));
+  for (const group of TIP_GROUPS) assert.ok(TIPS.filter((tip) => tip.group === group).length >= 3, group);
+  assert.deepEqual(USEFUL_SITES, []);
+});
+
+test('tips: what every visitor has to know is there', () => {
+  for (const id of ['e-ticket', 'passport', 'airport', 'insurance', 'cash', 'power', 'water', 'sea', 'emergency', 'night']) assert.ok(TIPS.some((tip) => tip.id === id), id);
+});
+
+test('tips: links go to official pages the tip cites', () => {
+  const official = /^https:\/\/([a-z]+\.)*(gob\.do|godominicanrepublic\.com|cdc\.gov)(\/|$)/;
+  for (const tip of TIPS.filter((x) => x.link)) assert.match(tip.link.url, official, tip.id);
+  assert.equal(TIPS.find((tip) => tip.id === 'e-ticket').link.url, 'https://eticket.migracion.gob.do');
+});
+
+test('tips: the seasons are those of the north coast, where winter is the rainy time', () => {
+  const season = TIPS.find((tip) => tip.id === 'season');
+  assert.match(season.body.en, /rains least from June to September/);
+  assert.match(season.body.es, /llueve menos de junio a septiembre/);
+  assert.doesNotMatch(JSON.stringify(TIPS), /driest from December|December to April is the driest/);
+});
+
+test('no prices in activities, transport or tips', () => {
+  assert.doesNotMatch(JSON.stringify({ ACTIVITIES, TRANSPORT, TIPS }), /US\$|RD\$|DOP|€|\$\s?\d/);
+});
+
+test('no phone numbers in the guide data, except 911 in the emergency tip', () => {
+  assert.doesNotMatch(JSON.stringify({ ...COLLECTIONS, VENUES }), /\b(809|829|849)\b|\+1/);
+  assert.doesNotMatch(JSON.stringify({ ...COLLECTIONS, VENUES, TIPS: TIPS.filter((tip) => tip.id !== 'emergency') }), /\b911\b/);
+});
+
+test('the Jewish Museum card asks visitors to check that it is open (renovation announced in 2026)', () => {
+  const museum = ACTIVITIES.find((a) => a.id === 'jewish-museum');
+  assert.match(museum.body.en, /check that it is open/);
+  assert.match(museum.body.es, /confirma que esté abierto/);
+});

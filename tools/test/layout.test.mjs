@@ -1,0 +1,108 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { PAGES, LANGS, EMAIL, SISTER, relativeHref } from '../../src/site.mjs';
+import { UI, ui } from '../../src/i18n/ui.mjs';
+import { bookingSoon, formatUsd, img, pageHero } from '../../src/components.mjs';
+import { renderDocument } from '../../src/layout.mjs';
+import { imageSize } from '../lib/image-size.mjs';
+
+const doc = (pageId, lang) => renderDocument({ pageId, lang, title: 'T', description: 'D', main: '<main id="main"><h1>X</h1></main>', jsonLd: [], scripts: [] });
+
+test('UI strings: same keys in both languages, none empty', () => {
+  assert.deepEqual(Object.keys(UI.en).sort(), Object.keys(UI.es).sort());
+  for (const lang of LANGS) for (const [k, v] of Object.entries(UI[lang])) assert.ok(v.trim(), `${lang}.${k}`);
+  assert.throws(() => ui('nope', 'en'), /Missing UI string/);
+});
+
+test('every page has its title, description, h1 and quick answer', () => {
+  for (const p of PAGES) for (const lang of LANGS) {
+    for (const part of ['title', 'description', 'h1', 'lead']) assert.ok(ui(`page.${p.id}.${part}`, lang), `${p.id}.${part}`);
+  }
+});
+
+test('the layout adds no h1, sets the language and keeps the charset first', () => {
+  for (const p of PAGES) for (const lang of LANGS) {
+    const html = doc(p.id, lang);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1);
+    assert.ok(html.indexOf('<meta charset="utf-8">') < 1024);
+    assert.match(html, new RegExp(`<html lang="${lang}"`));
+    assert.doesNotMatch(html, /tel:|wa\.me/);
+  }
+});
+
+test('the footer of every page gives the email address, and it is the only contact', () => {
+  for (const p of PAGES) for (const lang of LANGS) {
+    const html = doc(p.id, lang);
+    assert.deepEqual(html.match(/mailto:[^"]*/g), [`mailto:${EMAIL}`], `${p.id}/${lang}`);
+    assert.ok(html.slice(html.indexOf('<footer')).includes(`${ui('footer.email', lang)} <a class="site-footer__email" href="mailto:${EMAIL}">${EMAIL}</a>`), `${p.id}/${lang}`);
+  }
+});
+
+test('the footer of every page links to the sister guide of Cabarete, in the page language', () => {
+  for (const p of PAGES) for (const lang of LANGS) {
+    const html = doc(p.id, lang);
+    assert.ok(html.slice(html.indexOf('<footer')).includes(`${ui('footer.sister', lang)} <a href="${SISTER.url[lang]}" rel="noopener">Discover Cabarete</a>`), `${p.id}/${lang}`);
+  }
+  assert.deepEqual(SISTER.url, { en: 'https://discovercabarete.com/', es: 'https://discovercabarete.com/es/' });
+});
+
+test('the language switch leads to the same page in the other language', () => {
+  for (const p of PAGES) for (const lang of LANGS) {
+    const other = lang === 'en' ? 'es' : 'en';
+    assert.ok(doc(p.id, lang).includes(`href="${relativeHref(p.id, lang, p.id, other)}" hreflang="${other}"`), `${p.id}/${lang}`);
+  }
+});
+
+test('the current page is marked in the menu', () => {
+  assert.match(doc('live-music', 'es'), /<a class="menu__link" href="\.\/" aria-current="page"/);
+});
+
+test('booking label is plain text in a button shape', () => {
+  assert.equal(bookingSoon('en'), '<span class="btn btn--soon">Booking opens soon</span>');
+  assert.equal(bookingSoon('es'), '<span class="btn btn--soon">Reservas muy pronto</span>');
+});
+
+test('prices are written the Dominican way in both languages', () => {
+  assert.equal(formatUsd(12), 'US$12');
+  assert.equal(formatUsd(123.95), 'US$123.95');
+  assert.equal(formatUsd(1000), 'US$1,000');
+  assert.equal(formatUsd(1250), 'US$1,250');
+});
+
+test('imageSize reads WebP dimensions', () => {
+  assert.deepEqual(imageSize('assets/img/hero-poster.webp'), { width: 1394, height: 784 });
+  assert.deepEqual(imageSize('assets/img/trail/3.webp'), { width: 422, height: 562 });
+});
+
+test('img takes its alt text from MEDIA and its size from the file', () => {
+  const tag = img({ file: 'assets/img/snorkel.webp', lang: 'es', prefix: '../' });
+  assert.match(tag, /src="\.\.\/assets\/img\/snorkel\.webp"/);
+  assert.match(tag, /alt="Una persona haciendo snorkel bajo el agua, rodeada de peces rayados"/);
+  assert.match(tag, /width="372" height="464"/);
+  assert.match(img({ file: 'assets/img/snorkel.webp', lang: 'en', prefix: '', decorative: true }), /alt=""/);
+  assert.throws(() => img({ file: 'assets/img/nope.webp', lang: 'en', prefix: '' }), /No MEDIA entry/);
+});
+
+test('page header: the handwritten h1, the quick answer and the page photo', () => {
+  const html = pageHero({ pageId: 'eat', lang: 'en' });
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.ok(html.includes(ui('page.eat.h1', 'en')));
+  assert.ok(html.includes(ui('page.eat.lead', 'en')));
+  assert.match(html, /src="\.\.\/assets\/img\/pages\/eat\.webp"/);
+});
+
+import { dayList } from '../../src/components.mjs';
+
+test('day lists read naturally in each language', () => {
+  assert.equal(dayList([2], 'en'), 'Tuesday');
+  assert.equal(dayList([3, 4], 'en'), 'Wednesday and Thursday');
+  assert.equal(dayList([3, 4], 'es'), 'Miércoles y jueves');
+  assert.equal(dayList([2, 3, 5], 'es'), 'Martes, miércoles y viernes');
+});
+
+test('inner pages mark the session, so going home later skips the opening', () => {
+  for (const id of ['eat', 'live-music', 'activities', 'excursions', 'getting-around', 'tips']) {
+    for (const lang of LANGS) assert.match(doc(id, lang), /sessionStorage\.setItem\('ds-intro-seen', '1'\)/, `${id}/${lang}`);
+  }
+  for (const lang of LANGS) assert.doesNotMatch(doc('home', lang), /sessionStorage\.setItem\('ds-intro-seen'/);
+});

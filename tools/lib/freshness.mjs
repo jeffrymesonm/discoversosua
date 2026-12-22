@@ -1,0 +1,49 @@
+/**
+ * freshness.mjs — When the facts of each page were last checked: the latest `checked` date among
+ * the sources of the data the page shows (and of its questions). It is the page's <lastmod> in the
+ * sitemap, its dateModified in the JSON-LD and the "Facts checked on …" line under its heading, so
+ * all three move only when someone checks the facts again, not when the design changes.
+ */
+import { PAGES } from '../../src/site.mjs';
+import { SOSUA } from '../../src/data/place.mjs';
+import { RANKING, RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { VENUES } from '../../src/data/music.mjs';
+import { ACTIVITIES } from '../../src/data/activities.mjs';
+import { EXCURSIONS } from '../../src/data/excursions.mjs';
+import { TRANSPORT, TRANSPORT_NOTE } from '../../src/data/transport.mjs';
+import { TIPS, USEFUL_SITES } from '../../src/data/tips.mjs';
+import { faqsOf } from '../../src/data/faq.mjs';
+
+/** The data each inner page shows; the home page shows a bit of everything. */
+const PAGE_DATA = {
+  eat: [RANKING, ...RESTAURANTS],
+  'live-music': VENUES,
+  activities: ACTIVITIES,
+  excursions: EXCURSIONS,
+  'getting-around': [TRANSPORT_NOTE, ...TRANSPORT],
+  tips: [...TIPS, ...USEFUL_SITES],
+};
+
+/**
+ * Every `checked` date of some entries: theirs, and their sources'.
+ * @param {object[]} entries - Data entries.
+ * @returns {string[]} Dates, YYYY-MM-DD.
+ */
+function datesOf(entries) {
+  return entries.flatMap((e) => [e.checked, ...(e.sources || []).map((s) => s.checked)]).filter(Boolean);
+}
+
+/**
+ * The day a page's facts were last checked.
+ * @param {string} pageId - Page id.
+ * @returns {string} Date, YYYY-MM-DD.
+ * @throws {Error} For a page with no dated data.
+ */
+export function checkedOn(pageId) {
+  const entries = pageId === 'home'
+    ? [SOSUA, ...Object.values(PAGE_DATA).flat(), ...PAGES.flatMap((p) => faqsOf(p.id))]
+    : [...(PAGE_DATA[pageId] || []), ...faqsOf(pageId)];
+  const dates = datesOf(entries).sort();
+  if (!dates.length) throw new Error(`No checked date for page ${pageId}`);
+  return dates[dates.length - 1];
+}

@@ -1,0 +1,10 @@
+# Internal notes, design docs, plans and agent scratch (not part of the public site)
+/docs/
+/.superpowers/
+/.playwright-mcp/
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

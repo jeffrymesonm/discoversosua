@@ -1,0 +1,183 @@
+/**
+ * schema.mjs — JSON-LD nodes of the pages (schema.org), joined into one @graph per page by the
+ * layout. Built from src/data/, so they never say more than the pages. Excursions name no
+ * provider; their offers point at the site that books each one.
+ *
+ * Every page is a WebPage (also an FAQPage when it has questions) that is part of the WebSite and
+ * about Sosúa, the place, identified by its Wikipedia and Wikidata entries so search engines
+ * and AI assistants tie the guide to the right town. Nodes point at each other with @id.
+ */
+import { absoluteUrl } from './seo.mjs';
+import { imageSize } from './image-size.mjs';
+import { checkedOn } from './freshness.mjs';
+import { BRAND, EMAIL, pagePath } from '../../src/site.mjs';
+import { ui } from '../../src/i18n/ui.mjs';
+import { t } from '../../src/text.mjs';
+import { media } from '../../src/data/media.mjs';
+import { SOSUA } from '../../src/data/place.mjs';
+import { RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { VENUES } from '../../src/data/music.mjs';
+import { ACTIVITIES } from '../../src/data/activities.mjs';
+import { EXCURSIONS } from '../../src/data/excursions.mjs';
+import { faqsOf } from '../../src/data/faq.mjs';
+
+const CONTEXT = 'https://schema.org';
+
+/** The publisher, the same in both languages. */
+const ORGANIZATION_ID = absoluteUrl('/#organization');
+
+/** Sosúa, the place, the same in both languages. */
+const PLACE_ID = absoluteUrl('/#sosua');
+
+const pageUrl = (pageId, lang) => absoluteUrl(pagePath(pageId, lang));
+const websiteId = (lang) => `${pageUrl('home', lang)}#website`;
+const address = { '@type': 'PostalAddress', addressLocality: SOSUA.name, addressRegion: SOSUA.province, addressCountry: SOSUA.country.code };
+
+/**
+ * The page's nodes as one JSON-LD document.
+ * @param {object[]} nodes - Nodes without @context.
+ * @returns {object} {"@context", "@graph"}.
+ */
+export function graph(nodes) {
+  return { '@context': CONTEXT, '@graph': nodes };
+}
+
+/**
+ * Home → page breadcrumb (just Home on the home page).
+ * @param {string} pageId - Page id.
+ * @param {string} lang - Language code.
+ * @returns {object} BreadcrumbList.
+ */
+export function breadcrumbNode(pageId, lang) {
+  const trail = pageId === 'home' ? ['home'] : ['home', pageId];
+  return {
+    '@type': 'BreadcrumbList', '@id': `${pageUrl(pageId, lang)}#breadcrumb`,
+    itemListElement: trail.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: ui(`nav.${id}`, lang), item: pageUrl(id, lang) })),
+  };
+}
+
+/**
+ * The publisher of the guide.
+ * @returns {object} Organization.
+ */
+export function organizationNode() {
+  return { '@type': 'Organization', '@id': ORGANIZATION_ID, name: BRAND, url: absoluteUrl('/'), email: EMAIL };
+}
+
+/**
+ * The site itself, in one language.
+ * @param {string} lang - Language code.
+ * @returns {object} WebSite.
+ */
+export function websiteNode(lang) {
+  return {
+    '@type': 'WebSite', '@id': websiteId(lang), name: BRAND, url: pageUrl('home', lang), inLanguage: lang,
+    description: ui('page.home.description', lang), publisher: { '@id': ORGANIZATION_ID }, about: { '@id': PLACE_ID },
+  };
+}
+
+/**
+ * Sosúa, the place. In full on the home page; elsewhere just enough to identify it.
+ * @param {string} lang - Language code.
+ * @param {{full?: boolean}} [options] - full: with description, coordinates, province and attractions.
+ * @returns {object} City and TouristDestination.
+ */
+export function placeNode(lang, { full = false } = {}) {
+  const base = { '@type': ['City', 'TouristDestination'], '@id': PLACE_ID, name: SOSUA.name, sameAs: SOSUA.sameAs };
+  if (!full) return base;
+  const activitiesUrl = pageUrl('activities', lang);
+  return {
+    ...base,
+    description: t(SOSUA.description, lang),
+    geo: { '@type': 'GeoCoordinates', latitude: SOSUA.geo.latitude, longitude: SOSUA.geo.longitude },
+    address,
+    containedInPlace: {
+      '@type': 'AdministrativeArea', name: SOSUA.province,
+      containedInPlace: { '@type': 'Country', name: t(SOSUA.country.name, lang), identifier: SOSUA.country.code },
+    },
+    includesAttraction: SOSUA.attractions.map((a) => {
+      const activity = ACTIVITIES.find((x) => x.id === a.activity);
+      if (!activity) throw new Error(`place: no activity ${a.activity}`);
+      return { '@type': 'TouristAttraction', name: t(a.name, lang), description: t(activity.body, lang), url: `${activitiesUrl}#${activity.id}` };
+    }),
+  };
+}
+
+/**
+ * The page itself: what it is about, when its facts were checked, its photo, which parts read
+ * well aloud and, when it has them, its questions and answers.
+ * @param {{pageId: string, lang: string, title: string, description: string, image: string}} page -
+ *   image: path of the page photo from the site root.
+ * @returns {object} WebPage (and FAQPage).
+ */
+export function webPageNode({ pageId, lang, title, description, image }) {
+  const url = pageUrl(pageId, lang);
+  const { width, height } = imageSize(image);
+  const faqs = faqsOf(pageId);
+  return {
+    '@type': faqs.length ? ['WebPage', 'FAQPage'] : 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: lang,
+    isPartOf: pageId === 'home' ? { '@id': websiteId(lang) } : { '@type': 'WebSite', '@id': websiteId(lang), name: BRAND, url: pageUrl('home', lang) },
+    about: pageId === 'home' ? { '@id': PLACE_ID } : placeNode(lang),
+    primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(`/${image}`), width, height, caption: t(media(image).shows, lang) },
+    dateModified: checkedOn(pageId),
+    breadcrumb: { '@id': `${url}#breadcrumb` },
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: pageId === 'home' ? ['#hero-title', '.hero__text'] : ['.page-hero__title', '.page-hero__lead'] },
+    ...(faqs.length ? {
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: t(f.question, lang), acceptedAnswer: { '@type': 'Answer', text: t(f.answer, lang) } })),
+    } : {}),
+  };
+}
+
+/**
+ * The top 5 restaurants, each pointing at its card on the page.
+ * @param {string} lang - Language code.
+ * @returns {object} ItemList of Restaurant.
+ */
+export function restaurantListNode(lang) {
+  const url = pageUrl('eat', lang);
+  return {
+    '@type': 'ItemList', name: ui('page.eat.h1', lang),
+    itemListElement: RESTAURANTS.map((r, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      item: { '@type': 'Restaurant', '@id': `${url}#${r.id}`, url: `${url}#${r.id}`, name: r.name, servesCuisine: t(r.cuisine, lang), description: t(r.why, lang), address },
+    })),
+  };
+}
+
+/**
+ * The places with live music, each pointing at its card on the page.
+ * @param {string} lang - Language code.
+ * @returns {object} ItemList of bars, restaurants and hotels.
+ */
+export function venueListNode(lang) {
+  const url = pageUrl('live-music', lang);
+  return {
+    '@type': 'ItemList', name: ui('music.venuesTitle', lang),
+    itemListElement: VENUES.map((v, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      item: { '@type': v.type, '@id': `${url}#${v.id}`, url: `${url}#${v.id}`, name: v.name, description: t(v.description, lang), address },
+    })),
+  };
+}
+
+/**
+ * The four excursions with their price range in US dollars.
+ * @param {string} lang - Language code.
+ * @returns {object} ItemList of TouristTrip.
+ */
+export function excursionListNode(lang) {
+  const url = pageUrl('excursions', lang);
+  return {
+    '@type': 'ItemList', name: ui('page.excursions.h1', lang),
+    itemListElement: EXCURSIONS.map((e, i) => {
+      const all = e.boats ? e.boats.map((b) => b.usd) : e.prices.map((p) => p.usd);
+      return {
+        '@type': 'ListItem', position: i + 1,
+        item: {
+          '@type': 'TouristTrip', '@id': `${url}#${e.id}`, url: `${url}#${e.id}`, name: t(e.name, lang), description: t(e.summary, lang), image: absoluteUrl(`/${e.photo.src}`),
+          offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...all), highPrice: Math.max(...all), offerCount: all.length, url: t(e.booking.url, lang) },
+        },
+      };
+    }),
+  };
+}
