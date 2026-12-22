@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PAGES, LANGS, ORIGIN, BRAND, EMAIL, basePath, pagePath, pageFile, rootPrefix, relativeHref } from '../../src/site.mjs';
+import { PAGES, SITE_PAGES, LANGS, ORIGIN, BRAND, EMAIL, basePath, pagePath, pageFile, rootPrefix, relativeHref } from '../../src/site.mjs';
 
 test('site constants', () => {
   assert.equal(ORIGIN, 'https://discoversosua.com');
@@ -9,7 +9,9 @@ test('site constants', () => {
   assert.equal(basePath('https://discoversosua.com'), '/');
   assert.equal(BRAND, 'Discover Sosúa');
   assert.deepEqual(LANGS, ['en', 'es']);
-  assert.deepEqual(PAGES.map((p) => p.id), ['home', 'eat', 'live-music', 'activities', 'excursions', 'getting-around', 'tips']);
+  assert.deepEqual(PAGES.map((p) => p.id), ['home', 'eat', 'live-music', 'activities', 'excursions', 'getting-around', 'tips', 'blog']);
+  assert.deepEqual(SITE_PAGES.slice(0, PAGES.length), PAGES);
+  assert.ok(SITE_PAGES.slice(PAGES.length).every((p) => p.id.startsWith('blog/')));
 });
 
 test('pagePath: English at the root, Spanish under /es/', () => {
@@ -17,6 +19,8 @@ test('pagePath: English at the root, Spanish under /es/', () => {
   assert.equal(pagePath('home', 'es'), '/es/');
   assert.equal(pagePath('eat', 'en'), '/eat/');
   assert.equal(pagePath('eat', 'es'), '/es/eat/');
+  assert.equal(pagePath('blog/transport', 'en'), '/blog/public-transport-in-sosua/');
+  assert.equal(pagePath('blog/transport', 'es'), '/es/blog/transporte-publico-en-sosua/');
 });
 
 test('pageFile: folder index files', () => {
@@ -31,6 +35,7 @@ test('rootPrefix: path back to the site root', () => {
   assert.equal(rootPrefix('eat', 'en'), '../');
   assert.equal(rootPrefix('home', 'es'), '../');
   assert.equal(rootPrefix('eat', 'es'), '../../');
+  assert.equal(rootPrefix('blog/transport', 'es'), '../../../');
 });
 
 test('relativeHref between pages and languages', () => {
@@ -40,6 +45,7 @@ test('relativeHref between pages and languages', () => {
   assert.equal(relativeHref('eat', 'en', 'home', 'es'), '../es/');
   assert.equal(relativeHref('home', 'es', 'home', 'en'), '../');
   assert.equal(relativeHref('eat', 'en', 'home', 'en'), '../');
+  assert.equal(relativeHref('blog/transport', 'es', 'blog/transport', 'en'), '../../../blog/public-transport-in-sosua/');
 });
 
 test('unknown page id throws', () => {

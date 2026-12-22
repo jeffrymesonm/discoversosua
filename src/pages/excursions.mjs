@@ -5,7 +5,7 @@
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { excursionListNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, img, bookingAction, formatUsd, faqSection } from '../components.mjs';
+import { pageHero, nextLinks, img, bookingAction, formatUsd, faqSection, postsSection } from '../components.mjs';
 import { rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -74,6 +74,8 @@ export function render(lang) {
       </div>
       <p class="source-note">${esc(ui('excursions.note', lang))}</p>
     </section>
+
+    ${postsSection('excursions', lang)}
 
     ${faqSection('excursions', lang)}
 

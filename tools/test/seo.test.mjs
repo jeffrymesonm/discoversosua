@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { seoHeadTags, sitemapXml, jsonLdScript, absoluteUrl } from '../lib/seo.mjs';
 import { breadcrumbNode, organizationNode, websiteNode, restaurantListNode, excursionListNode, placeNode, webPageNode, venueListNode } from '../lib/schema.mjs';
 import { checkedOn } from '../lib/freshness.mjs';
-import { PAGES, LANGS, ORIGIN } from '../../src/site.mjs';
+import { SITE_PAGES, PAGES, LANGS, ORIGIN } from '../../src/site.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
@@ -18,10 +18,10 @@ test('canonical and reciprocal hreflang alternates', () => {
   assert.ok(tags.includes('<meta property="og:locale" content="es_ES">'));
 });
 
-test('sitemap lists the 14 pages, each with the day its facts were checked', () => {
+test('sitemap lists the 28 pages, each with the day its facts were checked', () => {
   const xml = sitemapXml();
-  assert.equal((xml.match(/<loc>/g) || []).length, 14);
-  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 14);
+  assert.equal((xml.match(/<loc>/g) || []).length, 28);
+  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 28);
   assert.ok(xml.includes(`<loc>${ORIGIN}/getting-around/</loc>\n    <lastmod>${checkedOn('getting-around')}</lastmod>`));
 });
 
@@ -51,12 +51,15 @@ test('Sosúa is identified by Wikipedia and Wikidata, with its coordinates and p
 });
 
 test('every page is a dated WebPage about Sosúa, with its questions', () => {
-  for (const p of PAGES) for (const lang of LANGS) {
+  for (const p of SITE_PAGES) for (const lang of LANGS) {
     const node = webPageNode({ pageId: p.id, lang, title: 'T', description: 'D', image: 'assets/img/hero-poster.webp' });
-    assert.deepEqual(node['@type'], ['WebPage', 'FAQPage'], p.id);
+    const questions = faqsOf(p.id).length;
+    // Only the list of posts has no questions of its own.
+    assert.equal(questions > 0, p.id !== 'blog', p.id);
+    assert.deepEqual(node['@type'], questions ? ['WebPage', 'FAQPage'] : 'WebPage', p.id);
     assert.equal(node.dateModified, checkedOn(p.id));
     assert.equal(node.inLanguage, lang);
-    assert.equal(node.mainEntity.length, faqsOf(p.id).length);
+    assert.equal((node.mainEntity ?? []).length, questions);
     assert.ok(node.speakable.cssSelector.length > 0);
     assert.equal(node.primaryImageOfPage.width, 1394);
   }

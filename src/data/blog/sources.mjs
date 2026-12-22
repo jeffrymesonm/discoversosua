@@ -1,0 +1,41 @@
+/**
+ * sources.mjs — The pages the blog posts cite, with the name printed in each post's list of sources.
+ * All read 2026-12-22. The virtual museum of the settlers only answers on http.
+ */
+
+const checked = '2026-12-22';
+const museum = (path, name) => ({ url: `http://www.sosuamuseum.org/${path}`, name, checked });
+
+export const SRC = {
+  museumOrigins: museum('our-origins/d-o-r-s-a/', { en: 'Sosúa Virtual Museum: Sosúa before 1939', es: 'Museo Virtual de Sosúa: Sosúa antes de 1939 (en inglés)' }),
+  museumBeach: museum('private-page/sosua-beach/', { en: 'Sosúa Virtual Museum: Playa Sosúa', es: 'Museo Virtual de Sosúa: Playa Sosúa (en inglés)' }),
+  museumCilca: museum('private-page/cooperativa-cilca/', { en: 'Sosúa Virtual Museum: CILCA, the dairy cooperative', es: 'Museo Virtual de Sosúa: la cooperativa lechera CILCA (en inglés)' }),
+  museumSynagogue: museum('private-page/sinagogue/', { en: 'Sosúa Virtual Museum: the synagogue', es: 'Museo Virtual de Sosúa: la sinagoga (en inglés)' }),
+  museumSchool: museum('private-page/escuela-cristobal-colon/', { en: 'Sosúa Virtual Museum: the school', es: 'Museo Virtual de Sosúa: la escuela (en inglés)' }),
+  museumCemetery: museum('private-page/cemetery/', { en: 'Sosúa Virtual Museum: the cemetery', es: 'Museo Virtual de Sosúa: el cementerio (en inglés)' }),
+  museumBombing: museum('other-interesting-information/sosua-bombing/', { en: 'Sosúa Virtual Museum: the bombing of 1959', es: 'Museo Virtual de Sosúa: el bombardeo de 1959 (en inglés)' }),
+  ushmm: { url: 'https://perspectives.ushmm.org/item/dominican-republic-settlement-association-sosua-haven-in-the-caribbean', name: { en: 'United States Holocaust Memorial Museum: “Sosua: Haven in the Caribbean”', es: 'Museo del Holocausto de Estados Unidos: “Sosua: Haven in the Caribbean” (en inglés)' }, checked },
+  jdc: { url: 'https://archives.jdc.org/?p=211854', name: { en: 'JDC Archives: Life in Sosúa Revealed', es: 'Archivos del JDC: la vida en Sosúa (en inglés)' }, checked },
+  jvl: { url: 'https://www.jewishvirtuallibrary.org/dominican-republic-as-haven-for-jewish-refugees', name: { en: 'Jewish Virtual Library: Dominican Republic as haven for Jewish refugees', es: 'Jewish Virtual Library: la República Dominicana como refugio (en inglés)' }, checked },
+  moment: { url: 'https://momentmag.com/sosua-settlement-jewish-refugees/', name: { en: 'Moment Magazine: the Sosúa settlement, 2022', es: 'Moment Magazine: el asentamiento de Sosúa, 2022 (en inglés)' }, checked },
+  ensegundos: { url: 'https://ensegundos.do/2023/05/12/museo-cerrado-busca-contar-la-historia-de-rd-como-refugio-para-judios-en-la-segunda-guerra-mundial', name: { en: 'Ensegundos.do: what is left of Jewish Sosúa, 2023 (in Spanish)', es: 'Ensegundos.do: lo que queda de la Sosúa judía, 2023' }, checked },
+  hadassah: { url: 'https://www.hadassahmagazine.org/2016/03/28/jews-sosua-saved-reverse-discrimination/', name: { en: 'Hadassah Magazine: the Jews of Sosúa, 2016', es: 'Hadassah Magazine: los judíos de Sosúa, 2016 (en inglés)' }, checked },
+  laOpinion: { url: 'https://laopinion.com/2017/06/03/la-oscura-historia-detras-del-salami-dominicano/', name: { en: 'La Opinión: the story behind Dominican salami, 2017 (in Spanish)', es: 'La Opinión: la historia detrás del salami dominicano, 2017' }, checked },
+  wikipediaEn: { url: 'https://en.wikipedia.org/wiki/Sos%C3%BAa', name: { en: 'Wikipedia: Sosúa', es: 'Wikipedia: Sosúa (en inglés)' }, checked },
+  wikipediaEs: { url: 'https://es.wikipedia.org/wiki/Sos%C3%BAa', name: { en: 'Wikipedia: Sosúa (in Spanish)', es: 'Wikipedia: Sosúa' }, checked },
+  exploras: { url: 'https://www.exploras.do/blog/sosua-beach-guide', name: { en: 'Exploras: Sosúa Beach guide, 2026', es: 'Exploras: guía de las playas de Sosúa, 2026 (en inglés)' }, checked },
+  frommers: { url: 'https://www.frommers.com/destinations/sosua/', name: { en: 'Frommer’s: Sosúa', es: 'Frommer’s: Sosúa (en inglés)' }, checked },
+  godrWall: { url: 'https://www.godominicanrepublic.com/things-to-do/airport-wall', name: { en: 'Go Dominican Republic: Airport Wall', es: 'Go Dominican Republic: Airport Wall (en inglés)' }, checked },
+  godrBeach: { url: 'https://www.godominicanrepublic.com/things-to-do/playa-sosua', name: { en: 'Go Dominican Republic: Playa Sosúa', es: 'Go Dominican Republic: Playa Sosúa (en inglés)' }, checked },
+  godrSamana: { url: 'https://www.godominicanrepublic.com/destinations/samana', name: { en: 'Go Dominican Republic: Samaná', es: 'Go Dominican Republic: Samaná (en inglés)' }, checked },
+  ssi: { url: 'https://www.divessi.com/en/mydiveguide/destination/sosua-9751905', name: { en: 'SSI dive guide: Sosúa', es: 'Guía de buceo de SSI: Sosúa (en inglés)' }, checked },
+  wikivoyageSosua: { url: 'https://en.wikivoyage.org/wiki/Sosua', name: { en: 'Wikivoyage: Sosúa', es: 'Wikivoyage: Sosúa (en inglés)' }, checked },
+  wikivoyageCabarete: { url: 'https://en.wikivoyage.org/wiki/Cabarete', name: { en: 'Wikivoyage: Cabarete', es: 'Wikivoyage: Cabarete (en inglés)' }, checked },
+  wikivoyageTerrenas: { url: 'https://en.wikivoyage.org/wiki/Las_Terrenas', name: { en: 'Wikivoyage: Las Terrenas', es: 'Wikivoyage: Las Terrenas (en inglés)' }, checked },
+  cabareteCom: { url: 'https://cabarete.com/do-you-want-to-know-the-best-route-when-traveling-to-the-amazing-terrenas-from-cabarete/', name: { en: 'Cabarete.com: by guagua to Las Terrenas, 2024', es: 'Cabarete.com: en guagua a Las Terrenas, 2024 (en inglés)' }, checked },
+  cabareteMove: { url: 'https://cabarete.com/move-around-cabarete/', name: { en: 'Cabarete.com: how to move around', es: 'Cabarete.com: cómo moverse (en inglés)' }, checked },
+  keloke: { url: 'https://keloke-samana.com/informaciones-utiles/transportes/', name: { en: 'Keloke Samaná: transport in Las Terrenas (in Spanish)', es: 'Keloke Samaná: transporte de Las Terrenas' }, checked },
+  condos: { url: 'https://cabaretecondos.com/blog/cabarete-public-transportation-guide', name: { en: 'Cabarete Condos: public transportation guide', es: 'Cabarete Condos: guía del transporte público (en inglés)' }, checked },
+  osm: { url: 'https://www.openstreetmap.org/directions', name: { en: 'OpenStreetMap: road distances and driving times', es: 'OpenStreetMap: distancias por carretera y tiempos de manejo' }, checked },
+  drr: { url: 'https://drrevealed.com/blog/travel-guides/sos-a-travel-guide-2026-everything-you-need-to-know-before-you-go', name: { en: 'DR Revealed: Sosúa travel guide, 2026', es: 'DR Revealed: guía de Sosúa, 2026 (en inglés)' }, checked },
+};

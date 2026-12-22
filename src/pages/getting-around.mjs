@@ -4,7 +4,7 @@
  * user sends them (each entry's price stays null and nothing is shown for it).
  */
 import { esc } from '../../tools/lib/html.mjs';
-import { pageHero, nextLinks, faqSection } from '../components.mjs';
+import { pageHero, nextLinks, faqSection, postsSection } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { TRANSPORT, TRANSPORT_GROUPS, TRANSPORT_NOTE } from '../data/transport.mjs';
@@ -34,6 +34,8 @@ export function render(lang) {
     </div>
 
     ${groups}
+
+    ${postsSection('getting-around', lang)}
 
     ${faqSection('getting-around', lang)}
 

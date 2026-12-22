@@ -19,6 +19,7 @@
   <meta property="og:url" content="https://discoversosua.com/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="es_ES">
+  <link rel="alternate" type="application/rss+xml" title="Discover Sosúa: Blog" href="https://discoversosua.com/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Discover Sosúa">
   <meta property="og:title" content="Discover Sosúa: beaches, food, live music and trips">
@@ -39,7 +40,7 @@
   </script>
   <link rel="preload" href="assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=9daf761264">
+  <link rel="stylesheet" href="assets/css/styles.css?v=a0ab74075e">
   <link rel="stylesheet" href="assets/css/preloader.css?v=a6df89f427">
   <link rel="stylesheet" href="assets/css/mask.css?v=ad9822f17a">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","FAQPage"],"@id":"https://discoversosua.com/#webpage","url":"https://discoversosua.com/","name":"Discover Sosúa: beaches, food, live music and trips","description":"A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, five places to eat, live music each week, excursions with prices and how to get around.","inLanguage":"en","isPartOf":{"@id":"https://discoversosua.com/#website"},"about":{"@id":"https://discoversosua.com/#sosua"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://discoversosua.com/assets/img/hero-poster.webp","width":1394,"height":784,"caption":"Playa Sosúa from the air: the turquoise bay, rows of umbrellas on the sand and the hotels of the town behind"},"dateModified":"2026-12-22","breadcrumb":{"@id":"https://discoversosua.com/#breadcrumb"},"speakable":{"@type":"SpeakableSpecification","cssSelector":["#hero-title",".hero__text"]},"mainEntity":[{"@type":"Question","name":"Where is Sosúa?","acceptedAnswer":{"@type":"Answer","text":"On the north coast of the Dominican Republic, in Puerto Plata province, 15 to 20 minutes from the Puerto Plata airport and about 15 minutes from Cabarete."}},{"@type":"Question","name":"What is Sosúa known for?","acceptedAnswer":{"@type":"Answer","text":"For its bay: calm, clear water where you can swim, snorkel and dive on reefs near the shore. The town also has an unusual history, since Jewish refugees from Europe settled here in the 1940s."}},{"@type":"Question","name":"Should I stay in Sosúa or Cabarete?","acceptedAnswer":{"@type":"Answer","text":"They are about 15 minutes apart, so you can visit both. Sosúa suits you if you want a calm bay for swimming, snorkeling and diving. Cabarete is built around kitesurfing and has the livelier beach bars."}}]},{"@type":"BreadcrumbList","@id":"https://discoversosua.com/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://discoversosua.com/"}]},{"@type":"Organization","@id":"https://discoversosua.com/#organization","name":"Discover Sosúa","url":"https://discoversosua.com/","email":"discovercabaretesosua@gmail.com","logo":{"@type":"ImageObject","url":"https://discoversosua.com/assets/img/logo.webp","width":400,"height":353}},{"@type":"WebSite","@id":"https://discoversosua.com/#website","name":"Discover Sosúa","url":"https://discoversosua.com/","inLanguage":"en","description":"A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, five places to eat, live music each week, excursions with prices and how to get around.","publisher":{"@id":"https://discoversosua.com/#organization"},"about":{"@id":"https://discoversosua.com/#sosua"}},{"@type":["City","TouristDestination"],"@id":"https://discoversosua.com/#sosua","name":"Sosúa","sameAs":["https://en.wikipedia.org/wiki/Sos%C3%BAa","https://www.wikidata.org/wiki/Q1639488"],"description":"A town in Puerto Plata province, on the north coast of the Dominican Republic, set on a sheltered bay with reefs for snorkeling and diving.","geo":{"@type":"GeoCoordinates","latitude":19.749444,"longitude":-70.517222},"address":{"@type":"PostalAddress","addressLocality":"Sosúa","addressRegion":"Puerto Plata","addressCountry":"DO"},"containedInPlace":{"@type":"AdministrativeArea","name":"Puerto Plata","containedInPlace":{"@type":"Country","name":"Dominican Republic","identifier":"DO"}},"includesAttraction":[{"@type":"TouristAttraction","name":"Playa Sosúa","description":"A crescent of golden sand about a kilometer long. The bay shelters it from the waves, so the water is calm and shallow, and bars, restaurants and shops line the back of the beach. Weekends and holidays are the busy days.","url":"https://discoversosua.com/activities/#playa-sosua"},{"@type":"TouristAttraction","name":"Playa Alicia","description":"The quieter beach, about five minutes on foot from the main one and at the bottom of a long staircase. It faces west, so people come for the sunset.","url":"https://discoversosua.com/activities/#playa-alicia"},{"@type":"TouristAttraction","name":"Jewish Museum of Sosúa","description":"In the 1940s, Jewish refugees who had fled Nazi Europe settled in Sosúa and built up its dairy and meat industry. The museum, beside the synagogue, tells their story with photographs and letters. Renovation plans were announced in 2026, so check that it is open before you go.","url":"https://discoversosua.com/activities/#jewish-museum"}]}]}</script>
@@ -143,6 +144,12 @@
             <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"></use></svg>
           </a>
         </li>
+        <li class="menu__item">
+          <a class="menu__link" href="blog/" style="--i: 7">
+            <span class="menu__label">Blog</span>
+            <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow"></use></svg>
+          </a>
+        </li>
       </ul>
       <div class="lang-switch lang-switch--menu" role="group" aria-label="Language">
           <a class="lang-switch__option" href="./" hreflang="en" lang="en" aria-current="true">English</a>
@@ -153,20 +160,6 @@
 
   <main id="main" data-menu-inert>
     <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
-      <div class="float-card float-card--left" data-float="1" aria-hidden="true">
-        <div class="float-card__inner card">
-          <img class="float-card__img" src="assets/img/snorkel.webp" width="372" height="464" alt="" loading="lazy" decoding="async">
-          <p class="label card glass"><span class="label__text display">Snorkeling</span></p>
-        </div>
-      </div>
-      <div class="float-card float-card--right" data-float="0.75" aria-hidden="true" data-tonight
-           data-nights="[{&quot;day&quot;:3,&quot;where&quot;:&quot;2 places&quot;},{&quot;day&quot;:5,&quot;where&quot;:&quot;2 places&quot;},{&quot;day&quot;:6,&quot;where&quot;:&quot;3 places&quot;}]" data-day-names="[&quot;Sun&quot;,&quot;Mon&quot;,&quot;Tue&quot;,&quot;Wed&quot;,&quot;Thu&quot;,&quot;Fri&quot;,&quot;Sat&quot;]" data-today-label="Tonight">
-        <div class="float-card__inner card">
-          <span class="float-card__mark display">Live music</span>
-          <p class="label card glass"><span class="label__text display" data-tonight-text>Wed, Fri and Sat</span></p>
-        </div>
-      </div>
-
       <div class="container hero__inner">
         <div class="hero__head">
           <h1 class="hero__title display wordmark" id="hero-title" data-fit="fill">Discover Sosúa</h1>
@@ -182,6 +175,20 @@
             <img class="hero__image" src="assets/img/hero-poster.webp" width="1394" height="784" alt="Playa Sosúa from the air: the turquoise bay, rows of umbrellas on the sand and the hotels of the town behind" loading="eager" decoding="async" fetchpriority="high">
           </div>
         </div>
+      </div>
+
+      <div class="float-card float-card--left" data-float="1">
+        <a class="float-card__inner card" href="activities/#snorkel-diving">
+          <img class="float-card__img" src="assets/img/snorkel.webp" width="372" height="464" alt="" loading="lazy" decoding="async">
+          <p class="label card glass"><span class="label__text display">Snorkeling</span></p>
+        </a>
+      </div>
+      <div class="float-card float-card--right" data-float="0.75" data-tonight
+           data-nights="[{&quot;day&quot;:3,&quot;where&quot;:&quot;2 places&quot;},{&quot;day&quot;:5,&quot;where&quot;:&quot;2 places&quot;},{&quot;day&quot;:6,&quot;where&quot;:&quot;3 places&quot;}]" data-day-names="[&quot;Sun&quot;,&quot;Mon&quot;,&quot;Tue&quot;,&quot;Wed&quot;,&quot;Thu&quot;,&quot;Fri&quot;,&quot;Sat&quot;]" data-today-label="Tonight">
+        <a class="float-card__inner card" href="live-music/">
+          <span class="float-card__mark display">Live music</span>
+          <p class="label card glass"><span class="label__text display" data-tonight-text>Wed, Fri and Sat</span></p>
+        </a>
       </div>
     </section>
 
@@ -540,6 +547,48 @@
       </div>
     </section>
 
+    <section class="section" id="articles" aria-labelledby="articles-title">
+      <div class="container section__head">
+        <h2 class="section__title display" id="articles-title" data-words>From the blog</h2>
+        <p class="section__text">The history of the town, how to get to Samaná and how guaguas work, with the sources of each article.</p>
+      </div>
+      <div class="container">
+        <ul class="post-grid post-grid--3">
+        <li data-reveal style="--delay: 0ms">
+          <article class="post-card card">
+            <img class="post-card__img" src="assets/img/blog/sosua-history.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
+            <div class="post-card__body">
+              <p class="post-card__topic">History</p>
+              <h3 class="post-card__title display"><a class="post-card__link" href="blog/history-of-sosua/">The history of Sosúa</a></h3>
+              <p class="post-card__text">How a banana port on the Dominican north coast became a refuge for Jews who escaped Nazi Europe, and what you can still see of that story in Sosúa today.</p>
+            </div>
+          </article>
+        </li>
+        <li data-reveal style="--delay: 80ms">
+          <article class="post-card card">
+            <img class="post-card__img" src="assets/img/blog/samana.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">
+            <div class="post-card__body">
+              <p class="post-card__topic">Getting there</p>
+              <h3 class="post-card__title display"><a class="post-card__link" href="blog/how-to-get-to-samana-from-sosua/">How to get to Samaná from Sosúa</a></h3>
+              <p class="post-card__text">From Sosúa to Samaná or Las Terrenas by car, by guagua or with a driver: distances, driving times, where to change and what to ask before you leave.</p><span class="photo-note">Photo: Las Terrenas, Samaná, Captain-tucker, CC BY-SA 3.0, cropped</span>
+            </div>
+          </article>
+        </li>
+        <li data-reveal style="--delay: 160ms">
+          <article class="post-card card">
+            <img class="post-card__img" src="assets/img/blog/public-transport.webp" width="1200" height="675" alt="" loading="lazy" decoding="async">
+            <div class="post-card__body">
+              <p class="post-card__topic">Getting around</p>
+              <h3 class="post-card__title display"><a class="post-card__link" href="blog/public-transport-in-sosua/">How to use public transport in Sosúa</a></h3>
+              <p class="post-card__text">Guaguas, carros públicos and motoconchos in Sosúa: where to wait, how to flag one down, how to pay, how to ask for your stop and what to do at night.</p><span class="photo-note">Photo: north coast, colros, CC BY 2.0, cropped</span>
+            </div>
+          </article>
+        </li>
+      </ul>
+        <p class="section__more"><a class="btn btn--secondary" href="blog/">All the articles</a></p>
+      </div>
+    </section>
+
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container section__head">
         <h2 class="section__title display" id="faq-title" data-words>Questions about Sosúa</h2>
@@ -577,6 +626,7 @@
           <ul class="footer-links" data-reveal style="--delay: 100ms">
             <li><a class="footer-link" href="getting-around/"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Getting around</span></a></li>
             <li><a class="footer-link" href="tips/"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Tips</span></a></li>
+            <li><a class="footer-link" href="blog/"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Blog</span></a></li>
             <li><a class="footer-link" href="./"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>Home</span></a></li>
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 200ms">

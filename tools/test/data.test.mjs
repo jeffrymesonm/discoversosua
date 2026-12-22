@@ -23,6 +23,13 @@ test('checkEntries reports missing or duplicate ids and bad sources', () => {
   assert.equal(checkEntries('x', [{ id: 'a', sources: [{ url: 'https://a.b', checked: '20-12-2026' }] }]).length, 1);
 });
 
+test('checkEntries wants https, except from the museum that only answers on http', () => {
+  const from = (url) => checkEntries('x', [{ id: 'a', sources: [{ url, checked: '2026-12-22' }] }]).length;
+  assert.equal(from('http://example.org/'), 1);
+  assert.equal(from('http://www.sosuamuseum.org.example.org/'), 1);
+  assert.equal(from('http://www.sosuamuseum.org/our-origins/'), 0);
+});
+
 test('excursions: the four the user picked, with valid data', () => {
   assert.deepEqual(checkEntries('excursions', EXCURSIONS), []);
   assert.deepEqual(EXCURSIONS.map((e) => e.id), ['city-tour', 'punta-rusia', 'horseback', 'catamaran']);

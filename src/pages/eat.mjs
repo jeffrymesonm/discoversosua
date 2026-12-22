@@ -4,7 +4,7 @@
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { restaurantListNode } from '../../tools/lib/schema.mjs';
-import { pageHero, nextLinks, faqSection } from '../components.mjs';
+import { pageHero, nextLinks, faqSection, postsSection } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { RANKING, RESTAURANTS } from '../data/restaurants.mjs';
@@ -29,6 +29,8 @@ export function render(lang) {
       </ol>
       <p class="source-note"><a href="${attr(RANKING.url)}" rel="noopener">${esc(t(RANKING.label, lang))}</a></p>
     </section>
+
+    ${postsSection('eat', lang)}
 
     ${faqSection('eat', lang)}
 

@@ -12,6 +12,8 @@
 const owner = { license: 'Owner' };
 const cc0 = (url, author = null) => ({ license: 'CC0', url, author });
 const pd = (url, author = null) => ({ license: 'Public domain', url, author });
+/** A Creative Commons license that asks for the credit, e.g. cc('BY-SA', '3.0', url, author). */
+const cc = (kind, version, url, author) => ({ license: `CC ${kind} ${version}`, licenseUrl: `https://creativecommons.org/licenses/${kind.toLowerCase()}/${version}/`, url, author });
 
 /** Sources, by the short name used below. */
 const SRC = {
@@ -23,7 +25,13 @@ const SRC = {
   playaAlicia: { license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', url: 'https://commons.wikimedia.org/wiki/File:Sos%C3%BAa_-_Playa_Alicia_0413.JPG', author: 'Phyrexian' },
   museum: { license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', url: 'https://commons.wikimedia.org/wiki/File:Sos%C3%BAa_-_Sinagoga_0388.jpg', author: 'Phyrexian' },
   coral: { license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', url: 'https://commons.wikimedia.org/wiki/File:Leptogorgia_virgulata,_Sosua.jpg', author: 'Rob' },
+  settlersWorkshop: cc0('https://commons.wikimedia.org/wiki/File:Jewish_refugees_in_Sos%C3%BAa_work_in_a_straw_factory_making_handbags_for_export_to_the_United_States.jpg'),
+  townAerial: cc('BY-SA', '3.0', 'https://commons.wikimedia.org/wiki/File:City_of_Sosua,_Dominican_Republic,_Aerial_View.jpg', 'Alub70'),
+  beachBlog: cc('BY', '2.0', 'https://commons.wikimedia.org/wiki/File:Sosua_Beach_Dominican_Republic.jpg', 'stupidding'),
   // Elsewhere
+  cheeses: cc('BY-SA', '2.0', 'https://www.flickr.com/photos/39226993@N06/29133420862', 'amg.lincluden'),
+  lasTerrenas: cc('BY-SA', '3.0', 'https://commons.wikimedia.org/wiki/File:Las_Terrenas_beach_7.JPG', 'Captain-tucker'),
+  guagua: cc('BY', '2.0', 'https://www.flickr.com/photos/73416633@N00/340035427', 'colros'),
   northCoastBeach: cc0('https://commons.wikimedia.org/w/index.php?curid=66390160', 'tavarez88 (Pixabay)'),
   guitarStage: cc0('https://stocksnap.io/photo/music-guitar-BWLHIIOGVX', 'Matt Bango'),
   guitarSeated: cc0('https://stocksnap.io/photo/music-guitar-UCWLBKL1OL', 'Matt Bango'),
@@ -85,6 +93,15 @@ export const MEDIA = [
   { file: 'assets/img/pages/activities.webp', credit: SRC.bay, shows: SHOWS.bay },
   { file: 'assets/img/pages/getting-around.webp', credit: SRC.charamicos, shows: SHOWS.charamicos },
   { file: 'assets/img/pages/tips.webp', credit: SRC.headland, shows: SHOWS.headland },
+  { file: 'assets/img/pages/blog.webp', credit: SRC.beachBlog, shows: { en: 'Playa Sosúa: clear turquoise water, a few bathers and the hotels on the headland across the bay', es: 'Playa Sosúa: agua turquesa y clara, algunos bañistas y los hoteles sobre el saliente al otro lado de la bahía' } },
+
+  // Blog
+  { file: 'assets/img/blog/sosua-history.webp', credit: SRC.settlersWorkshop, shows: { en: 'Settlers at long rows of tables in the straw bag workshop of Sosúa, in the 1940s', es: 'Colonos ante largas filas de mesas en el taller de bolsos de paja de Sosúa, en los años 40' } },
+  { file: 'assets/img/blog/sosua-cheese.webp', credit: SRC.cheeses, place: { en: 'Puglia, Italy', es: 'Apulia, Italia' }, shows: { en: 'Wheels of cheese aging on wooden shelves', es: 'Quesos madurando en estantes de madera' } },
+  { file: 'assets/img/blog/el-batey-los-charamicos.webp', credit: SRC.townAerial, shows: { en: 'Sosúa from the air: the town on the cliff, Playa Alicia below it and the bay of Playa Sosúa behind', es: 'Sosúa desde el aire: el pueblo sobre el acantilado, Playa Alicia al pie y la bahía de Playa Sosúa detrás' } },
+  { file: 'assets/img/blog/snorkeling-diving.webp', credit: SRC.coral, shows: { en: 'Golden branching coral and a blue sea fan on a reef in Sosúa', es: 'Coral dorado en ramas y un abanico de mar azul en un arrecife de Sosúa' } },
+  { file: 'assets/img/blog/samana.webp', credit: SRC.lasTerrenas, place: { en: 'Las Terrenas, Samaná', es: 'Las Terrenas, Samaná' }, shows: { en: 'A beach in Las Terrenas, with palm trees leaning over the sand', es: 'Una playa de Las Terrenas, con palmeras inclinadas sobre la arena' } },
+  { file: 'assets/img/blog/public-transport.webp', credit: SRC.guagua, place: { en: 'north coast', es: 'costa norte' }, shows: { en: 'People getting into a white guagua, with two motorbikes parked in front', es: 'Gente subiendo a una guagua blanca, con dos motos estacionadas delante' } },
 
   // Activities
   { file: 'assets/img/activities/dominican-cooking.webp', credit: SRC.shrimpBowls, shows: SHOWS.shrimpBowls },

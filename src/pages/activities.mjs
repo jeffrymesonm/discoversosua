@@ -3,7 +3,7 @@
  * and general things to discover on your own (no prices, no named schools).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
-import { pageHero, nextLinks, img, bookingSoon, photoNote, faqSection } from '../components.mjs';
+import { pageHero, nextLinks, img, bookingSoon, photoNote, faqSection, postsSection } from '../components.mjs';
 import { rootPrefix, relativeHref } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -51,6 +51,8 @@ export function render(lang) {
         ${discover}
       </div>
     </section>
+
+    ${postsSection('activities', lang)}
 
     ${faqSection('activities', lang)}
 

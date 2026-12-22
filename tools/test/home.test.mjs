@@ -74,9 +74,22 @@ test('the opening lands on the same photo the hero shows', () => {
   }
 });
 
+test('the floating cards of the hero are links, each to its own page', () => {
+  const targets = { left: 'activities/#snorkel-diving', right: 'live-music/' };
+  for (const l of LANGS) {
+    for (const [side, target] of Object.entries(targets)) {
+      const [, attrs, href] = page('home', l).match(new RegExp(`<div class="float-card float-card--${side}"([^>]*)>\\s*<a class="float-card__inner card" href="([^"]+)"`)) ?? [];
+      assert.equal(href, target, `${l} ${side}`);
+      assert.doesNotMatch(attrs, /aria-hidden/, `${l} ${side}: a link is never hidden from screen readers`);
+      const [pageId, anchor] = target.split('/#');
+      if (anchor) assert.ok(page(pageId, l).includes(`id="${anchor}"`), `${l} ${target}`);
+    }
+  }
+});
+
 test('the tonight card is about real places, so it shows no stock photo', () => {
   for (const l of LANGS) {
-    const card = page('home', l).match(/<div class="float-card float-card--right"[\s\S]*?data-tonight-text[\s\S]*?<\/div>\s*<\/div>/)[0];
+    const card = page('home', l).match(/<div class="float-card float-card--right"[\s\S]*?data-tonight-text[\s\S]*?<\/a>\s*<\/div>/)[0];
     assert.doesNotMatch(card, /<img\b/, l);
     assert.match(card, /float-card__mark/, l);
   }

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build, BANNER } from '../build.mjs';
-import { PAGES, LANGS, ORIGIN, EMAIL, SISTER, basePath, pageFile } from '../../src/site.mjs';
+import { SITE_PAGES, LANGS, ORIGIN, EMAIL, SISTER, basePath, pageFile } from '../../src/site.mjs';
 import { TIPS } from '../../src/data/tips.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 
@@ -23,9 +23,10 @@ before(() => {
   ({ files } = build({ root: ROOT, outDir }));
 });
 
-test('writes the 14 pages and the site files', () => {
-  for (const p of PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
-  for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt']) assert.ok(files.includes(f), f);
+test('writes the 28 pages and the site files', () => {
+  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 28);
+  for (const p of SITE_PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
+  for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'feed.xml', 'es/feed.xml']) assert.ok(files.includes(f), f);
 });
 
 test('CNAME tells GitHub Pages the domain of ORIGIN', () => {
@@ -167,14 +168,14 @@ const ld = (html) => {
 };
 
 test('every page: one JSON-LD graph whose questions are the visible ones', () => {
-  for (const p of PAGES) for (const l of LANGS) {
+  for (const p of SITE_PAGES) for (const l of LANGS) {
     const html = page(p.id, l);
     const nodes = ld(html)['@graph'];
     const webPage = nodes.find((n) => [].concat(n['@type']).includes('WebPage'));
     assert.ok(webPage && nodes.some((n) => n['@type'] === 'BreadcrumbList'), `${p.id}/${l}`);
     const visible = [...html.matchAll(/<h3 class="faq__question">([^<]+)<\/h3>/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
-    assert.ok(visible.length > 0, `${p.id}/${l}`);
-    assert.deepEqual(webPage.mainEntity.map((q) => q.name), visible, `${p.id}/${l}`);
+    assert.equal(visible.length > 0, p.id !== 'blog', `${p.id}/${l}`);
+    assert.deepEqual((webPage.mainEntity ?? []).map((q) => q.name), visible, `${p.id}/${l}`);
   }
 });
 

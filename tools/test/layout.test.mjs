@@ -133,3 +133,16 @@ test('inner pages mark the session, so going home later skips the opening', () =
   }
   for (const lang of LANGS) assert.doesNotMatch(doc('home', lang), /sessionStorage\.setItem\('ds-intro-seen'/);
 });
+
+test('the letters of the EN/ES switch are centered in their button', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'assets/css/styles.css'), 'utf8');
+  const rule = css.match(/\n\.lang-switch__option \{([^}]*)\}/)[1];
+  for (const line of ['display: flex;', 'align-items: center;', 'justify-content: center;']) assert.ok(rule.includes(line), line);
+});
+
+test('on a blog post, the menu marks the blog and the switch leads to the translation', () => {
+  const html = renderDocument({ pageId: 'blog/transport', lang: 'es', title: 'T', description: 'D', main: '<main id="main"><h1>X</h1></main>', jsonLd: [], scripts: [], ogImage: 'assets/img/blog/public-transport.webp' });
+  assert.match(html, /<a class="menu__link" href="\.\.\/" aria-current="true"/);
+  assert.equal((html.match(/class="menu__link"[^>]*aria-current/g) || []).length, 1);
+  assert.match(html, new RegExp(`class="lang-switch__option" href="${relativeHref('blog/transport', 'es', 'blog/transport', 'en')}"`));
+});

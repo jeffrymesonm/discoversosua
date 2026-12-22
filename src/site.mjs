@@ -3,7 +3,10 @@
  *
  * English is served from the root and Spanish from /es/, with the same slugs in both languages.
  * Every page is a folder with an index.html, so URLs stay clean on GitHub Pages ("/eat/").
+ * Blog posts live under /blog/, each with a slug written in the language of the page, since the slug
+ * is part of what people search for.
  */
+import { POSTS, postPageId } from './data/blog/index.mjs';
 
 /**
  * Address the site is published at, without a final slash. The single place to change it: the
@@ -29,6 +32,12 @@ export const LOGO = 'assets/img/logo.webp';
 /** Email address of the guide, the only contact the site gives. */
 export const EMAIL = 'discovercabaretesosua@gmail.com';
 
+/**
+ * Key of the site for IndexNow (tools/indexnow.mjs). It is public: the build publishes it as
+ * <key>.txt, which is how the search engines know the notice comes from the site.
+ */
+export const INDEXNOW_KEY = '8d53c94e007d55e30b5c7137cc0ffad2';
+
 /** The sister guide, for the town next door: every page links to it, in the page's language. */
 export const SISTER = {
   name: 'Discover Cabarete',
@@ -45,11 +54,11 @@ export const DEFAULT_LANG = 'en';
 export const LOCALES = { en: 'en_US', es: 'es_ES' };
 
 /**
- * @typedef {'home'|'eat'|'live-music'|'activities'|'excursions'|'getting-around'|'tips'} PageId
- * @typedef {{id: PageId, slug: string}} PageDef
+ * @typedef {'home'|'eat'|'live-music'|'activities'|'excursions'|'getting-around'|'tips'|'blog'} PageId
+ * @typedef {{id: PageId, slug: string | {en: string, es: string}}} PageDef
  */
 
-/** @type {PageDef[]} Pages in navigation order. */
+/** @type {PageDef[]} Pages of the menu, in navigation order. */
 export const PAGES = [
   { id: 'home', slug: '' },
   { id: 'eat', slug: 'eat' },
@@ -58,7 +67,24 @@ export const PAGES = [
   { id: 'excursions', slug: 'excursions' },
   { id: 'getting-around', slug: 'getting-around' },
   { id: 'tips', slug: 'tips' },
+  { id: 'blog', slug: 'blog' },
 ];
+
+/** @type {PageDef[]} Every page the build writes: those of the menu, then the blog posts. */
+export const SITE_PAGES = [
+  ...PAGES,
+  ...POSTS.map((post) => ({ id: postPageId(post.id), slug: { en: `blog/${post.slug.en}`, es: `blog/${post.slug.es}` } })),
+];
+
+/**
+ * The pages above one page and the page itself, from the home page down.
+ * @param {PageId} id - Page id.
+ * @returns {PageId[]} E.g. ['home'], ['home', 'eat'] or ['home', 'blog', 'blog/history'].
+ */
+export function pageTrail(id) {
+  if (id === 'home') return ['home'];
+  return id.startsWith('blog/') ? ['home', 'blog', id] : ['home', id];
+}
 
 /**
  * Folder segments of one version of a page, from the site root.
@@ -68,11 +94,12 @@ export const PAGES = [
  * @throws {Error} For an unknown page or language.
  */
 function segments(id, lang) {
-  const page = PAGES.find((p) => p.id === id);
+  const page = SITE_PAGES.find((p) => p.id === id);
   if (!page) throw new Error(`Unknown page: ${id}`);
   if (!LANGS.includes(lang)) throw new Error(`Unknown language: ${lang}`);
   const parts = lang === DEFAULT_LANG ? [] : [lang];
-  if (page.slug) parts.push(page.slug);
+  const slug = typeof page.slug === 'string' ? page.slug : page.slug[lang];
+  if (slug) parts.push(...slug.split('/'));
   return parts;
 }
 
@@ -101,7 +128,7 @@ export function pageFile(id, lang) {
  * Relative path from one version of a page back to the site root.
  * @param {PageId} id - Page id.
  * @param {string} lang - Language code.
- * @returns {string} "", "../" or "../../".
+ * @returns {string} "", "../", "../../" or, for a Spanish post, "../../../".
  */
 export function rootPrefix(id, lang) {
   return '../'.repeat(segments(id, lang).length);

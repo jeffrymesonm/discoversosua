@@ -8,6 +8,7 @@
 import { esc, attr } from '../tools/lib/html.mjs';
 import { seoHeadTags, jsonLdScript, absoluteUrl } from '../tools/lib/seo.mjs';
 import { graph, webPageNode, breadcrumbNode } from '../tools/lib/schema.mjs';
+import { feedLink } from '../tools/lib/feed.mjs';
 import { imageSize } from '../tools/lib/image-size.mjs';
 import { BRAND, LOGO, EMAIL, SISTER, PAGES, LANGS, relativeHref, rootPrefix } from './site.mjs';
 import { ui } from './i18n/ui.mjs';
@@ -81,7 +82,7 @@ function langOptions(pageId, lang, form) {
 function header(pageId, lang) {
   const href = (id) => attr(relativeHref(pageId, lang, id, lang));
   const links = PAGES.map((p, i) => {
-    const current = p.id === pageId ? ' aria-current="page"' : '';
+    const current = p.id === pageId ? ' aria-current="page"' : pageId.startsWith(`${p.id}/`) ? ' aria-current="true"' : '';
     return `<li class="menu__item">
           <a class="menu__link" href="${href(p.id)}"${current} style="--i: ${i}">
             <span class="menu__label">${esc(ui(`nav.${p.id}`, lang))}</span>
@@ -135,7 +136,7 @@ function footer(pageId, lang) {
             ${['eat', 'live-music', 'activities', 'excursions'].map(link).join('\n            ')}
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 100ms">
-            ${['getting-around', 'tips', 'home'].map(link).join('\n            ')}
+            ${['getting-around', 'tips', 'blog', 'home'].map(link).join('\n            ')}
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 200ms">
             ${LANGS.map(langLink).join('\n            ')}
@@ -153,13 +154,14 @@ function footer(pageId, lang) {
  * A whole page.
  * @param {{pageId: string, lang: string, title: string, description: string, main: string,
  *   jsonLd: object[], scripts: string[], styles?: string[], head?: string, bodyStart?: string,
- *   ogImage?: string}} page - jsonLd: the page's own nodes (the layout adds the WebPage and the
+ *   ogImage?: string, article?: {published: string, modified: string, section: string}}} page - jsonLd: the page's own nodes (the layout adds the WebPage and the
  *   breadcrumb); scripts/styles: file names without folder or extension;
  *   head: extra tags before the head script (the home's intro gate); bodyStart: markup before
- *   the bar (the home's opening); ogImage: path from the root (default: the page photo).
+ *   the bar (the home's opening); ogImage: path from the root (default: the page photo);
+ *   article: the dates and topic of a blog post.
  * @returns {string} The HTML document.
  */
-export function renderDocument({ pageId, lang, title, description, main, jsonLd, scripts, styles = [], head = '', bodyStart = '', ogImage }) {
+export function renderDocument({ pageId, lang, title, description, main, jsonLd, scripts, styles = [], head = '', bodyStart = '', ogImage, article }) {
   const prefix = rootPrefix(pageId, lang);
   const image = ogImage || (pageId === 'home' ? 'assets/img/hero-poster.webp' : `assets/img/pages/${pageId}.webp`);
   const { width, height } = imageSize(image);
@@ -168,6 +170,12 @@ export function renderDocument({ pageId, lang, title, description, main, jsonLd,
   const sheets = ['styles', ...styles].map((name) => `<link rel="stylesheet" href="${prefix}assets/css/${name}.css">`).join('\n  ');
   const order = [...COMMON_SCRIPTS.before, ...scripts.filter((s) => ![...COMMON_SCRIPTS.before, ...COMMON_SCRIPTS.after].includes(s)), ...COMMON_SCRIPTS.after];
   const scriptTags = [...new Set(order)].map((name) => `<script src="${prefix}assets/js/${name}.js"></script>`).join('\n  ');
+  const ogType = article
+    ? `<meta property="og:type" content="article">
+  <meta property="article:published_time" content="${article.published}">
+  <meta property="article:modified_time" content="${article.modified}">
+  <meta property="article:section" content="${attr(article.section)}">`
+    : '<meta property="og:type" content="website">';
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -179,7 +187,8 @@ export function renderDocument({ pageId, lang, title, description, main, jsonLd,
   <meta name="theme-color" content="#f5f0e8">
   ${ICONS.map(({ rel, file, attrs }) => `<link rel="${rel}" href="${prefix}${file}" ${attrs}>`).join('\n  ')}
   ${seoHeadTags({ pageId, lang })}
-  <meta property="og:type" content="website">
+  ${feedLink(lang)}
+  ${ogType}
   <meta property="og:site_name" content="${attr(BRAND)}">
   <meta property="og:title" content="${attr(title)}">
   <meta property="og:description" content="${attr(description)}">

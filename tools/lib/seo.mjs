@@ -6,7 +6,7 @@
  */
 import { attr } from './html.mjs';
 import { checkedOn } from './freshness.mjs';
-import { ORIGIN, PAGES, LANGS, DEFAULT_LANG, LOCALES, pagePath } from '../../src/site.mjs';
+import { ORIGIN, SITE_PAGES, LANGS, DEFAULT_LANG, LOCALES, pagePath } from '../../src/site.mjs';
 
 /**
  * Absolute URL of a site path.
@@ -48,7 +48,7 @@ export function seoHeadTags({ pageId, lang }) {
  * @returns {string} XML document.
  */
 export function sitemapXml() {
-  const urls = PAGES.flatMap((page) => {
+  const urls = SITE_PAGES.flatMap((page) => {
     const links = alternates(page.id)
       .map(({ hreflang, href }) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${attr(href)}"/>`).join('\n');
     const lastmod = `    <lastmod>${checkedOn(page.id)}</lastmod>`;

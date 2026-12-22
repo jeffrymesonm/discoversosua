@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { FAQS, faqsOf } from '../../src/data/faq.mjs';
 import { checkEntries } from '../lib/data-check.mjs';
-import { PAGES } from '../../src/site.mjs';
+import { SITE_PAGES } from '../../src/site.mjs';
 import { formatUsd } from '../../src/format.mjs';
 import { RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { VENUES } from '../../src/data/music.mjs';
@@ -12,8 +12,8 @@ test('every question has both languages and its sources', () => {
   assert.deepEqual(checkEntries('faq', FAQS), []);
 });
 
-test('every page answers at least one question, and no question is asked twice', () => {
-  for (const p of PAGES) assert.ok(faqsOf(p.id).length > 0, p.id);
+test('every page but the list of posts answers at least one question, and no question is asked twice', () => {
+  for (const p of SITE_PAGES) assert.equal(faqsOf(p.id).length > 0, p.id !== 'blog', p.id);
   for (const lang of ['en', 'es']) {
     const questions = FAQS.map((f) => f.question[lang]);
     assert.equal(new Set(questions).size, questions.length, lang);

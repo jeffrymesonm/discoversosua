@@ -4,7 +4,8 @@
  *
  * No answer says anything new: each one is built from entries of the other data files, taking
  * their names, days and prices from them so they cannot drift, and carries their sources. A
- * question lives on one page only, so no two pages mark up the same question.
+ * question lives on one page only, so no two pages mark up the same question. The questions of the
+ * blog posts are written with each post and join the list here, with the post's sources.
  */
 import { formatUsd, listPhrase, lowerFirst } from '../format.mjs';
 import { SOSUA } from './place.mjs';
@@ -14,6 +15,7 @@ import { ACTIVITIES } from './activities.mjs';
 import { EXCURSIONS } from './excursions.mjs';
 import { TRANSPORT, TRANSPORT_NOTE } from './transport.mjs';
 import { TIPS } from './tips.mjs';
+import { POSTS, postPageId } from './blog/index.mjs';
 
 const LANGS = ['en', 'es'];
 
@@ -350,6 +352,8 @@ export const FAQS = [
     answer: both((lang) => `${tip('season').body[lang]} ${lang === 'en' ? 'For diving, visibility is best from March to September.' : 'Para bucear, la mejor visibilidad es de marzo a septiembre.'}`),
     sources: sourcesOf(tip('season'), tip('visibility')),
   },
+
+  ...POSTS.flatMap((post) => post.faqs.map((f) => ({ ...f, page: postPageId(post.id), sources: post.sources }))),
 ];
 
 /**

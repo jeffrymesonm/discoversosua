@@ -4,7 +4,7 @@
  * appears only once the user has sent pages to recommend (USEFUL_SITES).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
-import { pageHero, nextLinks, faqSection } from '../components.mjs';
+import { pageHero, nextLinks, faqSection, postsSection } from '../components.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { TIPS, TIP_GROUPS, USEFUL_SITES } from '../data/tips.mjs';
@@ -40,6 +40,8 @@ export function render(lang) {
     ${pageHero({ pageId: 'tips', lang })}
 
     ${groups}${sites}
+
+    ${postsSection('tips', lang)}
 
     ${faqSection('tips', lang)}
 

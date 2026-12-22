@@ -3,12 +3,15 @@
  *
  * Every entry must have a unique id and at least one source, and every bilingual text in it
  * ({en, es}, at any depth) must have both languages. A source is either a web page
- * ({url: 'https://…'}) or a non-public origin ({by: 'user'|'internal'}), never both, and always
+ * ({url: 'https://…'}; a site that only answers on http is listed in HTTP_ONLY) or a non-public origin ({by: 'user'|'internal'}), never both, and always
  * says when it was checked (YYYY-MM-DD). This is how "no invented data" is enforced.
  */
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ORIGINS = ['user', 'internal'];
+
+/** Sites that do not answer on https, checked by hand: the only ones cited with http. */
+const HTTP_ONLY = ['http://www.sosuamuseum.org/'];
 
 /**
  * Problems of one source, if any.
@@ -20,7 +23,7 @@ function sourceProblem(source) {
   const hasUrl = typeof source.url === 'string';
   const hasBy = typeof source.by === 'string';
   if (hasUrl === hasBy) return 'needs exactly one of url or by';
-  if (hasUrl && !/^https:\/\//.test(source.url)) return 'url must start with https://';
+  if (hasUrl && !/^https:\/\//.test(source.url) && !HTTP_ONLY.some((site) => source.url.startsWith(site))) return 'url must start with https://';
   if (hasBy && !ORIGINS.includes(source.by)) return `by must be one of ${ORIGINS.join(', ')}`;
   if (typeof source.checked !== 'string' || !DATE.test(source.checked)) return 'checked must be YYYY-MM-DD';
   return null;

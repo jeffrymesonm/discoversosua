@@ -9,6 +9,7 @@ import { t } from './text.mjs';
 import { ui } from './i18n/ui.mjs';
 import { longDate } from './format.mjs';
 import { faqsOf } from './data/faq.mjs';
+import { postPageId, postsFor } from './data/blog/index.mjs';
 import { checkedOn } from '../tools/lib/freshness.mjs';
 
 export { formatUsd, dayList } from './format.mjs';
@@ -68,15 +69,40 @@ export function photoNote(file, lang, tag = 'p') {
 }
 
 /**
+ * A sentence with a date in it, as a <time>.
+ * @param {string} key - UI string with a {date} in it.
+ * @param {string} iso - Date, YYYY-MM-DD.
+ * @param {string} lang - Language code.
+ * @returns {string} Markup.
+ */
+export function dateLine(key, iso, lang) {
+  const [before, after] = ui(key, lang).split('{date}');
+  return `${esc(before)}<time datetime="${iso}">${esc(longDate(iso, lang))}</time>${esc(after)}`;
+}
+
+/**
  * "Facts checked on <date>": when the page's facts were last checked (see tools/lib/freshness.mjs).
  * @param {string} pageId - Page id.
  * @param {string} lang - Language code.
  * @returns {string} A <p> with a <time>.
  */
 export function checkedLine(pageId, lang) {
-  const iso = checkedOn(pageId);
-  const [before, after] = ui('page.checked', lang).split('{date}');
-  return `<p class="page-hero__checked">${esc(before)}<time datetime="${iso}">${esc(longDate(iso, lang))}</time>${esc(after)}</p>`;
+  return `<p class="page-hero__checked">${dateLine('page.checked', checkedOn(pageId), lang)}</p>`;
+}
+
+/**
+ * The wide photo of a page header, with its note when it needs one.
+ * @param {string} file - Photo path from the site root.
+ * @param {string} pageId - Page id.
+ * @param {string} lang - Language code.
+ * @returns {string} A <figure>.
+ */
+export function heroPhoto(file, pageId, lang) {
+  return `<figure class="page-hero__media card" data-reveal>
+        <div class="page-hero__frame" data-zoom>
+          ${img({ file, lang, prefix: rootPrefix(pageId, lang), loading: 'eager' })}
+        </div>${photoNote(file, lang, 'figcaption')}
+      </figure>`;
 }
 
 /**
@@ -86,19 +112,53 @@ export function checkedLine(pageId, lang) {
  * @returns {string} Markup.
  */
 export function pageHero({ pageId, lang }) {
-  const prefix = rootPrefix(pageId, lang);
   return `<header class="page-hero container">
       <div class="page-hero__head">
         <h1 class="page-hero__title display" data-words>${esc(ui(`page.${pageId}.h1`, lang))}</h1>
         <p class="page-hero__lead">${esc(ui(`page.${pageId}.lead`, lang))}</p>
         ${checkedLine(pageId, lang)}
       </div>
-      <figure class="page-hero__media card" data-reveal>
-        <div class="page-hero__frame" data-zoom>
-          ${img({ file: `assets/img/pages/${pageId}.webp`, lang, prefix, loading: 'eager' })}
-        </div>${photoNote(`assets/img/pages/${pageId}.webp`, lang, 'figcaption')}
-      </figure>
+      ${heroPhoto(`assets/img/pages/${pageId}.webp`, pageId, lang)}
     </header>`;
+}
+
+/**
+ * Cards that lead to blog posts: photo, topic, heading and what each one tells.
+ * @param {object[]} posts - Posts.
+ * @param {string} fromPageId - Page the cards are on.
+ * @param {string} lang - Language code.
+ * @returns {string} A list; one or two cards take the whole width too.
+ */
+export function postCards(posts, fromPageId, lang) {
+  const prefix = rootPrefix(fromPageId, lang);
+  const cards = posts.map((post, i) => `<li data-reveal style="--delay: ${(i % 3) * 80}ms">
+          <article class="post-card card">
+            ${img({ file: post.photo, lang, prefix, className: 'post-card__img', decorative: true })}
+            <div class="post-card__body">
+              <p class="post-card__topic">${esc(t(post.topic, lang))}</p>
+              <h3 class="post-card__title display"><a class="post-card__link" href="${attr(relativeHref(fromPageId, lang, postPageId(post.id), lang))}">${esc(t(post.h1, lang))}</a></h3>
+              <p class="post-card__text">${esc(t(post.description, lang))}</p>${photoNote(post.photo, lang, 'span')}
+            </div>
+          </article>
+        </li>`).join('\n        ');
+  return `<ul class="post-grid post-grid--${Math.min(posts.length, 3)}">
+        ${cards}
+      </ul>`;
+}
+
+/**
+ * The blog posts that go deeper into what a page tells.
+ * @param {string} pageId - Page id.
+ * @param {string} lang - Language code.
+ * @returns {string} The section, or "" for a page no post is about.
+ */
+export function postsSection(pageId, lang) {
+  const posts = postsFor(pageId);
+  if (!posts.length) return '';
+  return `<section class="block container" id="blog" aria-labelledby="blog-title">
+      <h2 class="block__title display" id="blog-title" data-words>${esc(ui('blog.moreTitle', lang))}</h2>
+      ${postCards(posts, pageId, lang)}
+    </section>`;
 }
 
 /**
@@ -124,9 +184,10 @@ export function nextLinks(pageId, lang, items) {
  * the same questions (tools/lib/schema.mjs).
  * @param {string} pageId - Page id.
  * @param {string} lang - Language code.
+ * @param {string} [titleKey] - UI string of the heading.
  * @returns {string} The section, or "" for a page without questions.
  */
-export function faqSection(pageId, lang) {
+export function faqSection(pageId, lang, titleKey = 'faq.title') {
   const faqs = faqsOf(pageId);
   if (!faqs.length) return '';
   const home = pageId === 'home';
@@ -134,7 +195,7 @@ export function faqSection(pageId, lang) {
           <h3 class="faq__question">${esc(t(f.question, lang))}</h3>
           <p class="faq__answer">${esc(t(f.answer, lang))}</p>
         </div>`).join('\n        ');
-  const title = `<h2 class="${home ? 'section__title' : 'block__title'} display" id="faq-title" data-words>${esc(ui('faq.title', lang))}</h2>`;
+  const title = `<h2 class="${home ? 'section__title' : 'block__title'} display" id="faq-title" data-words>${esc(ui(titleKey, lang))}</h2>`;
   const list = `<div class="faq">
         ${items}
       </div>`;

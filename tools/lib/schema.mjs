@@ -10,8 +10,9 @@
 import { absoluteUrl } from './seo.mjs';
 import { imageSize } from './image-size.mjs';
 import { checkedOn } from './freshness.mjs';
-import { BRAND, LOGO, EMAIL, pagePath } from '../../src/site.mjs';
+import { BRAND, LOGO, EMAIL, pagePath, pageTrail } from '../../src/site.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
+import { pageName } from '../../src/i18n/page-name.mjs';
 import { t } from '../../src/text.mjs';
 import { media } from '../../src/data/media.mjs';
 import { SOSUA } from '../../src/data/place.mjs';
@@ -20,6 +21,7 @@ import { VENUES } from '../../src/data/music.mjs';
 import { ACTIVITIES } from '../../src/data/activities.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
+import { POSTS, postPageId } from '../../src/data/blog/index.mjs';
 
 const CONTEXT = 'https://schema.org';
 
@@ -43,16 +45,15 @@ export function graph(nodes) {
 }
 
 /**
- * Home → page breadcrumb (just Home on the home page).
+ * Home → page breadcrumb (just Home on the home page; Home → Blog → post on a post).
  * @param {string} pageId - Page id.
  * @param {string} lang - Language code.
  * @returns {object} BreadcrumbList.
  */
 export function breadcrumbNode(pageId, lang) {
-  const trail = pageId === 'home' ? ['home'] : ['home', pageId];
   return {
     '@type': 'BreadcrumbList', '@id': `${pageUrl(pageId, lang)}#breadcrumb`,
-    itemListElement: trail.map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: ui(`nav.${id}`, lang), item: pageUrl(id, lang) })),
+    itemListElement: pageTrail(pageId).map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: pageName(id, lang), item: pageUrl(id, lang) })),
   };
 }
 
@@ -180,5 +181,55 @@ export function excursionListNode(lang) {
         },
       };
     }),
+  };
+}
+
+/**
+ * What a post says about itself wherever it is listed.
+ * @param {object} post - Post.
+ * @param {string} lang - Language code.
+ * @returns {object} The start of a BlogPosting.
+ */
+function postingBase(post, lang) {
+  const url = pageUrl(postPageId(post.id), lang);
+  return {
+    '@type': 'BlogPosting', '@id': `${url}#article`, url, headline: t(post.h1, lang), description: t(post.description, lang),
+    image: { '@type': 'ImageObject', url: absoluteUrl(`/${post.photo}`), ...imageSize(post.photo) },
+    datePublished: post.published, dateModified: checkedOn(postPageId(post.id)), inLanguage: lang,
+    author: { '@id': ORGANIZATION_ID },
+  };
+}
+
+/**
+ * The blog, with its posts.
+ * @param {string} lang - Language code.
+ * @returns {object} Blog.
+ */
+export function blogNode(lang) {
+  const url = pageUrl('blog', lang);
+  return {
+    '@type': 'Blog', '@id': `${url}#blog`, url, name: ui('page.blog.h1', lang), description: ui('page.blog.description', lang), inLanguage: lang,
+    publisher: { '@id': ORGANIZATION_ID }, about: { '@id': PLACE_ID },
+    blogPost: POSTS.map((post) => postingBase(post, lang)),
+  };
+}
+
+/**
+ * One post in full: its topic, its length, the page it is on and the sources it cites. The page adds
+ * organizationNode(), which its author and publisher point at.
+ * @param {object} post - Post.
+ * @param {string} lang - Language code.
+ * @param {number} wordCount - Words it has.
+ * @returns {object} BlogPosting.
+ */
+export function blogPostingNode(post, lang, wordCount) {
+  const url = pageUrl(postPageId(post.id), lang);
+  return {
+    ...postingBase(post, lang),
+    abstract: t(post.answer, lang), articleSection: t(post.topic, lang), wordCount,
+    publisher: { '@id': ORGANIZATION_ID }, mainEntityOfPage: { '@id': `${url}#webpage` },
+    isPartOf: { '@type': 'Blog', '@id': `${pageUrl('blog', lang)}#blog`, name: ui('page.blog.h1', lang), url: pageUrl('blog', lang) },
+    about: { '@id': PLACE_ID },
+    citation: post.sources.filter((s) => s.url).map((s) => ({ '@type': 'CreativeWork', name: typeof s.name === 'string' ? s.name : t(s.name, lang), url: s.url })),
   };
 }
