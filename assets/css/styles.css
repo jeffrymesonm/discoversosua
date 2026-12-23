@@ -2358,6 +2358,7 @@ html:not(.js) .menu-toggle {
 .prose li {
   font-size: 1.0625rem;
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .prose p a,

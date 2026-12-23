@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PAGES, SITE_PAGES, LANGS, ORIGIN, BRAND, EMAIL, basePath, pagePath, pageFile, rootPrefix, relativeHref } from '../../src/site.mjs';
+import { PAGES, LEGAL_PAGES, SITE_PAGES, LANGS, ORIGIN, BRAND, EMAIL, basePath, pagePath, pageFile, rootPrefix, relativeHref } from '../../src/site.mjs';
 
 test('site constants', () => {
   assert.equal(ORIGIN, 'https://discoversosua.com');
@@ -11,7 +11,8 @@ test('site constants', () => {
   assert.deepEqual(LANGS, ['en', 'es']);
   assert.deepEqual(PAGES.map((p) => p.id), ['home', 'eat', 'live-music', 'activities', 'excursions', 'getting-around', 'services', 'tips', 'blog']);
   assert.deepEqual(SITE_PAGES.slice(0, PAGES.length), PAGES);
-  assert.ok(SITE_PAGES.slice(PAGES.length).every((p) => p.id.startsWith('blog/')));
+  assert.deepEqual(SITE_PAGES.slice(-LEGAL_PAGES.length), LEGAL_PAGES);
+  assert.ok(SITE_PAGES.slice(PAGES.length, -LEGAL_PAGES.length).every((p) => p.id.startsWith('blog/')));
 });
 
 test('pagePath: English at the root, Spanish under /es/', () => {

@@ -118,8 +118,8 @@ function header(pageId, lang) {
 }
 
 /**
- * The footer: the giant brand, links to every page and both languages, the sister guide and the
- * email address.
+ * The footer: the giant brand, links to every page, both languages and the privacy policy, the
+ * sister guide and the email address.
  * @param {string} pageId - Current page.
  * @param {string} lang - Language code.
  * @returns {string} Markup.
@@ -139,7 +139,7 @@ function footer(pageId, lang) {
             ${['getting-around', 'services', 'tips', 'blog', 'home'].map(link).join('\n            ')}
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 200ms">
-            ${LANGS.map(langLink).join('\n            ')}
+            ${[...LANGS.map(langLink), link('privacy')].join('\n            ')}
           </ul>
         </nav>
         <p class="site-footer__sister">${esc(ui('footer.sister', lang))} <a href="${attr(t(SISTER.url, lang))}" rel="noopener">${esc(SISTER.name)}</a></p>

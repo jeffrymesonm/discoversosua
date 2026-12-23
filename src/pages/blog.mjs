@@ -95,6 +95,32 @@ function blockHtml(block, from) {
 }
 
 /**
+ * Sections of text with their contents next to them.
+ * @param {object[]} sections - Sections: id, heading and body, a list of blocks.
+ * @param {{pageId: string, lang: string}} from - Page they are printed on.
+ * @param {string} [contentsKey] - UI string over the contents.
+ * @returns {string} Markup.
+ */
+export function articleBody(sections, from, contentsKey = 'blog.contents') {
+  const { lang } = from;
+  const heading = (s) => esc(t(s.heading, lang));
+  return `<div class="post__body container">
+        <nav class="toc card" aria-labelledby="toc-title">
+          <p class="toc__title" id="toc-title">${esc(ui(contentsKey, lang))}</p>
+          <ol>
+            ${sections.map((s) => `<li><a href="#${attr(s.id)}">${heading(s)}</a></li>`).join('\n            ')}
+          </ol>
+        </nav>
+        <div class="prose">
+        ${sections.map((s) => `<section id="${attr(s.id)}" aria-labelledby="${attr(s.id)}-title">
+          <h2 class="display" id="${attr(s.id)}-title">${heading(s)}</h2>
+          ${s.body.map((block) => blockHtml(block, from)).join('\n          ')}
+        </section>`).join('\n        ')}
+        </div>
+      </div>`;
+}
+
+/**
  * Home › Blog › this post.
  * @param {string} pageId - Page id.
  * @param {string} lang - Language code.
@@ -134,15 +160,10 @@ export function render(lang) {
  */
 export function renderPost(post, lang) {
   const pageId = postPageId(post.id);
-  const from = { pageId, lang };
   const minutes = Math.max(1, Math.round(wordCount(post, lang) / WORDS_PER_MINUTE));
   const others = POSTS.filter((other) => other !== post);
   const start = POSTS.indexOf(post) % others.length;
   const related = [...others.slice(start), ...others.slice(0, start)].slice(0, RELATED);
-  const sections = post.sections.map((s) => `<section id="${attr(s.id)}" aria-labelledby="${attr(s.id)}-title">
-          <h2 class="display" id="${attr(s.id)}-title">${esc(t(s.heading, lang))}</h2>
-          ${s.body.map((block) => blockHtml(block, from)).join('\n          ')}
-        </section>`).join('\n        ');
   const main = `<main id="main" data-menu-inert>
     <article class="post">
       <header class="page-hero container">
@@ -158,17 +179,7 @@ export function renderPost(post, lang) {
         ${heroPhoto(post.photo, pageId, lang)}
       </header>
 
-      <div class="post__body container">
-        <nav class="toc card" aria-labelledby="toc-title">
-          <p class="toc__title" id="toc-title">${esc(ui('blog.contents', lang))}</p>
-          <ol>
-            ${post.sections.map((s) => `<li><a href="#${attr(s.id)}">${esc(t(s.heading, lang))}</a></li>`).join('\n            ')}
-          </ol>
-        </nav>
-        <div class="prose">
-        ${sections}
-        </div>
-      </div>
+      ${articleBody(post.sections, { pageId, lang })}
 
     ${faqSection(pageId, lang, 'blog.faqTitle')}
 

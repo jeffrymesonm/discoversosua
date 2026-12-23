@@ -13,8 +13,8 @@ test('every question has both languages and its sources', () => {
   assert.deepEqual(checkEntries('faq', FAQS), []);
 });
 
-test('every page but the list of posts answers at least one question, and no question is asked twice', () => {
-  for (const p of SITE_PAGES) assert.equal(faqsOf(p.id).length > 0, p.id !== 'blog', p.id);
+test('every page but the list of posts and the privacy policy answers at least one question, and no question is asked twice', () => {
+  for (const p of SITE_PAGES) assert.equal(faqsOf(p.id).length > 0, !['blog', 'privacy'].includes(p.id), p.id);
   for (const lang of ['en', 'es']) {
     const questions = FAQS.map((f) => f.question[lang]);
     assert.equal(new Set(questions).size, questions.length, lang);

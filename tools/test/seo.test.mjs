@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { seoHeadTags, sitemapXml, jsonLdScript, absoluteUrl } from '../lib/seo.mjs';
 import { breadcrumbNode, organizationNode, websiteNode, restaurantListNode, excursionListNode, placeNode, webPageNode, venueListNode } from '../lib/schema.mjs';
 import { checkedOn } from '../lib/freshness.mjs';
-import { SITE_PAGES, PAGES, LANGS, ORIGIN } from '../../src/site.mjs';
+import { SITE_PAGES, PAGES, LEGAL_PAGES, LANGS, ORIGIN } from '../../src/site.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
@@ -18,10 +18,10 @@ test('canonical and reciprocal hreflang alternates', () => {
   assert.ok(tags.includes('<meta property="og:locale" content="es_ES">'));
 });
 
-test('sitemap lists the 30 pages, each with the day its facts were checked', () => {
+test('sitemap lists the 32 pages, each with the day its facts were checked', () => {
   const xml = sitemapXml();
-  assert.equal((xml.match(/<loc>/g) || []).length, 30);
-  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 30);
+  assert.equal((xml.match(/<loc>/g) || []).length, 32);
+  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 32);
   assert.ok(xml.includes(`<loc>${ORIGIN}/getting-around/</loc>\n    <lastmod>${checkedOn('getting-around')}</lastmod>`));
 });
 
@@ -32,7 +32,7 @@ test('a page was checked on the latest date of its sources; the home page on the
 });
 
 test('titles fit in a search result (60 characters) and descriptions in 160', () => {
-  for (const p of PAGES) for (const lang of LANGS) {
+  for (const p of [...PAGES, ...LEGAL_PAGES]) for (const lang of LANGS) {
     assert.ok(ui(`page.${p.id}.title`, lang).length <= 60, `${lang} ${p.id} title`);
     const description = ui(`page.${p.id}.description`, lang);
     assert.ok(description.length >= 100 && description.length <= 160, `${lang} ${p.id} description is ${description.length}`);
@@ -62,8 +62,8 @@ test('every page is a dated WebPage about Sosúa, with its questions', () => {
   for (const p of SITE_PAGES) for (const lang of LANGS) {
     const node = webPageNode({ pageId: p.id, lang, title: 'T', description: 'D', image: 'assets/img/hero-poster.webp' });
     const questions = faqsOf(p.id).length;
-    // Only the list of posts has no questions of its own.
-    assert.equal(questions > 0, p.id !== 'blog', p.id);
+    // Only the list of posts and the privacy policy have no questions of their own.
+    assert.equal(questions > 0, !['blog', 'privacy'].includes(p.id), p.id);
     assert.deepEqual(node['@type'], questions ? ['WebPage', 'FAQPage'] : 'WebPage', p.id);
     assert.equal(node.dateModified, checkedOn(p.id));
     assert.equal(node.inLanguage, lang);

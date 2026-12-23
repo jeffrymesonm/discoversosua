@@ -17,6 +17,7 @@ import { SERVICES } from '../../src/data/services.mjs';
 import { TIPS, USEFUL_SITES } from '../../src/data/tips.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
 import { POSTS, postOf } from '../../src/data/blog/index.mjs';
+import { PRIVACY } from '../../src/data/privacy.mjs';
 
 /** The data each inner page shows; the home page shows a bit of everything. */
 const PAGE_DATA = {
@@ -40,12 +41,14 @@ function datesOf(entries) {
 }
 
 /**
- * The day a page's facts were last checked.
+ * The day a page's facts were last checked; for the privacy policy, the day its text last changed
+ * (the home page does not count it).
  * @param {string} pageId - Page id.
  * @returns {string} Date, YYYY-MM-DD.
  * @throws {Error} For a page with no dated data.
  */
 export function checkedOn(pageId) {
+  if (pageId === PRIVACY.id) return PRIVACY.updated;
   const entries = pageId === 'home'
     ? [SOSUA, ...Object.values(PAGE_DATA).flat(), ...PAGES.flatMap((p) => faqsOf(p.id))]
     : [...(PAGE_DATA[pageId] || [postOf(pageId)].filter(Boolean)), ...faqsOf(pageId)];

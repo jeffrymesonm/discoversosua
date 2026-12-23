@@ -23,8 +23,8 @@ before(() => {
   ({ files } = build({ root: ROOT, outDir }));
 });
 
-test('writes the 30 pages and the site files', () => {
-  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 30);
+test('writes the 32 pages and the site files', () => {
+  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 32);
   for (const p of SITE_PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
   for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'feed.xml', 'es/feed.xml']) assert.ok(files.includes(f), f);
 });
@@ -176,7 +176,7 @@ test('every page: one JSON-LD graph whose questions are the visible ones', () =>
     const webPage = nodes.find((n) => [].concat(n['@type']).includes('WebPage'));
     assert.ok(webPage && nodes.some((n) => n['@type'] === 'BreadcrumbList'), `${p.id}/${l}`);
     const visible = [...html.matchAll(/<h3 class="faq__question">([^<]+)<\/h3>/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
-    assert.equal(visible.length > 0, p.id !== 'blog', `${p.id}/${l}`);
+    assert.equal(visible.length > 0, !['blog', 'privacy'].includes(p.id), `${p.id}/${l}`);
     assert.deepEqual((webPage.mainEntity ?? []).map((q) => q.name), visible, `${p.id}/${l}`);
   }
 });
