@@ -74,6 +74,11 @@ test('the opening lands on the same photo the hero shows', () => {
   }
 });
 
+test('the mask of the opening shows only photos of Sosúa', () => {
+  const slides = page('home', 'en').match(/data-preloader-slides>[\s\S]*?<\/div>/)[0];
+  assert.deepEqual([...slides.matchAll(/src="([^"?]+)/g)].map(([, src]) => src), [1, 4, 5].map((n) => `assets/img/intro/${n}.webp`));
+});
+
 test('the floating cards of the hero are links, each to its own page', () => {
   const targets = { left: 'activities/#snorkel-diving', right: 'live-music/' };
   for (const l of LANGS) {

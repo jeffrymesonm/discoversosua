@@ -12,7 +12,7 @@
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { organizationNode, websiteNode, placeNode } from '../../tools/lib/schema.mjs';
-import { img, formatUsd, venueNights, photoNote, faqSection, postCards } from '../components.mjs';
+import { img, picture, formatUsd, venueNights, photoNote, faqSection, postCards } from '../components.mjs';
 import { SISTER, relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
@@ -22,11 +22,11 @@ import { ACTIVITIES } from '../data/activities.mjs';
 import { EXCURSIONS } from '../data/excursions.mjs';
 import { POSTS } from '../data/blog/index.mjs';
 
-/** Photos of the pointer trail. */
+/** Photos of the pointer trail (drawings where there is none yet). */
 const TRAIL = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/img/trail/${n}.webp`);
 
 /** Photos the mask window cycles through during the opening. */
-const INTRO = [1, 2, 3, 4, 5].map((n) => `assets/img/intro/${n}.webp`);
+const INTRO = [1, 4, 5].map((n) => `assets/img/intro/${n}.webp`);
 
 /** Handwritten marks longer than this many letters are set smaller, to stay inside their box. */
 const LONG_MARK = 12;
@@ -141,7 +141,7 @@ export function render(lang) {
 
   const mood = `<section class="mood" aria-labelledby="mood-title" data-trail>
       <div class="trail" aria-hidden="true">
-        ${TRAIL.map((file) => `<div class="trail__item" data-trail-item>${img({ file, lang, prefix, decorative: true })}</div>`).join('\n        ')}
+        ${TRAIL.map((file) => `<div class="trail__item" data-trail-item>${picture({ file, lang, prefix, decorative: true })}</div>`).join('\n        ')}
       </div>
       <div class="container mood__inner">
         <h2 class="mood__title display" id="mood-title" data-words>${esc(ui('home.moodTitle', lang))}</h2>
@@ -154,7 +154,7 @@ export function render(lang) {
 
   const cards = guideCards(lang).map((c, i) => `<li class="guide-item" data-category="${c.category}" data-reveal style="--delay: ${(i % 4) * 80}ms">
             <a class="guide-item__card card" href="${c.href}">
-              ${c.photo ? img({ file: c.photo, lang, prefix, className: 'guide-item__img', decorative: true }) : `<span class="guide-item__mark${c.mark.length > LONG_MARK ? ' guide-item__mark--long' : ''} display" aria-hidden="true">${esc(c.mark)}</span>`}
+              ${c.photo ? picture({ file: c.photo, lang, prefix, className: 'guide-item__img', decorative: true }) : `<span class="guide-item__mark${c.mark.length > LONG_MARK ? ' guide-item__mark--long' : ''} display" aria-hidden="true">${esc(c.mark)}</span>`}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(c.title)}</span>
                 <span class="guide-item__meta">${esc(c.meta)}</span>${c.photo ? photoNote(c.photo, lang, 'span') : ''}
@@ -223,7 +223,7 @@ export function render(lang) {
         <ul class="highlight-grid highlight-grid--plan">
           ${['getting-around', 'services', 'tips'].map((id, i) => `<li data-reveal style="--delay: ${i * 80}ms">
             <a class="guide-item__card card" href="${to(lang, id)}">
-              ${img({ file: `assets/img/pages/${id}.webp`, lang, prefix, className: 'guide-item__img', decorative: true })}
+              ${picture({ file: `assets/img/pages/${id}.webp`, lang, prefix, className: 'guide-item__img', decorative: true })}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(ui(`page.${id}.h1`, lang))}</span>
                 <span class="guide-item__text">${esc(ui(`page.${id}.lead`, lang))}</span>${photoNote(`assets/img/pages/${id}.webp`, lang, 'span')}

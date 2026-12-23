@@ -8,7 +8,8 @@ import { submission } from '../indexnow.mjs';
 import { checkEntries } from '../lib/data-check.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 import { POSTS, postPageId } from '../../src/data/blog/index.mjs';
-import { MEDIA } from '../../src/data/media.mjs';
+import { hasPhoto } from '../../src/data/media.mjs';
+import { neededPhoto } from '../../src/data/photos-needed.mjs';
 import { rich, plain } from '../../src/rich-text.mjs';
 import { PAGES, SITE_PAGES, LANGS, ORIGIN, INDEXNOW_KEY, pageFile, pagePath, relativeHref } from '../../src/site.mjs';
 
@@ -72,9 +73,9 @@ test('tables: every row has a cell for each heading', () => {
   }
 });
 
-test('photos are listed with what they show, and pages exist', () => {
+test('photos are listed with what they show or as still to take, and pages exist', () => {
   for (const post of POSTS) {
-    for (const file of [post.photo, ...post.sections.flatMap((s) => s.body).map((b) => b.photo).filter(Boolean)]) assert.ok(MEDIA.some((m) => m.file === file), file);
+    for (const file of [post.photo, ...post.sections.flatMap((s) => s.body).map((b) => b.photo).filter(Boolean)]) assert.ok(hasPhoto(file) || neededPhoto(file), file);
     for (const id of [...post.pages, ...post.next.map((n) => n.page)]) assert.ok(PAGES.some((p) => p.id === id), `${post.id}: ${id}`);
     assert.ok(post.pages.length > 0, `${post.id}: no page of the guide links to it`);
   }

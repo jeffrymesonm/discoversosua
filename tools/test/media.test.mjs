@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MEDIA } from '../../src/data/media.mjs';
+import { MEDIA, hasPhoto, shareImage } from '../../src/data/media.mjs';
+import { PHOTOS_NEEDED, neededPhoto } from '../../src/data/photos-needed.mjs';
+import { ICONS } from '../../src/icons.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
 import { ACTIVITIES } from '../../src/data/activities.mjs';
 import { POSTS } from '../../src/data/blog/index.mjs';
@@ -20,11 +22,10 @@ test('every media entry exists and every image or video file is listed', () => {
   for (const f of onDisk) assert.ok(listed.has(f), `${f} is not in MEDIA`);
 });
 
-test('every photo the data uses has a MEDIA entry', () => {
+test('every photo the data uses has a MEDIA entry, or is on the list of photos still to take', () => {
   const used = [...EXCURSIONS.flatMap((e) => [e.photo.src, ...(e.boats || []).map((b) => b.photo.src)]),
     ...ACTIVITIES.filter((a) => a.photo).map((a) => a.photo.src), ...POSTS.map((p) => p.photo)];
-  const listed = new Set(MEDIA.map((m) => m.file));
-  for (const f of used) assert.ok(listed.has(f), f);
+  for (const f of used) assert.ok(hasPhoto(f) || neededPhoto(f), f);
 });
 
 test('every entry says what it shows in both languages', () => {
@@ -59,4 +60,27 @@ test('self-hosted fonts are present', () => {
 
 test('photos that need a credit are used only on activity cards and in the blog, where the note prints it', () => {
   for (const m of MEDIA.filter((x) => x.credit.licenseUrl)) assert.match(m.file, /^assets\/img\/(activities\/|blog\/|pages\/(blog|services)\.webp$)/, m.file);
+});
+
+test('a photo that is not the owner’s was taken in the place it is shown for', () => {
+  for (const m of MEDIA.filter((x) => x.credit.license !== 'Owner')) {
+    const place = m.file === 'assets/img/blog/samana.webp' ? 'Samaná' : m.file === 'assets/img/sister.webp' ? 'Cabarete' : 'Sosúa';
+    assert.equal(m.credit.taken, place, m.file);
+  }
+});
+
+test('photos still to take: an icon holds the place of each one until its file is in MEDIA', () => {
+  assert.equal(new Set(PHOTOS_NEEDED.map((p) => p.file)).size, PHOTOS_NEEDED.length);
+  for (const p of PHOTOS_NEEDED) {
+    assert.ok(!hasPhoto(p.file) && !fs.existsSync(path.join(root, p.file)), `${p.file}: the photo is here, take it off the list`);
+    assert.ok(ICONS[p.icon], `${p.file}: no icon ${p.icon}`);
+    assert.ok(p.need.trim() && p.where.trim() && p.size, p.file);
+  }
+  assert.deepEqual(Object.keys(ICONS).filter((name) => !PHOTOS_NEEDED.some((p) => p.icon === name)), [], 'icons nothing uses');
+});
+
+test('a page without its photo is shared with the photo of the home page', () => {
+  assert.equal(shareImage('assets/img/pages/services.webp'), 'assets/img/pages/services.webp');
+  assert.equal(shareImage('assets/img/pages/eat.webp'), 'assets/img/hero-poster.webp');
+  assert.throws(() => shareImage('assets/img/nope.webp'), /No MEDIA entry/);
 });

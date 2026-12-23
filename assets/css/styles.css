@@ -952,6 +952,51 @@ html:not(.js) .menu-toggle {
   }
 }
 
+/* ============ Drawings that hold the place of the photos still to take (src/icons.mjs) ============ */
+.art {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(11, 107, 116, 0.16), rgba(11, 107, 116, 0.05));
+  color: var(--color-accent);
+}
+
+.art svg {
+  width: 62%;
+  height: 62%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The flat shape under the lines, a little off register. */
+.art .art__wash {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.18;
+}
+
+/* Wheels: they hide the body behind them. */
+.art .art__fill {
+  fill: #dfe6dd;
+}
+
+/* In the trail they are light and of three papers, so the sentence over them can still be read. */
+.trail .art {
+  background: #d3e2dd;
+}
+
+.trail__item:nth-child(3n + 2) .art {
+  background: #f6e2b3;
+}
+
+.trail__item:nth-child(3n) .art {
+  background: #fbf8f2;
+}
+
 /* ============ Mood: centered prompt with a photo trail behind it ============ */
 .mood {
   position: relative;
@@ -1003,7 +1048,8 @@ html:not(.js) .menu-toggle {
   will-change: transform, opacity;
 }
 
-.trail__item img {
+.trail__item img,
+.trail__item .art {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1452,6 +1498,25 @@ button.footer-link {
   object-fit: cover;
 }
 
+/* The same frame, lower, for a drawing, with the sea running along its foot. */
+.page-hero__frame--art {
+  aspect-ratio: 16 / 9;
+}
+
+.page-hero__frame--art .art {
+  grid-template: 100% / 100%;
+  height: 100%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='34' fill='none' stroke='%230b6b74' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M0 9q8-7 16 0t16 0t16 0t16 0' opacity='.38'/%3E%3Cpath d='M0 25q8-7 16 0t16 0t16 0t16 0' opacity='.2'/%3E%3C/svg%3E") left calc(100% - 0.6rem) / 4rem auto repeat-x,
+    linear-gradient(135deg, rgba(11, 107, 116, 0.16), rgba(11, 107, 116, 0.05));
+}
+
+.page-hero__frame--art svg {
+  width: auto;
+  height: 58%;
+  margin-bottom: 2rem;
+}
+
 .block {
   display: flex;
   flex-direction: column;
@@ -1498,7 +1563,8 @@ button.footer-link {
   border-radius: calc(var(--radius) - 0.5rem);
 }
 
-.info-card__media img {
+.info-card__media img,
+.info-card__media .art {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
@@ -2152,6 +2218,10 @@ button.footer-link {
 
   .page-hero__frame {
     aspect-ratio: 21 / 9;
+  }
+
+  .page-hero__frame--art {
+    aspect-ratio: 4 / 1;
   }
 
   .block__title {

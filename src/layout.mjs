@@ -13,7 +13,7 @@ import { imageSize } from '../tools/lib/image-size.mjs';
 import { BRAND, LOGO, EMAIL, SISTER, PAGES, LANGS, ORIGIN, ANALYTICS_ID, relativeHref, rootPrefix } from './site.mjs';
 import { ui } from './i18n/ui.mjs';
 import { t } from './text.mjs';
-import { media } from './data/media.mjs';
+import { media, shareImage } from './data/media.mjs';
 
 /** Scripts every page loads, in order; a page's own scripts go before "menu". */
 const COMMON_SCRIPTS = { before: ['fit-text', 'words'], after: ['menu', 'scroll-effects', 'reveal', 'footer-year', 'analytics'] };
@@ -176,13 +176,14 @@ function footer(pageId, lang) {
  *   ogImage?: string, article?: {published: string, modified: string, section: string}}} page - jsonLd: the page's own nodes (the layout adds the WebPage and the
  *   breadcrumb); scripts/styles: file names without folder or extension;
  *   head: extra tags before the head script (the home's intro gate); bodyStart: markup before
- *   the bar (the home's opening); ogImage: path from the root (default: the page photo);
+ *   the bar (the home's opening); ogImage: path from the root (default: the page photo;
+ *   the home page's while that one is still to take);
  *   article: the dates and topic of a blog post.
  * @returns {string} The HTML document.
  */
 export function renderDocument({ pageId, lang, title, description, main, jsonLd, scripts, styles = [], head = '', bodyStart = '', ogImage, article }) {
   const prefix = rootPrefix(pageId, lang);
-  const image = ogImage || (pageId === 'home' ? 'assets/img/hero-poster.webp' : `assets/img/pages/${pageId}.webp`);
+  const image = shareImage(ogImage || (pageId === 'home' ? 'assets/img/hero-poster.webp' : `assets/img/pages/${pageId}.webp`));
   const { width, height } = imageSize(image);
   const imageAlt = t(media(image).shows, lang);
   const nodes = [webPageNode({ pageId, lang, title, description, image }), breadcrumbNode(pageId, lang), ...jsonLd];

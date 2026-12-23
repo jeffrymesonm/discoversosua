@@ -14,7 +14,7 @@ import { BRAND, LOGO, EMAIL, pagePath, pageTrail } from '../../src/site.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
 import { pageName } from '../../src/i18n/page-name.mjs';
 import { t } from '../../src/text.mjs';
-import { media } from '../../src/data/media.mjs';
+import { media, shareImage } from '../../src/data/media.mjs';
 import { SOSUA } from '../../src/data/place.mjs';
 import { RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { VENUES } from '../../src/data/music.mjs';
@@ -213,9 +213,10 @@ export function excursionListNode(lang) {
  */
 function postingBase(post, lang) {
   const url = pageUrl(postPageId(post.id), lang);
+  const photo = shareImage(post.photo);
   return {
     '@type': 'BlogPosting', '@id': `${url}#article`, url, headline: t(post.h1, lang), description: t(post.description, lang),
-    image: { '@type': 'ImageObject', url: absoluteUrl(`/${post.photo}`), ...imageSize(post.photo) },
+    image: { '@type': 'ImageObject', url: absoluteUrl(`/${photo}`), ...imageSize(photo) },
     datePublished: post.published, dateModified: checkedOn(postPageId(post.id)), inLanguage: lang,
     author: { '@id': ORGANIZATION_ID },
   };

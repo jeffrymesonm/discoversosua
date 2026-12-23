@@ -232,6 +232,13 @@ test('a photo with a place says where it was taken', () => {
   assert.match(activityCard('neighborhood-tour', 'es'), /Foto: Los Charamicos, Sosúa</);
 });
 
+test('a card without a photo of its place shows an icon', () => {
+  for (const id of ['dance-classes', 'dominican-cooking', 'laguna-dudu-playa-grande']) {
+    assert.match(activityCard(id, 'en'), /class="art"[\s\S]*?<svg/, id);
+    assert.doesNotMatch(activityCard(id, 'en'), /<img\b|photo-note/, id);
+  }
+});
+
 test('Creative Commons photos carry their author and license, with links on their own page', () => {
   const credits = { 'playa-alicia': ['Phyrexian', 'CC BY-SA 4.0', 'by-sa/4.0'], 'jewish-museum': ['Phyrexian', 'CC BY-SA 4.0', 'by-sa/4.0'], 'snorkel-diving': ['Rob', 'CC BY 2.0', 'by/2.0'] };
   for (const [id, [author, license, slug]] of Object.entries(credits)) {

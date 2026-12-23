@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PAGES, LANGS, EMAIL, SISTER, relativeHref, rootPrefix } from '../../src/site.mjs';
 import { UI, ui } from '../../src/i18n/ui.mjs';
-import { bookingSoon, formatUsd, img, pageHero } from '../../src/components.mjs';
+import { bookingSoon, formatUsd, img, pageHero, picture, photoNote } from '../../src/components.mjs';
 import { renderDocument } from '../../src/layout.mjs';
 import { ROOT, imageSize } from '../lib/image-size.mjs';
 
@@ -115,7 +115,22 @@ test('page header: the handwritten h1, the quick answer and the page photo', () 
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.ok(html.includes(ui('page.eat.h1', 'en')));
   assert.ok(html.includes(ui('page.eat.lead', 'en')));
-  assert.match(html, /src="\.\.\/assets\/img\/pages\/eat\.webp"/);
+  assert.match(pageHero({ pageId: 'services', lang: 'en' }), /src="\.\.\/assets\/img\/pages\/services\.webp"/);
+});
+
+test('a photo still to take shows its icon, hidden from screen readers and without a note', () => {
+  const options = { file: 'assets/img/pages/eat.webp', lang: 'en', prefix: '../', className: 'guide-item__img' };
+  assert.match(picture(options), /^<span class="art guide-item__img" aria-hidden="true"><svg\b[\s\S]*<\/svg><\/span>$/);
+  assert.equal(photoNote(options.file, 'en'), '');
+  assert.match(picture({ ...options, file: 'assets/img/pages/services.webp' }), /^<img class="guide-item__img"/);
+  const html = pageHero({ pageId: 'eat', lang: 'en' });
+  assert.match(html, /page-hero__frame--art[\s\S]*?class="art"/);
+  assert.doesNotMatch(html, /<img\b/);
+});
+
+test('a page without its photo is shared with the photo of the home page', () => {
+  const html = renderDocument({ pageId: 'eat', lang: 'en', title: 'T', description: 'D', main: '<main id="main"><h1>X</h1></main>', jsonLd: [], scripts: [] });
+  assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/assets\/img\/hero-poster\.webp">/);
 });
 
 import { dayList } from '../../src/components.mjs';

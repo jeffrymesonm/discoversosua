@@ -4,6 +4,8 @@
 import { esc, attr } from '../tools/lib/html.mjs';
 import { imageSize } from '../tools/lib/image-size.mjs';
 import { media } from './data/media.mjs';
+import { neededPhoto } from './data/photos-needed.mjs';
+import { iconSvg } from './icons.mjs';
 import { rootPrefix, relativeHref } from './site.mjs';
 import { t } from './text.mjs';
 import { ui } from './i18n/ui.mjs';
@@ -63,6 +65,19 @@ export function img({ file, lang, prefix, className, loading = 'lazy', decorativ
 }
 
 /**
+ * A site photo or, while it is still to take, the drawing that holds its place. The drawing is hidden
+ * from screen readers: the text next to it says the same.
+ * @param {object} options - Those of img(); the drawing uses `file` and `className`.
+ * @returns {string} The <img>, or a <span class="art">.
+ */
+export function picture(options) {
+  const needed = neededPhoto(options.file);
+  if (!needed) return img(options);
+  const cls = options.className ? ` ${options.className}` : '';
+  return `<span class="${attr(`art${cls}`)}" aria-hidden="true">${iconSvg(needed.icon)}</span>`;
+}
+
+/**
  * The note under a photo that needs one: "Photo: <place>" when it was taken somewhere else than what
  * it illustrates (MEDIA.place), or its author and license when the license asks for them, saying that
  * it was cropped (Creative Commons BY and BY-SA).
@@ -70,9 +85,10 @@ export function img({ file, lang, prefix, className, loading = 'lazy', decorativ
  * @param {string} lang - Language code.
  * @param {string} [tag] - Element to use: "p", "figcaption", or "span" inside a link (then the
  *   credit has no links of its own; the photo's own page has them).
- * @returns {string} The note, or "" when the photo needs none.
+ * @returns {string} The note, or "" when the photo needs none or is still to take.
  */
 export function photoNote(file, lang, tag = 'p') {
+  if (neededPhoto(file)) return '';
   const { place, credit } = media(file);
   const link = (url, text) => (tag === 'span' ? esc(text) : `<a href="${attr(url)}" rel="noopener">${esc(text)}</a>`);
   const parts = [
@@ -105,16 +121,17 @@ export function checkedLine(pageId, lang) {
 }
 
 /**
- * The wide photo of a page header, with its note when it needs one.
+ * The wide photo of a page header, with its note when it needs one, or a lower band with its drawing.
  * @param {string} file - Photo path from the site root.
  * @param {string} pageId - Page id.
  * @param {string} lang - Language code.
  * @returns {string} A <figure>.
  */
 export function heroPhoto(file, pageId, lang) {
+  const frame = neededPhoto(file) ? 'class="page-hero__frame page-hero__frame--art"' : 'class="page-hero__frame" data-zoom';
   return `<figure class="page-hero__media card" data-reveal>
-        <div class="page-hero__frame" data-zoom>
-          ${img({ file, lang, prefix: rootPrefix(pageId, lang), loading: 'eager' })}
+        <div ${frame}>
+          ${picture({ file, lang, prefix: rootPrefix(pageId, lang), loading: 'eager' })}
         </div>${photoNote(file, lang, 'figcaption')}
       </figure>`;
 }
@@ -147,7 +164,7 @@ export function postCards(posts, fromPageId, lang) {
   const prefix = rootPrefix(fromPageId, lang);
   const cards = posts.map((post, i) => `<li data-reveal style="--delay: ${(i % 3) * 80}ms">
           <article class="post-card card">
-            ${img({ file: post.photo, lang, prefix, className: 'post-card__img', decorative: true })}
+            ${picture({ file: post.photo, lang, prefix, className: 'post-card__img', decorative: true })}
             <div class="post-card__body">
               <p class="post-card__topic">${esc(t(post.topic, lang))}</p>
               <h3 class="post-card__title display"><a class="post-card__link" href="${attr(relativeHref(fromPageId, lang, postPageId(post.id), lang))}">${esc(t(post.h1, lang))}</a></h3>
