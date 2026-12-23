@@ -1,9 +1,9 @@
 /**
  * services.mjs — Where to go in Sosúa when something is needed: emergencies, doctors, pharmacies,
- * supermarkets, banks and laundries, in the groups the page shows them.
+ * supermarkets, banks, laundries and gyms, in the groups the page shows them.
  *
- * Every place was found open on Google Maps on 2026-12-22, and most are in a second source too.
- * Phones and most hours are not copied here: they live on the map each card links to (`map`, see
+ * Every place was found open on Google Maps on 2026-12-22 (the gyms, on 2026-12-23), and most are
+ * in a second source too. Phones and most hours are not copied here: they live on the map each card links to (`map`, see
  * src/maps.mjs). 911 is the only number.
  *
  * `type` and `town` are for the structured data: the schema.org type of a single place, and its town
@@ -12,8 +12,9 @@
 import { mapUrl } from '../maps.mjs';
 
 const CHECKED = '2026-12-22';
+const GYMS_CHECKED = '2026-12-23';
 /** The Google Maps search a card links to, as its source. */
-const onMaps = (query) => ({ url: mapUrl(query), checked: CHECKED });
+const onMaps = (query, checked = CHECKED) => ({ url: mapUrl(query), checked });
 
 const GODR_TIPS = { url: 'https://www.godominicanrepublic.com/travel/travel-tips', checked: CHECKED };
 const PRESIDENCY_911 = { url: 'https://presidencia.gob.do/noticias/presidente-abinader-inaugura-centro-de-operaciones-tecnologicas-del-sistema-9-1-1', checked: CHECKED };
@@ -30,9 +31,11 @@ const DR_JEAN = { url: 'https://sosuamd.com/', checked: CHECKED };
 const FROMMERS = { url: 'https://www.frommers.com/destinations/sosua/planning-a-trip/', checked: CHECKED };
 const CABARETE_COM = { url: 'https://cabarete.com/supermarkets-and-colmados-in-cabarete-sosua/', checked: CHECKED };
 const DRR = { url: 'https://drrevealed.com/blog/travel-guides/sos-a-travel-guide-2026-everything-you-need-to-know-before-you-go', checked: CHECKED };
+const WORKFIT = { url: 'https://workfitdr.com/memberships/', checked: GYMS_CHECKED };
+const SOV = { url: 'https://sosuaoceanvillage.com/amenities/sov-gym', checked: GYMS_CHECKED };
 
 /** Groups, in page order. Their headings are the services.group.* strings. */
-export const SERVICE_GROUPS = ['urgent', 'health', 'shops', 'money'];
+export const SERVICE_GROUPS = ['urgent', 'health', 'shops', 'money', 'fitness'];
 
 export const SERVICES = [
   {
@@ -200,5 +203,54 @@ export const SERVICES = [
     },
     map: { query: 'laundry Sosúa', kind: 'list' },
     sources: [onMaps('laundry Sosúa')],
+  },
+
+  {
+    id: 'workfit',
+    group: 'fitness',
+    type: 'ExerciseGym',
+    name: { en: 'WorkFit Gym', es: 'WorkFit Gym' },
+    text: {
+      en: 'In the center, on Dr. Rosen street, with weights and cardio machines, personal trainers and classes such as Zumba and yoga. Its website offers passes for one day, three days or a week. Closed on Sundays.',
+      es: 'En el centro, en la calle Dr. Rosen, con pesas y máquinas de cardio, entrenadores personales y clases como zumba y yoga. Su web ofrece pases de un día, tres días o una semana. Los domingos cierra.',
+    },
+    map: { query: 'WorkFit Gym Sosúa', kind: 'place' },
+    sources: [WORKFIT, onMaps('WorkFit Gym Sosúa', GYMS_CHECKED)],
+  },
+  {
+    id: 'rizz-gym',
+    group: 'fitness',
+    type: 'ExerciseGym',
+    name: { en: 'Rizz Gym & Spa', es: 'Rizz Gym & Spa' },
+    text: {
+      en: 'On Minerva Mirabal street. Google Maps lists it as open 24 hours every day, and visitors say in their reviews that you can pay for a single visit.',
+      es: 'En la calle Minerva Mirabal. Google Maps indica que abre las 24 horas todos los días, y los visitantes cuentan en sus reseñas que se puede pagar una sola visita.',
+    },
+    map: { query: 'Rizz Gym & Spa Sosúa', kind: 'place' },
+    sources: [onMaps('Rizz Gym & Spa Sosúa', GYMS_CHECKED)],
+  },
+  {
+    id: 'platinums-gym',
+    group: 'fitness',
+    type: 'ExerciseGym',
+    name: { en: 'Platinum’s Gym', es: 'Platinum’s Gym' },
+    text: {
+      en: 'On Pedro Clisante street, near Playa Sosúa. Its customers mention in their Google reviews the terrace, with a view, and the stairs: it is several floors up. Closed on Sundays.',
+      es: 'En la calle Pedro Clisante, cerca de Playa Sosúa. Sus clientes mencionan en las reseñas de Google la terraza, que tiene vista, y las escaleras: está varios pisos arriba. Los domingos cierra.',
+    },
+    map: { query: 'Platinum’s Gym Sosúa', kind: 'place' },
+    sources: [onMaps('Platinum’s Gym Sosúa', GYMS_CHECKED)],
+  },
+  {
+    id: 'sov-gym',
+    group: 'fitness',
+    type: 'ExerciseGym',
+    name: { en: 'SOV Gym', es: 'SOV Gym' },
+    text: {
+      en: 'Inside Sosúa Ocean Village, on the main road toward Cabarete: two floors with an ocean view, a large cardio area and a boxing room. It opens on weekends too, and takes a break from 2 to 3 PM.',
+      es: 'Dentro de Sosúa Ocean Village, en la carretera principal hacia Cabarete: dos pisos con vista al mar, una zona amplia de cardio y una sala de boxeo. Abre también los fines de semana y hace una pausa de 2 a 3 de la tarde.',
+    },
+    map: { query: 'SOV Gym Sosúa', kind: 'place' },
+    sources: [SOV, onMaps('SOV Gym Sosúa', GYMS_CHECKED)],
   },
 ];

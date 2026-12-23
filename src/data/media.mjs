@@ -106,6 +106,7 @@ export const MEDIA = [
   { file: 'assets/img/blog/public-transport.webp', credit: SRC.guagua, place: { en: 'north coast', es: 'costa norte' }, shows: { en: 'People getting into a white guagua, with two motorbikes parked in front', es: 'Gente subiendo a una guagua blanca, con dos motos estacionadas delante' } },
 
   // Activities
+  { file: 'assets/img/activities/dance-classes.webp', credit: cc0('https://commons.wikimedia.org/wiki/File:Bachata_dip.jpg', 'Salsauom'), shows: { en: 'A couple dancing bachata in a studio with mirrors', es: 'Una pareja bailando bachata en un estudio con espejos' }, place: { en: 'a dance studio in another city', es: 'un estudio de baile de otra ciudad' } },
   { file: 'assets/img/activities/dominican-cooking.webp', credit: SRC.shrimpBowls, shows: SHOWS.shrimpBowls },
   { file: 'assets/img/activities/neighborhood-tour.webp', credit: SRC.charamicos, shows: SHOWS.charamicos, place: { en: 'Los Charamicos, Sosúa', es: 'Los Charamicos, Sosúa' } },
   { file: 'assets/img/activities/laguna-dudu-playa-grande.webp', credit: SRC.wideBeach, shows: { en: 'A wide beach under a blue sky with white clouds', es: 'Una playa amplia bajo un cielo azul con nubes blancas' } },

@@ -70,13 +70,25 @@ test('Castaway’s goes by its new name, on no fixed night, and says how it was 
 
 test('services: valid data, grouped in page order', () => {
   assert.deepEqual(checkEntries('services', SERVICES), []);
-  assert.deepEqual(SERVICE_GROUPS, ['urgent', 'health', 'shops', 'money']);
+  assert.deepEqual(SERVICE_GROUPS, ['urgent', 'health', 'shops', 'money', 'fitness']);
   assert.deepEqual([...new Set(SERVICES.map((s) => s.group))], SERVICE_GROUPS);
   for (const s of SERVICES) if (s.map) assert.ok(['place', 'list', 'spot'].includes(s.map.kind), s.id);
 });
 
 test('services: what a visitor needs is there', () => {
   for (const id of ['call-911', 'centro-medico-cabarete', 'bournigal', 'tourist-police', 'dr-jean', 'dentists', 'farmacia-sosua', 'farmacia-carol', 'playero', 'sirena-market', 'banks', 'exchange', 'laundry']) assert.ok(service(id), id);
+});
+
+test('services: the gyms of Sosúa, each with its own map, in town in the structured data', () => {
+  const gyms = SERVICES.filter((s) => s.group === 'fitness');
+  assert.deepEqual(gyms.map((s) => s.id), ['workfit', 'rizz-gym', 'platinums-gym', 'sov-gym']);
+  const items = serviceListNode('en').itemListElement.map(({ item }) => item);
+  for (const gym of gyms) {
+    assert.equal(gym.map.kind, 'place', gym.id);
+    const item = items.find((i) => i.name === gym.name.en);
+    assert.deepEqual([item['@type'], item.address.addressLocality], ['ExerciseGym', 'Sosúa'], gym.id);
+  }
+  for (const [lang, word] of [['en', /\bgyms?\b/], ['es', /\bgimnasios?\b/]]) for (const part of ['description', 'lead']) assert.match(ui(`page.services.${part}`, lang), word, `${part}/${lang}`);
 });
 
 test('services: 911 comes first and is the only number; phones live on the map, which stays up to date', () => {

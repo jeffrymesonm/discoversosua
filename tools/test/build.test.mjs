@@ -89,6 +89,8 @@ test('the home page says the four excursions can be booked', () => {
 
 test('activities: the label only on the four the user will sell', () => {
   assert.equal(count(page('activities', 'en'), 'btn--soon'), 4);
+  assert.match(page('activities', 'en'), /id="dance-classes"[\s\S]*?<a class="btn btn--primary" href="https:\/\/salsabachatacabarete\.com\/index-en\.html" rel="noopener">Book on Salsa Bachata Cabarete<\/a>/);
+  assert.match(page('activities', 'es'), /id="dance-classes"[\s\S]*?<a class="btn btn--primary" href="https:\/\/salsabachatacabarete\.com\/" rel="noopener">Reservar en Salsa Bachata Cabarete<\/a>/);
 });
 
 test('live music: the three days in order, each with its places, and where the nights come from', () => {

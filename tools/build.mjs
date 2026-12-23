@@ -161,7 +161,7 @@ function llmsTxt() {
       return `- ${t(e.name, lang)}: ${t(e.summary, lang)} ${e.facts.map((f) => t(f, lang)).join('. ')}. ${t(e.priceUnit, lang)}: ${prices}. ${ui('booking.on', lang).replace('{site}', e.booking.site)}: ${t(e.booking.url, lang)}`;
     }), '',
     '## Activities', '', `Page: ${page('activities')}`, '',
-    ...ACTIVITIES.map((a) => `- ${t(a.name, lang)}${a.bookable ? ' (bookable soon)' : ''}: ${t(a.body, lang)}`), '',
+    ...ACTIVITIES.map((a) => `- ${t(a.name, lang)}${a.bookable && !a.booking ? ' (bookable soon)' : ''}: ${t(a.body, lang)}${a.booking ? ` ${ui('booking.on', lang).replace('{site}', a.booking.site)}: ${t(a.booking.url, lang)}` : ''}`), '',
     '## Getting around', '', `Page: ${page('getting-around')}`, '',
     ...TRANSPORT.map((m) => `- ${t(m.name, lang)}: ${t(m.body, lang)}`),
     ...LINES.map((l) => `- Fares per person, ${t(l.name, lang)}. ${t(l.about, lang)} ${fareDates(l, lang)} ${l.nightFrom ? `Night fares start at ${formatTime(l.nightFrom)}. ` : ''}${fareRows(l, lang).map((r) => `${r.ride} ${r.day}${r.night ? ` by day, ${r.night} at night` : ''}`).join('; ')}.`), '',

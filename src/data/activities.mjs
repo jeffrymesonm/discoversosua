@@ -1,9 +1,11 @@
 /**
  * activities.mjs — Things to do in and around Sosúa.
  *
- * "bookable" are the four the user will sell, the same as on Discover Cabarete (2026-12-22): they
- * carry "Booking opens soon". The others are general information, with no prices, schedules or
- * named schools. Photo alt texts live in media.mjs, next to the file they describe.
+ * "bookable" are the same as on Discover Cabarete: the four the user will sell (2026-12-22), which
+ * carry "Booking opens soon", and the dance classes, the option the user chose (2026-12-23): they
+ * have a "booking", the teacher's own site, which also has the prices. The others are general
+ * information, with no prices, schedules or named schools. Photo alt texts live in media.mjs, next
+ * to the file they describe.
  */
 
 const USER = { by: 'user', checked: '2026-12-22' };
@@ -17,6 +19,18 @@ const WIKIPEDIA = { url: 'https://en.wikipedia.org/wiki/Sos%C3%BAa', checked: '2
 const PASO = { url: 'https://pasodominican.com/live-music-sosua/', checked: '2026-12-22' };
 
 export const ACTIVITIES = [
+  {
+    id: 'dance-classes',
+    bookable: true,
+    booking: { site: 'Salsa Bachata Cabarete', url: { en: 'https://salsabachatacabarete.com/index-en.html', es: 'https://salsabachatacabarete.com/' } },
+    name: { en: 'Dance classes', es: 'Clases de baile' },
+    body: {
+      en: 'Learn Dominican bachata, salsa or merengue in a private class with Fraimy Pérez, a Dominican teacher. You can start from zero and come on your own. The classes are in Cabarete, about 15 minutes away, and you agree on the day and the meeting point by WhatsApp.',
+      es: 'Aprende bachata dominicana, salsa o merengue en una clase privada con el instructor dominicano Fraimy Pérez. No necesitas experiencia ni pareja. Las clases son en Cabarete, a unos 15 minutos, y el día y el punto de encuentro se acuerdan por WhatsApp.',
+    },
+    photo: { src: 'assets/img/activities/dance-classes.webp' },
+    sources: [{ by: 'user', checked: '2026-12-23' }, { url: 'https://salsabachatacabarete.com/', checked: '2026-12-23' }],
+  },
   {
     id: 'dominican-cooking',
     bookable: true,

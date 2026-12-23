@@ -1,6 +1,6 @@
 /**
  * services.mjs — /health-and-services/: where to go when something is needed, in groups (emergencies,
- * doctors and pharmacies, supermarkets, money and laundry). Each card has its own anchor and, but for
+ * doctors and pharmacies, supermarkets, money and laundry, gyms). Each card has its own anchor and, but for
  * 911, a link to Google Maps, where its hours and phone are up to date.
  */
 import { esc, attr } from '../../tools/lib/html.mjs';

@@ -25,8 +25,8 @@ export function bookingSoon(lang) {
 }
 
 /**
- * What closes an excursion: the button to the site that takes its bookings.
- * @param {{booking: {site: string, url: {en: string, es: string}}}} excursion - Excursion.
+ * What closes an excursion or an activity open for booking: the button to the site that takes its bookings.
+ * @param {{booking: {site: string, url: {en: string, es: string}}}} item - Excursion or activity.
  * @param {string} lang - Language code.
  * @returns {string} Markup.
  */
