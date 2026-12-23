@@ -1297,6 +1297,12 @@ html:not(.js) .menu-toggle {
   height: 1rem;
 }
 
+/* The cookie settings: a button among the links. */
+button.footer-link {
+  padding: 0;
+  text-align: left;
+}
+
 .site-footer__contact {
   overflow-wrap: anywhere;
 }
@@ -1333,6 +1339,69 @@ html:not(.js) .menu-toggle {
   .site-footer__nav {
     flex-direction: row;
     justify-content: space-between;
+  }
+}
+
+/* ============ Notice: may we count your visit? (analytics.js) ============ */
+.consent {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 900; /* below the fixed bar and its menu (1000) */
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--color-fg);
+  color: var(--color-bg);
+  box-shadow: var(--shadow-xl);
+  animation: consent-in 0.5s var(--ease-out);
+}
+
+.consent[hidden] {
+  display: none;
+}
+
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.consent :focus-visible {
+  outline-color: var(--color-bg);
+}
+
+.consent__text {
+  font-size: 0.9375rem;
+}
+
+.consent__text a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Same size and look for both answers. */
+.consent__answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.consent__answer {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  background: var(--color-bg); /* the button's own gradient turns grey on the dark notice */
+}
+
+@media (min-width: 768px) {
+  .consent {
+    right: auto;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    width: 25rem;
   }
 }
 

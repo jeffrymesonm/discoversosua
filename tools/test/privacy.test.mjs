@@ -6,7 +6,7 @@ import path from 'node:path';
 import { build } from '../build.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 import { checkedOn } from '../lib/freshness.mjs';
-import { PAGES, SITE_PAGES, LANGS, BRAND, EMAIL, ORIGIN, pageFile, pagePath, relativeHref } from '../../src/site.mjs';
+import { PAGES, SITE_PAGES, LANGS, BRAND, EMAIL, ORIGIN, ANALYTICS_ID, pageFile, pagePath, relativeHref } from '../../src/site.mjs';
 
 let outDir;
 const read = (rel) => fs.readFileSync(path.join(outDir, rel), 'utf8');
@@ -57,13 +57,16 @@ test('the policy names the guide and where to write about your data', () => {
   }
 });
 
-test('the policy names everything the site keeps in the browser, and there are no cookies of ours', () => {
-  const scripts = fs.readdirSync(path.join(ROOT, 'assets/js')).map((f) => fs.readFileSync(path.join(ROOT, 'assets/js', f), 'utf8'));
+test('the policy names everything the site keeps in the browser, and only the statistics use cookies', () => {
+  const files = fs.readdirSync(path.join(ROOT, 'assets/js'));
+  const scripts = files.map((f) => fs.readFileSync(path.join(ROOT, 'assets/js', f), 'utf8'));
   const code = [...scripts, ...SITE_PAGES.map((p) => page(p.id, 'en'))].join('\n');
   const keys = new Set([...code.matchAll(/(?:STORAGE_KEY = |Storage\.setItem\()'([^']+)'/g)].map((m) => m[1]));
-  assert.ok(keys.size > 0);
+  assert.ok(keys.has('ds-intro-seen') && keys.has('ds-statistics'));
   for (const key of keys) for (const lang of LANGS) assert.ok(mainOf(page('privacy', lang)).includes(key), `${lang}: ${key}`);
-  assert.doesNotMatch(code, /document\.cookie|localStorage|indexedDB/);
+  for (const lang of LANGS) for (const cookie of ['_ga', ANALYTICS_ID.replace('G-', '_ga_')]) assert.ok(mainOf(page('privacy', lang)).includes(`<strong>${cookie}</strong>`), `${lang}: ${cookie}`);
+  const others = [...scripts.filter((_, i) => files[i] !== 'analytics.js'), ...SITE_PAGES.map((p) => page(p.id, 'en'))].join('\n');
+  assert.doesNotMatch(others, /document\.cookie|localStorage|indexedDB/);
 });
 
 test('the policy is dated by its last change, in its text and in the sitemap', () => {

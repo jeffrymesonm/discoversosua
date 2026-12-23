@@ -3,15 +3,20 @@
  *
  * It says what the site does today, plus the advertising statements Google requires of a site with
  * AdSense. Change it, and `updated`, before the site starts doing something else with data: a form,
- * statistics, another ad network, something new kept in the browser (a test looks for the last one).
+ * more statistics than assets/js/analytics.js, another ad network, something new kept in the browser
+ * (a test looks for the last one).
  */
-import { BRAND, EMAIL, SISTER } from '../site.mjs';
+import { ANALYTICS_ID, BRAND, EMAIL, SISTER } from '../site.mjs';
 
 /** The town of this guide. */
 const TOWN = 'Sosúa';
 
 /** What the home page's opening keeps in the browser (assets/js/intro-gate.js). */
 const INTRO_KEY = 'ds-intro-seen';
+
+/** The answer about statistics (assets/js/analytics.js), and the cookies of Google Analytics. */
+const STATISTICS_KEY = 'ds-statistics';
+const STATISTICS_COOKIES = ['_ga', ANALYTICS_ID.replace('G-', '_ga_')];
 
 export const PRIVACY = {
   id: 'privacy',
@@ -20,6 +25,8 @@ export const PRIVACY = {
   sources: [
     { by: 'internal', checked: '2026-12-23' },
     { url: 'https://support.google.com/adsense/answer/1348695', checked: '2026-12-23' },
+    { url: 'https://support.google.com/analytics/answer/11397207', checked: '2026-12-23' },
+    { url: 'https://support.google.com/analytics/answer/12017362', checked: '2026-12-23' },
     { url: 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages', checked: '2026-12-23' },
   ],
   sections: [
@@ -30,8 +37,8 @@ export const PRIVACY = {
         list: [
           { en: 'You do not need an account, and no page asks for your name, email or phone number.',
             es: 'No necesitas una cuenta, y ninguna página te pide tu nombre, tu correo ni tu teléfono.' },
-          { en: 'We set no cookies of our own and use no statistics tools such as Google Analytics.',
-            es: 'No ponemos cookies propias ni usamos herramientas de estadísticas como Google Analytics.' },
+          { en: 'We count visits with Google Analytics, which uses cookies, only if you accept it.',
+            es: 'Contamos las visitas con Google Analytics, que usa cookies, solo si lo aceptas.' },
           { en: 'The guide may show Google ads, which use cookies. You can turn off personalized ads.',
             es: 'La guía puede mostrar anuncios de Google, que usan cookies. Puedes desactivar los anuncios personalizados.' },
           { en: 'The buttons for maps and bookings open other websites, each with its own privacy rules.',
@@ -54,8 +61,8 @@ export const PRIVACY = {
       heading: { en: 'The data we receive', es: 'Los datos que nos llegan' },
       body: [
         { p: {
-          en: 'The guide has no accounts, forms or comments, so reading it tells us nothing about who you are. We only receive data from you if you write to us: your email address, your name if you give it, and what you tell us. We use it only to help you with what you ask, and we do not sell it.',
-          es: 'La guía no tiene cuentas, formularios ni comentarios, así que leerla no nos dice quién eres. Solo nos llegan datos tuyos si nos escribes: tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. Los usamos solo para ayudarte con lo que pides, y no los vendemos.',
+          en: 'The guide has no accounts, forms or comments, so reading it does not tell us who you are. Apart from the [visit statistics](page:privacy#visit-statistics), we only receive data from you if you write to us: your email address, your name if you give it, and what you tell us. We use it only to help you with what you ask, and we do not sell it.',
+          es: 'La guía no tiene cuentas, formularios ni comentarios, así que leerla no nos dice quién eres. Aparte de las [estadísticas de visitas](page:privacy#visit-statistics), solo nos llegan datos tuyos si nos escribes: tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. Los usamos solo para ayudarte con lo que pides, y no los vendemos.',
         } },
         { p: {
           en: 'Our mailbox is a Gmail account, so Google stores those emails under [its own privacy policy](https://policies.google.com/privacy).',
@@ -68,10 +75,40 @@ export const PRIVACY = {
       heading: { en: 'What is kept on your device', es: 'Lo que se guarda en tu dispositivo' },
       body: [{
         p: {
+          en: `When you answer the notice about statistics, your browser keeps your answer in a mark called **${STATISTICS_KEY}**, so that we do not ask you on every page. It is not a cookie, it is never sent to us, and it stays until you delete the data of this website in your browser. If you accept, the cookies described in the next section are kept too.`,
+          es: `Cuando respondes al aviso de estadísticas, tu navegador guarda tu respuesta en una marca llamada **${STATISTICS_KEY}**, para no preguntarte en cada página. No es una cookie, nunca nos llega, y se queda hasta que borres los datos de esta web en tu navegador. Si aceptas, se guardan también las cookies que explica la sección siguiente.`,
+        },
+      }, {
+        p: {
           en: `When you open the guide, your browser keeps a mark called **${INTRO_KEY}**, so that the opening of the home page plays only once. It is not a cookie, it says nothing about you, it is never sent to us, and your browser deletes it when you close the tab.`,
           es: `Cuando abres la guía, tu navegador guarda una marca llamada **${INTRO_KEY}**, para que la animación de entrada de la página de inicio salga una sola vez. No es una cookie, no dice nada de ti, nunca nos llega, y tu navegador la borra cuando cierras la pestaña.`,
         },
       }],
+    },
+    {
+      id: 'visit-statistics',
+      heading: { en: 'Visit statistics', es: 'Estadísticas de visitas' },
+      body: [
+        { p: {
+          en: 'We would like to know how many people read the guide and which pages are useful to them. For that we use Google Analytics, a service from Google, and a notice asks for your permission first. Until you accept, your browser requests nothing from Google Analytics. If you say no, the guide works just the same.',
+          es: 'Nos gustaría saber cuántas personas leen la guía y qué páginas les sirven. Para eso usamos Google Analytics, un servicio de Google, y antes un aviso te pide permiso. Hasta que aceptas, tu navegador no pide nada a Google Analytics. Si dices que no, la guía funciona igual.',
+        } },
+        { p: { en: 'If you accept, this is what happens:', es: 'Si aceptas, pasa esto:' } },
+        { list: [
+          { en: `Your browser keeps two cookies, **${STATISTICS_COOKIES[0]}** and **${STATISTICS_COOKIES[1]}**, for up to two years. They hold a random number that tells one browser from another, not your name.`,
+            es: `Tu navegador guarda dos cookies, **${STATISTICS_COOKIES[0]}** y **${STATISTICS_COOKIES[1]}**, hasta dos años. Llevan un número al azar que distingue un navegador de otro, no tu nombre.` },
+          { en: 'Google receives the pages you open, how far you read, the links you follow to other websites, the website you came from, your approximate location (such as the city) and the kind of device and browser you use.',
+            es: 'Google recibe las páginas que abres, hasta dónde lees, los enlaces a otras webs que sigues, la web de la que vienes, tu ubicación aproximada (como la ciudad) y el tipo de dispositivo y de navegador que usas.' },
+          { en: 'We see those data as totals and use them only to improve the guide. We have turned off their use for ads.',
+            es: 'Nosotros vemos esos datos como totales y los usamos solo para mejorar la guía. Hemos desactivado su uso para anuncios.' },
+          { en: 'Google says that Google Analytics [does not store the IP addresses](https://support.google.com/analytics/answer/12017362) of visitors from the European Union, the United Kingdom or Switzerland.',
+            es: 'Google dice que Google Analytics [no guarda las direcciones IP](https://support.google.com/analytics/answer/12017362) de quienes visitan desde la Unión Europea, el Reino Unido o Suiza.' },
+        ] },
+        { p: {
+          en: 'You can change your answer at any time with the **Cookie settings** button at the foot of every page. If you change it to no, the statistics stop and we delete those two cookies.',
+          es: 'Puedes cambiar tu respuesta cuando quieras con el botón **Opciones de cookies**, al pie de cada página. Si la cambias a no, las estadísticas se detienen y borramos esas dos cookies.',
+        } },
+      ],
     },
     {
       id: 'ads',
@@ -132,8 +169,8 @@ export const PRIVACY = {
       heading: { en: 'Your rights', es: 'Tus derechos' },
       body: [{
         p: {
-          en: `You can ask us what data of yours we have, and ask us to correct it or delete it, by writing to ${EMAIL}. If you have never written to us, we have none. Data protection laws give you these rights in many countries, such as Law 172-13 in the Dominican Republic and the GDPR in the European Union.`,
-          es: `Puedes preguntarnos qué datos tuyos tenemos, y pedirnos que los corrijamos o los borremos, escribiendo a ${EMAIL}. Si nunca nos has escrito, no tenemos ninguno. Estos derechos los dan las leyes de protección de datos de muchos países, como la Ley 172-13 en la República Dominicana y el RGPD en la Unión Europea.`,
+          en: `You can ask us what data of yours we have, and ask us to correct it or delete it, by writing to ${EMAIL}. If you have never written to us, we have none that carries your name. Data protection laws give you these rights in many countries, such as Law 172-13 in the Dominican Republic and the GDPR in the European Union.`,
+          es: `Puedes preguntarnos qué datos tuyos tenemos, y pedirnos que los corrijamos o los borremos, escribiendo a ${EMAIL}. Si nunca nos has escrito, no tenemos ninguno que lleve tu nombre. Estos derechos los dan las leyes de protección de datos de muchos países, como la Ley 172-13 en la República Dominicana y el RGPD en la Unión Europea.`,
         },
       }],
     },
@@ -142,8 +179,8 @@ export const PRIVACY = {
       heading: { en: 'Changes to this policy', es: 'Cambios a esta política' },
       body: [{
         p: {
-          en: 'If the guide starts to do something else with data, such as measuring visits, we will change this page first, along with the date at the top.',
-          es: 'Si la guía empieza a hacer algo más con los datos, como medir las visitas, primero cambiaremos esta página y la fecha de arriba.',
+          en: 'If the guide starts to do something else with data, such as asking for it in a form, we will change this page first, along with the date at the top.',
+          es: 'Si la guía empieza a hacer algo más con los datos, como pedirlos en un formulario, primero cambiaremos esta página y la fecha de arriba.',
         },
       }],
     },

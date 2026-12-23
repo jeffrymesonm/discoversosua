@@ -38,6 +38,12 @@ export const EMAIL = 'discovercabaretesosua@gmail.com';
  */
 export const INDEXNOW_KEY = '8d53c94e007d55e30b5c7137cc0ffad2';
 
+/**
+ * Google Analytics measurement ID of the site. It is public. assets/js/analytics.js loads it only for
+ * visitors who accept the notice.
+ */
+export const ANALYTICS_ID = 'G-Q8R53G9GCM';
+
 /** The sister guide, for the town next door: every page links to it, in the page's language. */
 export const SISTER = {
   name: 'Discover Cabarete',

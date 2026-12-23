@@ -1,8 +1,8 @@
 /**
  * layout.mjs — The page shell around every page's <main>: <head> (meta, SEO, social previews and
  * the page's JSON-LD graph, fonts, styles),
- * the fixed bar with the full-screen menu and the EN/ES switch, and the footer with the giant
- * handwritten brand. Its links lead to real pages.
+ * the fixed bar with the full-screen menu and the EN/ES switch, the footer with the giant
+ * handwritten brand, and the notice that asks before counting visits. Its links lead to real pages.
  * The layout adds no <h1>: each page brings exactly one.
  */
 import { esc, attr } from '../tools/lib/html.mjs';
@@ -10,13 +10,13 @@ import { seoHeadTags, jsonLdScript, absoluteUrl } from '../tools/lib/seo.mjs';
 import { graph, webPageNode, breadcrumbNode } from '../tools/lib/schema.mjs';
 import { feedLink } from '../tools/lib/feed.mjs';
 import { imageSize } from '../tools/lib/image-size.mjs';
-import { BRAND, LOGO, EMAIL, SISTER, PAGES, LANGS, relativeHref, rootPrefix } from './site.mjs';
+import { BRAND, LOGO, EMAIL, SISTER, PAGES, LANGS, ORIGIN, ANALYTICS_ID, relativeHref, rootPrefix } from './site.mjs';
 import { ui } from './i18n/ui.mjs';
 import { t } from './text.mjs';
 import { media } from './data/media.mjs';
 
 /** Scripts every page loads, in order; a page's own scripts go before "menu". */
-const COMMON_SCRIPTS = { before: ['fit-text', 'words'], after: ['menu', 'scroll-effects', 'reveal', 'footer-year'] };
+const COMMON_SCRIPTS = { before: ['fit-text', 'words'], after: ['menu', 'scroll-effects', 'reveal', 'footer-year', 'analytics'] };
 
 /**
  * The icon files at the site root: the tab, bookmarks and Google's results show them. Search engines
@@ -118,8 +118,26 @@ function header(pageId, lang) {
 }
 
 /**
- * The footer: the giant brand, links to every page, both languages and the privacy policy, the
- * sister guide and the email address.
+ * The question about visit statistics (assets/js/analytics.js shows it and does what it says). It
+ * comes early in the page so the keyboard reaches it first; the two answers look the same on purpose.
+ * @param {string} pageId - Current page.
+ * @param {string} lang - Language code.
+ * @returns {string} Markup.
+ */
+function consentNotice(pageId, lang) {
+  const answer = (value) => `<button class="btn btn--secondary consent__answer" type="button" data-consent-answer="${value}">${esc(ui(`consent.${value}`, lang))}</button>`;
+  return `<section class="consent" aria-label="${attr(ui('consent.label', lang))}" data-consent data-id="${attr(ANALYTICS_ID)}" data-host="${attr(new URL(ORIGIN).hostname)}" data-menu-inert hidden>
+    <p class="consent__text">${esc(ui('consent.text', lang))} <a href="${attr(relativeHref(pageId, lang, 'privacy', lang))}#visit-statistics">${esc(ui('consent.more', lang))}</a></p>
+    <div class="consent__answers">
+      ${answer('yes')}
+      ${answer('no')}
+    </div>
+  </section>`;
+}
+
+/**
+ * The footer: the giant brand, links to every page, both languages, the privacy policy and the
+ * cookie settings, the sister guide and the email address.
  * @param {string} pageId - Current page.
  * @param {string} lang - Language code.
  * @returns {string} Markup.
@@ -127,6 +145,7 @@ function header(pageId, lang) {
 function footer(pageId, lang) {
   const link = (id) => `<li><a class="footer-link" href="${attr(relativeHref(pageId, lang, id, lang))}"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui(`nav.${id}`, lang))}</span></a></li>`;
   const langLink = (other) => `<li><a class="footer-link" href="${attr(relativeHref(pageId, lang, pageId, other))}" hreflang="${other}" lang="${other}"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui(`lang.${other}`, lang))}</span></a></li>`;
+  const cookies = `<li hidden><button class="footer-link" type="button" data-consent-open><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui('footer.cookies', lang))}</span></button></li>`;
   return `<footer class="site-footer" data-menu-inert>
     <div class="container site-footer__inner">
       <p class="site-footer__brand display wordmark" data-fit="fill" aria-hidden="true">${esc(BRAND)}</p>
@@ -139,7 +158,7 @@ function footer(pageId, lang) {
             ${['getting-around', 'services', 'tips', 'blog', 'home'].map(link).join('\n            ')}
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 200ms">
-            ${[...LANGS.map(langLink), link('privacy')].join('\n            ')}
+            ${[...LANGS.map(langLink), link('privacy'), cookies].join('\n            ')}
           </ul>
         </nav>
         <p class="site-footer__sister">${esc(ui('footer.sister', lang))} <a href="${attr(t(SISTER.url, lang))}" rel="noopener">${esc(SISTER.name)}</a></p>
@@ -226,6 +245,8 @@ export function renderDocument({ pageId, lang, title, description, main, jsonLd,
   </div>
   ${bodyStart}
   <a class="skip-link" href="#main">${esc(ui('nav.skip', lang))}</a>
+
+  ${consentNotice(pageId, lang)}
 
   ${header(pageId, lang)}
 
