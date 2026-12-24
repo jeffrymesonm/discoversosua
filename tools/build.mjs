@@ -9,7 +9,8 @@
  * - 404.html (root-absolute links: GitHub Pages serves it at any depth);
  * - sitemap.xml (with language alternates and the day each page's facts were checked), robots.txt
  *   (search engines and AI assistants welcome) and llms.txt (the guide in plain text for AI assistants);
- * - CNAME (the domain of ORIGIN, for GitHub Pages) and the key file of IndexNow (tools/indexnow.mjs);
+ * - CNAME (the domain of ORIGIN, for GitHub Pages), the key file of IndexNow (tools/indexnow.mjs) and
+ *   ads.txt (the one seller of the site's ads: the AdSense account of ADSENSE_CLIENT);
  * - assets/css/mask.css (the shapes of the home page's opening, from tools/lib/mask.mjs);
  * - docs/media-credits.md (who made each photo) and docs/photos-needed.md (the photos still to take);
  *   docs/ is not published.
@@ -26,7 +27,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES, SITE_PAGES, LANGS, BRAND, EMAIL, ORIGIN, INDEXNOW_KEY, SISTER, pageFile, pagePath } from '../src/site.mjs';
+import { PAGES, SITE_PAGES, LANGS, BRAND, EMAIL, ORIGIN, INDEXNOW_KEY, ADSENSE_CLIENT, SISTER, pageFile, pagePath } from '../src/site.mjs';
 import { UI, ui } from '../src/i18n/ui.mjs';
 import { t } from '../src/text.mjs';
 import { renderDocument } from '../src/layout.mjs';
@@ -132,6 +133,14 @@ function robotsTxt() {
   const bots = AI_BOTS;
   return ['User-agent: *', 'Allow: /', '', '# Answer engines are welcome to read and cite the guide.',
     ...bots.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', '']), `Sitemap: ${absoluteUrl('/sitemap.xml')}`, ''].join('\n');
+}
+
+/**
+ * ads.txt: the line AdSense gives for the account. f08c47fec0942fa0 is Google's own ID with the IAB
+ * Tech Lab, the same for every AdSense account.
+ */
+export function adsTxt() {
+  return `google.com, ${ADSENSE_CLIENT.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`;
 }
 
 /** llms.txt: the guide in plain English for AI assistants (llmstxt.org format), with the place,
@@ -241,6 +250,7 @@ export function build({ root = ROOT, outDir = root } = {}) {
   out.set('robots.txt', robotsTxt());
   out.set(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
   out.set('llms.txt', llmsTxt());
+  out.set('ads.txt', adsTxt());
   out.set('CNAME', `${new URL(ORIGIN).hostname}\n`);
 
   const exists = (rel) => out.has(rel) || fs.existsSync(path.join(root, rel));

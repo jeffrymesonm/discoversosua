@@ -1,6 +1,6 @@
 /**
- * layout.mjs — The page shell around every page's <main>: <head> (meta, SEO, social previews and
- * the page's JSON-LD graph, fonts, styles),
+ * layout.mjs — The page shell around every page's <main>: <head> (meta, AdSense's tag, SEO, social
+ * previews and the page's JSON-LD graph, fonts, styles),
  * the fixed bar with the full-screen menu and the EN/ES switch, the footer with the giant
  * handwritten brand, and the notice that asks before counting visits. Its links lead to real pages.
  * The layout adds no <h1>: each page brings exactly one.
@@ -10,13 +10,21 @@ import { seoHeadTags, jsonLdScript, absoluteUrl } from '../tools/lib/seo.mjs';
 import { graph, webPageNode, breadcrumbNode } from '../tools/lib/schema.mjs';
 import { feedLink } from '../tools/lib/feed.mjs';
 import { imageSize } from '../tools/lib/image-size.mjs';
-import { BRAND, LOGO, EMAIL, SISTER, PAGES, LANGS, ORIGIN, ANALYTICS_ID, relativeHref, rootPrefix } from './site.mjs';
+import { BRAND, LOGO, EMAIL, SISTER, PAGES, LANGS, ORIGIN, ANALYTICS_ID, ADSENSE_CLIENT, ADSENSE_SCRIPT, relativeHref, rootPrefix } from './site.mjs';
 import { ui } from './i18n/ui.mjs';
 import { t } from './text.mjs';
 import { media, shareImage } from './data/media.mjs';
 
 /** Scripts every page loads, in order; a page's own scripts go before "menu". */
 const COMMON_SCRIPTS = { before: ['fit-text', 'words'], after: ['menu', 'scroll-effects', 'reveal', 'footer-year', 'analytics'] };
+
+/**
+ * Google AdSense: the account the site belongs to, and its tag, which shows the ads that the AdSense
+ * account allows. Every page of the guide carries both; 404.html does not, since Google does not
+ * allow ads on error pages.
+ */
+const ADSENSE = `<meta name="google-adsense-account" content="${ADSENSE_CLIENT}">
+  <script async src="${ADSENSE_SCRIPT}" crossorigin="anonymous"></script>`;
 
 /**
  * The icon files at the site root: the tab, bookmarks and Google's results show them. Search engines
@@ -205,6 +213,7 @@ export function renderDocument({ pageId, lang, title, description, main, jsonLd,
   <meta name="description" content="${attr(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#f5f0e8">
+  ${ADSENSE}
   ${ICONS.map(({ rel, file, attrs }) => `<link rel="${rel}" href="${prefix}${file}" ${attrs}>`).join('\n  ')}
   ${seoHeadTags({ pageId, lang })}
   ${feedLink(lang)}

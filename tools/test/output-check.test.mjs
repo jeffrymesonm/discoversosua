@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkOutput } from '../lib/output-check.mjs';
-import { EMAIL } from '../../src/site.mjs';
+import { EMAIL, ADSENSE_SCRIPT } from '../../src/site.mjs';
 
 const ok = '<!doctype html>\n<!-- GENERATED -->\n<meta charset="utf-8"><h1>A</h1>';
 const all = () => true;
@@ -30,6 +30,15 @@ test('no contact links other than the site’s email, no template names', () => 
 test('nothing loaded from another server', () => {
   for (const bad of ['<link rel="stylesheet" href="https://fonts.googleapis.com/x">', '<script src="//cdn.x/y.js"></script>',
     '<img src="https://x/y.jpg" alt="">', '<link href="https://x/f.woff2" rel="preload" as="font">', '<video poster="https://x/p.jpg"></video>']) {
+    assert.equal(checkOutput('a.html', ok + bad, all).length, 1, bad);
+  }
+});
+
+test('the one remote script allowed is AdSense’s tag with the site’s own publisher ID', () => {
+  assert.deepEqual(checkOutput('a.html', ok + `<script async src="${ADSENSE_SCRIPT}" crossorigin="anonymous"></script>`, all), []);
+  const other = ADSENSE_SCRIPT.replace(/ca-pub-\d+/, 'ca-pub-1111111111111111');
+  for (const bad of [`<script async src="${other}"></script>`, '<script src="https://pagead2.googlesyndication.com/pagead/js/other.js"></script>',
+    `<img src="${ADSENSE_SCRIPT}" alt="">`, `<script src="${ADSENSE_SCRIPT}&x=1"></script>`]) {
     assert.equal(checkOutput('a.html', ok + bad, all).length, 1, bad);
   }
 });

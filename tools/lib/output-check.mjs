@@ -4,13 +4,14 @@
  *
  * - exactly one <h1>; <meta charset> within the first 1024 bytes;
  * - no contact links other than the site's own email address, no template names;
- * - nothing loaded from another server (scripts, styles, fonts, images, video, frames);
+ * - nothing loaded from another server (scripts, styles, fonts, images, video, frames), except
+ *   AdSense's tag with the site's own publisher ID (ADSENSE_SCRIPT);
  * - every local link and file exists;
  * - no id is used twice (anchors and aria references must be unique), and every JSON-LD block is
  *   valid JSON (a broken one is dropped whole by search engines).
  */
 import path from 'node:path';
-import { EMAIL } from '../../src/site.mjs';
+import { EMAIL, ADSENSE_SCRIPT } from '../../src/site.mjs';
 
 const FORBIDDEN = [
   [/\btel:/i, 'a tel: link'],
@@ -21,6 +22,9 @@ const FORBIDDEN = [
 ];
 
 const REMOTE = /^(https?:)?\/\//i;
+
+/** The one file a page may load from another server, and the tag that may load it. */
+const ALLOWED_REMOTE = { url: ADSENSE_SCRIPT, tag: 'script' };
 
 /** Every attribute of one tag, by name (lower case). */
 function attributes(tag) {
@@ -74,7 +78,7 @@ export function checkOutput(file, html, exists) {
     } else if (tag === 'video') loads.push(a.poster, a.src);
     else if (tag !== 'a') loads.push(a.src, a.srcset && a.srcset.split(/\s+/)[0]);
     for (const url of loads.filter(Boolean)) {
-      if (REMOTE.test(url)) problems.push(`${file}: <${tag}> loads ${url} from another server`);
+      if (REMOTE.test(url) && !(tag === ALLOWED_REMOTE.tag && url === ALLOWED_REMOTE.url)) problems.push(`${file}: <${tag}> loads ${url} from another server`);
     }
     const linked = tag === 'a' ? [a.href] : tag === 'link' && !/\b(canonical|alternate)\b/i.test(a.rel || '') ? [a.href] : loads;
     for (const url of linked.filter(Boolean)) {

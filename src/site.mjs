@@ -44,6 +44,15 @@ export const INDEXNOW_KEY = '8d53c94e007d55e30b5c7137cc0ffad2';
  */
 export const ANALYTICS_ID = 'G-Q8R53G9GCM';
 
+/**
+ * Google AdSense publisher ID, the same for the user's three sites. It is public: every page carries
+ * it in AdSense's tag (src/layout.mjs) and the build writes it to ads.txt.
+ */
+export const ADSENSE_CLIENT = 'ca-pub-2685050044287241';
+
+/** AdSense's tag: the one script the pages load from another server (tools/lib/output-check.mjs). */
+export const ADSENSE_SCRIPT = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+
 /** The sister guide, for the town next door: every page links to it, in the page's language. */
 export const SISTER = {
   name: 'Discover Cabarete',
