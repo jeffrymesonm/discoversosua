@@ -74,7 +74,7 @@ async function send(answer, times = 1) {
   const sentences = { 'data-sending': 'sending', 'data-invalid': 'invalid', 'data-busy': 'busy', 'data-failed': 'failed' };
   const seen = { requests: [], prevented: 0, plain: 0, focused: 0, attrs: {}, status: { textContent: '' } };
   const button = { setAttribute: (k, v) => { seen.attrs[k] = v; }, removeAttribute: (k) => { delete seen.attrs[k]; } };
-  const done = { hidden: true, focus: () => { seen.focused += 1; } };
+  const done = { hidden: true, focus: () => { seen.focused += 1; }, scrollIntoView: ({ block }) => { seen.block = block; } };
   let onSubmit;
   const form = {
     action: CONTACT_FORM, hidden: false,
@@ -95,12 +95,13 @@ async function send(answer, times = 1) {
 }
 
 test('a message that arrives: the form gives way to the thanks, once', async () => {
-  const { requests, form, done, focused, prevented, plain } = await send({ ok: true, status: 200 }, 2);
+  const { requests, form, done, focused, block, prevented, plain } = await send({ ok: true, status: 200 }, 2);
   assert.equal(requests.length, 1, 'pressing twice sends one message');
   assert.equal(requests[0].url, CONTACT_FORM);
   assert.equal(requests[0].options.method, 'POST');
   assert.equal(requests[0].options.headers.Accept, 'application/json');
   assert.deepEqual([form.hidden, done.hidden, focused, prevented, plain], [true, false, 1, 2, 0]);
+  assert.equal(block, 'center', 'the thanks are not left under the bar');
 });
 
 test('a message that does not arrive: the visitor reads why, keeps the text and can try again', async () => {

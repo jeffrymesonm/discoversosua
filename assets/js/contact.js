@@ -53,7 +53,9 @@
       if (response.ok) {
         form.hidden = true;
         done.hidden = false;
-        done.focus();
+        // The page just got shorter: bring the thanks back into view, clear of the bar.
+        done.focus({ preventScroll: true });
+        done.scrollIntoView({ block: 'center' });
       } else if (response.status === 422) {
         stop('invalid');
       } else if (response.status === 429) {
