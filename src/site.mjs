@@ -29,8 +29,14 @@ export const BRAND = 'Discover Sosúa';
 /** The logo, from the site root: in the bar of every page and in the publisher's structured data. */
 export const LOGO = 'assets/img/logo.webp';
 
-/** Email address of the guide, the only contact the site gives. */
+/** Email address of the guide: with the contact form, the only contact the site gives. */
 export const EMAIL = 'discovercabaretesosua@gmail.com';
+
+/**
+ * Where the contact form of the home page sends the messages: the user's form at Formspree, which
+ * forwards them by email. Both guides use the same one; the subject says which guide a message is from.
+ */
+export const CONTACT_FORM = 'https://formspree.io/f/xjyrjqko';
 
 /**
  * Key of the site for IndexNow (tools/indexnow.mjs). It is public: the build publishes it as

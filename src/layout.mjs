@@ -144,15 +144,16 @@ function consentNotice(pageId, lang) {
 }
 
 /**
- * The footer: the giant brand, links to every page, both languages, the privacy policy and the
- * cookie settings, the sister guide and the email address.
+ * The footer: the giant brand, links to every page, both languages, the contact form of the home page,
+ * the privacy policy and the cookie settings, the sister guide and the email address.
  * @param {string} pageId - Current page.
  * @param {string} lang - Language code.
  * @returns {string} Markup.
  */
 function footer(pageId, lang) {
-  const link = (id) => `<li><a class="footer-link" href="${attr(relativeHref(pageId, lang, id, lang))}"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui(`nav.${id}`, lang))}</span></a></li>`;
+  const link = (id, href = relativeHref(pageId, lang, id, lang)) => `<li><a class="footer-link" href="${attr(href)}"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui(`nav.${id}`, lang))}</span></a></li>`;
   const langLink = (other) => `<li><a class="footer-link" href="${attr(relativeHref(pageId, lang, pageId, other))}" hreflang="${other}" lang="${other}"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui(`lang.${other}`, lang))}</span></a></li>`;
+  const contact = link('contact', `${relativeHref(pageId, lang, 'home', lang)}#contact`);
   const cookies = `<li hidden><button class="footer-link" type="button" data-consent-open><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui('footer.cookies', lang))}</span></button></li>`;
   return `<footer class="site-footer" data-menu-inert>
     <div class="container site-footer__inner">
@@ -160,13 +161,13 @@ function footer(pageId, lang) {
       <div class="site-footer__bottom">
         <nav class="site-footer__nav" aria-label="${attr(ui('footer.nav', lang))}">
           <ul class="footer-links" data-reveal>
-            ${['eat', 'live-music', 'activities', 'excursions'].map(link).join('\n            ')}
+            ${['eat', 'live-music', 'activities', 'excursions'].map((id) => link(id)).join('\n            ')}
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 100ms">
-            ${['getting-around', 'services', 'tips', 'blog', 'home'].map(link).join('\n            ')}
+            ${['getting-around', 'services', 'tips', 'blog', 'home'].map((id) => link(id)).join('\n            ')}
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 200ms">
-            ${[...LANGS.map(langLink), link('privacy'), cookies].join('\n            ')}
+            ${[...LANGS.map(langLink), contact, link('privacy'), cookies].join('\n            ')}
           </ul>
         </nav>
         <p class="site-footer__sister">${esc(ui('footer.sister', lang))} <a href="${attr(t(SISTER.url, lang))}" rel="noopener">${esc(SISTER.name)}</a></p>

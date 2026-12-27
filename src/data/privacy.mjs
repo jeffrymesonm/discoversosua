@@ -2,9 +2,9 @@
  * privacy.mjs — The privacy policy, in the blocks and the markup of the blog posts (rich-text.mjs).
  *
  * It says what the site does today, plus the advertising statements Google requires of a site with
- * AdSense. Change it, and `updated`, before the site starts doing something else with data: a form,
- * more statistics than assets/js/analytics.js, another ad network, something new kept in the browser
- * (a test looks for the last one).
+ * AdSense. Change it, and `updated`, before the site starts doing something else with data: another
+ * field in the contact form, more statistics than assets/js/analytics.js, another ad network, something
+ * new kept in the browser (a test looks for the last one).
  */
 import { ANALYTICS_ID, BRAND, EMAIL, SISTER } from '../site.mjs';
 
@@ -21,9 +21,10 @@ const STATISTICS_COOKIES = ['_ga', ANALYTICS_ID.replace('G-', '_ga_')];
 export const PRIVACY = {
   id: 'privacy',
   /** The day the text last changed, YYYY-MM-DD. */
-  updated: '2026-12-23',
+  updated: '2026-12-27',
   sources: [
-    { by: 'internal', checked: '2026-12-23' },
+    { by: 'internal', checked: '2026-12-27' },
+    { url: 'https://formspree.io/legal/privacy-policy/', checked: '2026-12-27' },
     { url: 'https://support.google.com/adsense/answer/1348695', checked: '2026-12-23' },
     { url: 'https://support.google.com/analytics/answer/11397207', checked: '2026-12-23' },
     { url: 'https://support.google.com/analytics/answer/12017362', checked: '2026-12-23' },
@@ -35,8 +36,8 @@ export const PRIVACY = {
       heading: { en: 'In short', es: 'En corto' },
       body: [{
         list: [
-          { en: 'You do not need an account, and no page asks for your name, email or phone number.',
-            es: 'No necesitas una cuenta, y ninguna página te pide tu nombre, tu correo ni tu teléfono.' },
+          { en: 'You do not need an account. Only the contact form asks for your name and email, so that we can answer you.',
+            es: 'No necesitas una cuenta. Solo el formulario de contacto te pide tu nombre y tu correo, para poder responderte.' },
           { en: 'We count visits with Google Analytics, which uses cookies, only if you accept it.',
             es: 'Contamos las visitas con Google Analytics, que usa cookies, solo si lo aceptas.' },
           { en: 'The guide may show Google ads, which use cookies. You can turn off personalized ads.',
@@ -61,8 +62,12 @@ export const PRIVACY = {
       heading: { en: 'The data we receive', es: 'Los datos que nos llegan' },
       body: [
         { p: {
-          en: 'The guide has no accounts, forms or comments, so reading it does not tell us who you are. Apart from the [visit statistics](page:privacy#visit-statistics), we only receive data from you if you write to us: your email address, your name if you give it, and what you tell us. We use it only to help you with what you ask, and we do not sell it.',
-          es: 'La guía no tiene cuentas, formularios ni comentarios, así que leerla no nos dice quién eres. Aparte de las [estadísticas de visitas](page:privacy#visit-statistics), solo nos llegan datos tuyos si nos escribes: tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. Los usamos solo para ayudarte con lo que pides, y no los vendemos.',
+          en: 'The guide has no accounts or comments, so reading it does not tell us who you are. Apart from the [visit statistics](page:privacy#visit-statistics), we only receive data from you if you write to us, by email or with the [contact form](page:home#contact): your email address, your name if you give it, and what you tell us. We use it only to help you with what you ask, and we do not sell it.',
+          es: 'La guía no tiene cuentas ni comentarios, así que leerla no nos dice quién eres. Aparte de las [estadísticas de visitas](page:privacy#visit-statistics), solo nos llegan datos tuyos si nos escribes, por correo o con el [formulario de contacto](page:home#contact): tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. Los usamos solo para ayudarte con lo que pides, y no los vendemos.',
+        } },
+        { p: {
+          en: 'The contact form works with Formspree, a service from another company that receives what you write, forwards it to our mailbox and keeps a copy under [its privacy policy](https://formspree.io/legal/privacy-policy/). Your browser sends nothing to Formspree until you press the button.',
+          es: 'El formulario de contacto funciona con Formspree, un servicio de otra empresa que recibe lo que escribes, lo reenvía a nuestro correo y guarda una copia según [su política de privacidad](https://formspree.io/legal/privacy-policy/) (en inglés). Tu navegador no envía nada a Formspree hasta que pulsas el botón.',
         } },
         { p: {
           en: 'Our mailbox is a Gmail account, so Google stores those emails under [its own privacy policy](https://policies.google.com/privacy).',
@@ -97,8 +102,8 @@ export const PRIVACY = {
         { list: [
           { en: `Your browser keeps two cookies, **${STATISTICS_COOKIES[0]}** and **${STATISTICS_COOKIES[1]}**, for up to two years. They hold a random number that tells one browser from another, not your name.`,
             es: `Tu navegador guarda dos cookies, **${STATISTICS_COOKIES[0]}** y **${STATISTICS_COOKIES[1]}**, hasta dos años. Llevan un número al azar que distingue un navegador de otro, no tu nombre.` },
-          { en: 'Google receives the pages you open, how far you read, the links you follow to other websites, the website you came from, your approximate location (such as the city) and the kind of device and browser you use.',
-            es: 'Google recibe las páginas que abres, hasta dónde lees, los enlaces a otras webs que sigues, la web de la que vienes, tu ubicación aproximada (como la ciudad) y el tipo de dispositivo y de navegador que usas.' },
+          { en: 'Google receives the pages you open, how far you read, the links you follow to other websites, whether you use the contact form (not what you write in it), the website you came from, your approximate location (such as the city) and the kind of device and browser you use.',
+            es: 'Google recibe las páginas que abres, hasta dónde lees, los enlaces a otras webs que sigues, si usas el formulario de contacto (no lo que escribes en él), la web de la que vienes, tu ubicación aproximada (como la ciudad) y el tipo de dispositivo y de navegador que usas.' },
           { en: 'We see those data as totals and use them only to improve the guide. We have turned off their use for ads.',
             es: 'Nosotros vemos esos datos como totales y los usamos solo para mejorar la guía. Hemos desactivado su uso para anuncios.' },
           { en: 'Google says that Google Analytics [does not store the IP addresses](https://support.google.com/analytics/answer/12017362) of visitors from the European Union, the United Kingdom or Switzerland.',
@@ -179,8 +184,8 @@ export const PRIVACY = {
       heading: { en: 'Changes to this policy', es: 'Cambios a esta política' },
       body: [{
         p: {
-          en: 'If the guide starts to do something else with data, such as asking for it in a form, we will change this page first, along with the date at the top.',
-          es: 'Si la guía empieza a hacer algo más con los datos, como pedirlos en un formulario, primero cambiaremos esta página y la fecha de arriba.',
+          en: 'If the guide starts to do something else with data, such as asking for more in a form, we will change this page first, along with the date at the top.',
+          es: 'Si la guía empieza a hacer algo más con los datos, como pedir más en un formulario, primero cambiaremos esta página y la fecha de arriba.',
         },
       }],
     },

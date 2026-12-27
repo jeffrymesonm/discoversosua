@@ -32,7 +32,7 @@ test('the layout adds no h1, sets the language and keeps the charset first', () 
   }
 });
 
-test('the footer of every page gives the email address, and it is the only contact', () => {
+test('the footer of every page gives the email address, and it is the only one', () => {
   for (const p of PAGES) for (const lang of LANGS) {
     const html = doc(p.id, lang);
     assert.deepEqual(html.match(/mailto:[^"]*/g), [`mailto:${EMAIL}`], `${p.id}/${lang}`);

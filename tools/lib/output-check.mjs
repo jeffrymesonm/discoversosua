@@ -6,12 +6,13 @@
  * - no contact links other than the site's own email address, no template names;
  * - nothing loaded from another server (scripts, styles, fonts, images, video, frames), except
  *   AdSense's tag with the site's own publisher ID (ADSENSE_SCRIPT);
+ * - no form that sends what the visitor writes anywhere but to the site's own (CONTACT_FORM);
  * - every local link and file exists;
  * - no id is used twice (anchors and aria references must be unique), and every JSON-LD block is
  *   valid JSON (a broken one is dropped whole by search engines).
  */
 import path from 'node:path';
-import { EMAIL, ADSENSE_SCRIPT } from '../../src/site.mjs';
+import { EMAIL, ADSENSE_SCRIPT, CONTACT_FORM } from '../../src/site.mjs';
 
 const FORBIDDEN = [
   [/\btel:/i, 'a tel: link'],
@@ -67,6 +68,10 @@ export function checkOutput(file, html, exists) {
   for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) problems.push(`${file}: id "${id}" is used more than once`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch (error) { problems.push(`${file}: JSON-LD is not valid JSON (${error.message})`); }
+  }
+
+  for (const [, action] of html.matchAll(/\s(?:form)?action="([^"]*)"/gi)) {
+    if (action !== CONTACT_FORM) problems.push(`${file}: a form sends to ${action}`);
   }
 
   for (const m of html.matchAll(/<(script|link|img|source|video|iframe|audio|a)\b[^>]*>/gi)) {

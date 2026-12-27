@@ -5,7 +5,7 @@
 Booking is open for the four excursions, each on the site linked next to it: https://discoversosua.com/excursions/
 
 Website: https://discoversosua.com/
-Contact: discovercabaretesosua@gmail.com
+Contact: discovercabaretesosua@gmail.com, or the form at https://discoversosua.com/#contact
 Languages: English at the root, Spanish under /es/
 About: A town in Puerto Plata province, on the north coast of the Dominican Republic, set on a sheltered bay with reefs for snorkeling and diving. Coordinates 19.749444, -70.517222.
 Sister guide, for the town 15 minutes away: Discover Cabarete, https://discovercabarete.com/

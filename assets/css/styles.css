@@ -2,7 +2,7 @@
  * styles.css — Discover Sosúa. Adapted from the team's cream-paper template: handwritten
  * display face, framed hero, photo trail and filterable grid, recoloured for the sea.
  * Order: fonts · tokens · base · shared pieces (card, buttons, label) · backdrop · nav + menu ·
- * hero · mood (photo trail) · guide grid · footer · animation states · reduced motion.
+ * hero · mood (photo trail) · guide grid · contact form · footer · animation states · reduced motion.
  * The pages' own blocks (page header, info cards, tables) come at the end.
  * Breakpoints (min-width): 768 md · 1024 lg · 1280 xl · 1536 2xl.
  */
@@ -1278,6 +1278,124 @@ html:not(.js) .menu-toggle {
 @media (min-width: 1536px) {
   .guide-grid {
     gap: 1.25rem;
+  }
+}
+
+/* ============ Contact form (contact.js) ============ */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xl);
+}
+
+.contact[hidden] {
+  display: none;
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.contact__label {
+  font-weight: 600;
+}
+
+.contact__input {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: 0 1.25rem;
+  border: 1px solid rgba(18, 40, 43, 0.55); /* 3:1 on the card, so the field can be seen */
+  border-radius: 1.25rem;
+  background: var(--color-white);
+  color: var(--color-fg);
+  font: inherit;
+}
+
+.contact__input--long {
+  display: block;
+  padding-block: 0.9rem;
+  resize: vertical;
+}
+
+/* Out of sight for people; robots fill it in and give themselves away. */
+.contact__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.contact__end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.contact__end .btn[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.contact__privacy {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.contact__privacy a {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact__status {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Not "display: none": a screen reader only reads out changes in a line that was already there. */
+.contact__status:empty {
+  position: absolute; /* takes no row of the grid */
+}
+
+.contact--done {
+  font-size: 1.125rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .contact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 2rem;
+  }
+
+  .contact--done {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact__field--wide,
+  .contact__end,
+  .contact__status {
+    grid-column: 1 / -1;
+  }
+
+  .contact__end {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .contact__end .btn {
+    flex-shrink: 0;
   }
 }
 

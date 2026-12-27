@@ -6,7 +6,7 @@ import { imageSize } from '../tools/lib/image-size.mjs';
 import { media } from './data/media.mjs';
 import { neededPhoto } from './data/photos-needed.mjs';
 import { iconSvg } from './icons.mjs';
-import { rootPrefix, relativeHref } from './site.mjs';
+import { BRAND, CONTACT_FORM, EMAIL, rootPrefix, relativeHref } from './site.mjs';
 import { t } from './text.mjs';
 import { ui } from './i18n/ui.mjs';
 import { longDate } from './format.mjs';
@@ -242,5 +242,49 @@ export function faqSection(pageId, lang, titleKey = 'faq.title') {
     : `<section class="block container" id="faq" aria-labelledby="faq-title">
       ${title}
       ${list}
+    </section>`;
+}
+
+/**
+ * The contact form of the home page (id "contact"; every footer leads to it). It posts to Formspree,
+ * and assets/js/contact.js sends it without leaving the page. Formspree gives a meaning to some names:
+ * "email" is who the answer goes to, "subject" the subject of the email, "_language" the language of
+ * its own pages, and a message with "_gotcha" filled in, which only robots see, is thrown away.
+ * @param {string} lang - Language code.
+ * @returns {string} The section.
+ */
+export function contactSection(lang) {
+  const text = (key) => esc(ui(`contact.${key}`, lang));
+  const says = ['sending', 'invalid', 'busy', 'failed'].map((key) => `data-${key}="${attr(ui(`contact.${key}`, lang).replace('{email}', EMAIL))}"`).join(' ');
+  return `<section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container section__head">
+        <h2 class="section__title display" id="contact-title" data-words>${text('title')}</h2>
+        <p class="section__text">${text('text')}</p>
+      </div>
+      <div class="container">
+        <form class="contact card" action="${attr(CONTACT_FORM)}" method="post" ${says} data-contact-form data-reveal>
+          <input type="hidden" name="subject" value="${attr(`Mensaje desde ${BRAND} (${lang.toUpperCase()})`)}">
+          <input type="hidden" name="_language" value="${attr(lang)}">
+          <div class="contact__trap" aria-hidden="true"><label for="contact-trap">${text('trap')}</label><input id="contact-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="contact__field">
+            <label class="contact__label" for="contact-name">${text('name')}</label>
+            <input class="contact__input" id="contact-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="contact__field">
+            <label class="contact__label" for="contact-email">${text('email')}</label>
+            <input class="contact__input" id="contact-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="contact__field contact__field--wide">
+            <label class="contact__label" for="contact-message">${text('message')}</label>
+            <textarea class="contact__input contact__input--long" id="contact-message" name="message" rows="6" required></textarea>
+          </div>
+          <div class="contact__end">
+            <button class="btn btn--primary" type="submit" data-contact-send>${text('send')}</button>
+            <p class="contact__privacy">${text('privacy')} <a href="${attr(relativeHref('home', lang, 'privacy', lang))}#data-we-receive">${esc(ui('nav.privacy', lang))}</a></p>
+          </div>
+          <p class="contact__status" role="status" data-contact-status></p>
+        </form>
+        <p class="contact contact--done card" tabindex="-1" data-contact-done hidden>${text('done')}</p>
+      </div>
     </section>`;
 }
