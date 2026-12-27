@@ -75,7 +75,7 @@ export const DEFAULT_LANG = 'en';
 export const LOCALES = { en: 'en_US', es: 'es_ES' };
 
 /**
- * @typedef {'home'|'eat'|'live-music'|'activities'|'excursions'|'getting-around'|'services'|'tips'|'blog'|'privacy'} PageId
+ * @typedef {'home'|'eat'|'live-music'|'activities'|'excursions'|'getting-around'|'services'|'tips'|'blog'|'about'|'privacy'} PageId
  * @typedef {{id: PageId, slug: string | {en: string, es: string}}} PageDef
  */
 
@@ -93,7 +93,7 @@ export const PAGES = [
 ];
 
 /** @type {PageDef[]} Pages every site has to have, linked from the footer and left out of the menu. */
-export const LEGAL_PAGES = [{ id: 'privacy', slug: 'privacy' }];
+export const LEGAL_PAGES = [{ id: 'about', slug: 'about' }, { id: 'privacy', slug: 'privacy' }];
 
 /** @type {PageDef[]} Every page the build writes: those of the menu, the blog posts and the legal pages. */
 export const SITE_PAGES = [

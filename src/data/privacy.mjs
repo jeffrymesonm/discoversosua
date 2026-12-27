@@ -52,8 +52,8 @@ export const PRIVACY = {
       heading: { en: 'Who we are', es: 'Quiénes somos' },
       body: [{
         p: {
-          en: `${BRAND} is a visitor’s guide to ${TOWN}, Dominican Republic, made together with its sister guide, [${SISTER.name}](${SISTER.url.en}). In this policy, “we” means the people who make both guides. If you have a question about your data, write to **${EMAIL}**.`,
-          es: `${BRAND} es una guía de ${TOWN}, República Dominicana, hecha junto con su guía hermana, [${SISTER.name}](${SISTER.url.es}). En esta política, «nosotros» somos quienes hacemos las dos guías. Si tienes una pregunta sobre tus datos, escribe a **${EMAIL}**.`,
+          en: `${BRAND} is a visitor’s guide to ${TOWN}, Dominican Republic, made together with its sister guide, [${SISTER.name}](${SISTER.url.en}). In this policy, “we” means the [people who make both guides](page:about). If you have a question about your data, write to **${EMAIL}**.`,
+          es: `${BRAND} es una guía de ${TOWN}, República Dominicana, hecha junto con su guía hermana, [${SISTER.name}](${SISTER.url.es}). En esta política, «nosotros» somos [quienes hacemos las dos guías](page:about). Si tienes una pregunta sobre tus datos, escribe a **${EMAIL}**.`,
         },
       }],
     },

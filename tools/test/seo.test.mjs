@@ -18,10 +18,10 @@ test('canonical and reciprocal hreflang alternates', () => {
   assert.ok(tags.includes('<meta property="og:locale" content="es_ES">'));
 });
 
-test('sitemap lists the 32 pages, each with the day its facts were checked', () => {
+test('sitemap lists the 34 pages, each with the day its facts were checked', () => {
   const xml = sitemapXml();
-  assert.equal((xml.match(/<loc>/g) || []).length, 32);
-  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 32);
+  assert.equal((xml.match(/<loc>/g) || []).length, 34);
+  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 34);
   assert.ok(xml.includes(`<loc>${ORIGIN}/getting-around/</loc>\n    <lastmod>${checkedOn('getting-around')}</lastmod>`));
 });
 
@@ -62,8 +62,8 @@ test('every page is a dated WebPage about Sosúa, with its questions', () => {
   for (const p of SITE_PAGES) for (const lang of LANGS) {
     const node = webPageNode({ pageId: p.id, lang, title: 'T', description: 'D', image: 'assets/img/hero-poster.webp' });
     const questions = faqsOf(p.id).length;
-    // Only the list of posts and the privacy policy have no questions of their own.
-    assert.equal(questions > 0, !['blog', 'privacy'].includes(p.id), p.id);
+    // Only the list of posts, "About us" and the privacy policy have no questions of their own.
+    assert.equal(questions > 0, !['blog', 'about', 'privacy'].includes(p.id), p.id);
     assert.deepEqual(node['@type'], questions ? ['WebPage', 'FAQPage'] : 'WebPage', p.id);
     assert.equal(node.dateModified, checkedOn(p.id));
     assert.equal(node.inLanguage, lang);
