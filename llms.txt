@@ -9,7 +9,7 @@ Contact: discovercabaretesosua@gmail.com
 Languages: English at the root, Spanish under /es/
 About: A town in Puerto Plata province, on the north coast of the Dominican Republic, set on a sheltered bay with reefs for snorkeling and diving. Coordinates 19.749444, -70.517222.
 Sister guide, for the town 15 minutes away: Discover Cabarete, https://discovercabarete.com/
-Facts last checked: 2026-12-23
+Facts last checked: 2026-12-27
 
 ## Pages
 
@@ -136,6 +136,7 @@ Page: https://discoversosua.com/tips/
 - English will get you far: In El Batey most people in restaurants, hotels and dive shops speak English, and quite a few speak German, Italian or French. A little Spanish helps with motoconcho drivers and in Los Charamicos.
 - Small bills in pesos: Many restaurants and hotels accept dollars, but you get more for your money in pesos. Keep small bills for guaguas and motoconchos.
 - Use a bank’s ATM: It gives a better rate than the hotel desk. Pick one inside or beside a bank, such as Banco Popular or BHD, go by day, and leave the standalone machines alone.
+- Pay less to withdraw cash: If your card is from another country, go to Asociación La Nacional: its ATM has the lowest withdrawal fee in Sosúa. Look at the fee on the screen before you accept, because it can change.
 - What to tip: A restaurant bill comes with the 18% tax (ITBIS) and a 10% service charge already in it. People usually leave around 10% more for whoever served them. Taxi drivers don’t expect anything extra.
 - Plugs and voltage: The country runs on 110 volts with the plugs of the United States and Canada. Coming from Europe you need an adapter and a converter. Power cuts and surges happen outside the big resorts, so protect your electronics.
 - A local SIM card: Claro and Altice sell them to anyone with a passport and an unlocked phone. Wi-Fi is easy to find in hotels, cafés and restaurants.

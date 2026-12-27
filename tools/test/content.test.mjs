@@ -58,6 +58,12 @@ test('tips: what every visitor has to know is there', () => {
   for (const id of ['e-ticket', 'passport', 'airport', 'insurance', 'cash', 'power', 'water', 'sea', 'emergency', 'night']) assert.ok(TIPS.some((tip) => tip.id === id), id);
 });
 
+test('tips: the ATM with the lowest fee for foreign cards is the one the user named', () => {
+  const tip = TIPS.find((x) => x.id === 'atm-fee');
+  for (const lang of ['en', 'es']) assert.match(tip.body[lang], /La Nacional/, lang);
+  assert.ok(tip.sources.some((src) => src.by === 'user'));
+});
+
 test('tips: links go to official pages the tip cites', () => {
   const official = /^https:\/\/([a-z]+\.)*(gob\.do|godominicanrepublic\.com|cdc\.gov)(\/|$)/;
   for (const tip of TIPS.filter((x) => x.link)) assert.match(tip.link.url, official, tip.id);

@@ -23,6 +23,8 @@ const PRESIDENCY_911 = { url: 'https://presidencia.gob.do/noticias/presidente-ab
 const POLITUR = { url: 'https://politur.gob.do/', checked: '2026-12-22' };
 /** Driving times to Sosúa from each airport. */
 const SG = { by: 'internal', note: 'sgcaribbeantransfertours sosua.html (driving times)', checked: '2026-12-22' };
+/** The bank with the lowest fee comes from the user; Google Maps shows that its branch is open. */
+const LOWEST_FEE = [{ by: 'user', checked: '2026-12-27' }, { url: 'https://www.google.com/maps/search/?api=1&query=Asociaci%C3%B3n%20La%20Nacional%20Sos%C3%BAa', checked: '2026-12-27' }];
 
 /** Groups, in page order. Their headings are the tips.group.* strings. */
 export const TIP_GROUPS = ['before', 'money', 'health', 'safety'];
@@ -120,6 +122,16 @@ export const TIPS = [
       es: 'Da mejor tasa que la recepción del hotel. Elige uno dentro o al lado de un banco, como el Banco Popular o el BHD, ve de día y evita las máquinas sueltas.',
     },
     sources: [DRR, GODR_TIPS, UK_SAFETY],
+  },
+  {
+    id: 'atm-fee',
+    group: 'money',
+    title: { en: 'Pay less to withdraw cash', es: 'Paga menos por sacar dinero' },
+    body: {
+      en: 'If your card is from another country, go to Asociación La Nacional: its ATM has the lowest withdrawal fee in Sosúa. Look at the fee on the screen before you accept, because it can change.',
+      es: 'Si tu tarjeta es de otro país, ve a la Asociación La Nacional: su cajero tiene la comisión por retiro más baja de Sosúa. Mira la comisión en la pantalla antes de aceptar, porque puede cambiar.',
+    },
+    sources: LOWEST_FEE,
   },
   {
     id: 'tipping',
