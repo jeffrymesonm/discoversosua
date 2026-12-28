@@ -23,9 +23,14 @@ import { post as neighborhoods } from './neighborhoods.mjs';
 import { post as reefs } from './reefs.mjs';
 import { post as samana } from './samana.mjs';
 import { post as transport } from './transport.mjs';
+import { post as beaches } from './beaches.mjs';
+import { post as withKids } from './with-kids.mjs';
+import { post as rainyDays } from './rainy-days.mjs';
+import { post as threeDays } from './three-days.mjs';
+import { post as damajagua } from './damajagua.mjs';
 
 /** Every post, in the order the blog page shows them. */
-export const POSTS = [history, samana, transport, reefs, neighborhoods, cheese];
+export const POSTS = [threeDays, beaches, withKids, damajagua, rainyDays, history, samana, transport, reefs, neighborhoods, cheese];
 
 /**
  * Page id of a post.

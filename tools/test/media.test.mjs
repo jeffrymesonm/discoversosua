@@ -35,7 +35,8 @@ test('every entry says what it shows in both languages', () => {
 test('credits: owner photos, or free licenses with a source page', () => {
   for (const m of MEDIA) {
     const { license, licenseUrl, url, author } = m.credit;
-    assert.ok(['Owner', 'CC0', 'Public domain', 'CC BY 2.0', 'CC BY-SA 2.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0'].includes(license), m.file);
+    // Only licenses that allow ads on the page and cropping: no NC and no ND.
+    assert.match(license, /^(Owner|CC0|Public domain|CC BY(-SA)? \d\.\d)$/, m.file);
     if (license !== 'Owner') assert.match(url, /^https:\/\//, m.file);
     // A license that asks for the credit has everything the note under the photo prints.
     assert.equal(Boolean(licenseUrl), license.startsWith('CC BY'), m.file);
@@ -58,15 +59,22 @@ test('self-hosted fonts are present', () => {
   for (const f of ['assets/fonts/shantell-sans.woff2', 'assets/fonts/inter.woff2', 'assets/fonts/OFL.txt']) assert.ok(fs.existsSync(path.join(root, f)), f);
 });
 
-test('photos that need a credit are used only on activity cards and in the blog, where the note prints it', () => {
-  for (const m of MEDIA.filter((x) => x.credit.licenseUrl)) assert.match(m.file, /^assets\/img\/(activities\/|blog\/|pages\/(blog|services)\.webp$)/, m.file);
+test('photos that need a credit are used where the note prints it, or in the pictures of the home page that the About page credits', () => {
+  for (const m of MEDIA.filter((x) => x.credit.licenseUrl)) assert.match(m.file, /^assets\/img\/(activities\/|blog\/|pages\/|intro\/|trail\/)/, m.file);
 });
 
 test('a photo that is not the owner’s was taken in the place it is shown for', () => {
   for (const m of MEDIA.filter((x) => x.credit.license !== 'Owner')) {
-    const place = m.file === 'assets/img/blog/samana.webp' ? 'Samaná' : m.file === 'assets/img/sister.webp' ? 'Cabarete' : 'Sosúa';
-    assert.equal(m.credit.taken, place, m.file);
+    const elsewhere = {
+      'blog/samana': 'Samaná', sister: 'Cabarete', 'activities/laguna-dudu-playa-grande': 'Cabrera',
+      'activities/rio-san-juan': 'Río San Juan', 'activities/dominican-cooking': 'Punta Cana',
+    };
+    assert.equal(m.credit.taken, elsewhere[m.file.replace(/^assets\/img\/|\.webp$/g, '')] ?? 'Sosúa', m.file);
   }
+});
+
+test('the dish of the cooking class was photographed in Punta Cana, and the card says so', () => {
+  assert.deepEqual(MEDIA.find((m) => m.file === 'assets/img/activities/dominican-cooking.webp')?.place, { en: 'Punta Cana', es: 'Punta Cana' });
 });
 
 test('photos still to take: an icon holds the place of each one until its file is in MEDIA', () => {
@@ -81,6 +89,6 @@ test('photos still to take: an icon holds the place of each one until its file i
 
 test('a page without its photo is shared with the photo of the home page', () => {
   assert.equal(shareImage('assets/img/pages/services.webp'), 'assets/img/pages/services.webp');
-  assert.equal(shareImage('assets/img/pages/eat.webp'), 'assets/img/hero-poster.webp');
+  assert.equal(shareImage('assets/img/pages/live-music.webp'), 'assets/img/hero-poster.webp');
   assert.throws(() => shareImage('assets/img/nope.webp'), /No MEDIA entry/);
 });

@@ -21,7 +21,7 @@ export const SOSUA = {
   attractions: [
     { activity: 'playa-sosua', name: { en: 'Playa Sosúa', es: 'Playa Sosúa' } },
     { activity: 'playa-alicia', name: { en: 'Playa Alicia', es: 'Playa Alicia' } },
-    { activity: 'jewish-museum', name: { en: 'Jewish Museum of Sosúa', es: 'Museo Judío de Sosúa' } },
+    // The Jewish Museum goes back here when it reopens (closed for now: the user, 2026-12-27).
   ],
   description: {
     en: 'A town in Puerto Plata province, on the north coast of the Dominican Republic, set on a sheltered bay with reefs for snorkeling and diving.',

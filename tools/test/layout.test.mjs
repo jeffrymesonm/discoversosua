@@ -119,18 +119,20 @@ test('page header: the handwritten h1, the quick answer and the page photo', () 
 });
 
 test('a photo still to take shows its icon, hidden from screen readers and without a note', () => {
-  const options = { file: 'assets/img/pages/eat.webp', lang: 'en', prefix: '../', className: 'guide-item__img' };
+  const options = { file: 'assets/img/pages/live-music.webp', lang: 'en', prefix: '../', className: 'guide-item__img' };
   assert.match(picture(options), /^<span class="art guide-item__img" aria-hidden="true"><svg\b[\s\S]*<\/svg><\/span>$/);
   assert.equal(photoNote(options.file, 'en'), '');
   assert.match(picture({ ...options, file: 'assets/img/pages/services.webp' }), /^<img class="guide-item__img"/);
-  const html = pageHero({ pageId: 'eat', lang: 'en' });
+  const html = pageHero({ pageId: 'live-music', lang: 'en' });
   assert.match(html, /page-hero__frame--art[\s\S]*?class="art"/);
   assert.doesNotMatch(html, /<img\b/);
 });
 
 test('a page without its photo is shared with the photo of the home page', () => {
-  const html = renderDocument({ pageId: 'eat', lang: 'en', title: 'T', description: 'D', main: '<main id="main"><h1>X</h1></main>', jsonLd: [], scripts: [] });
-  assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/assets\/img\/hero-poster\.webp">/);
+  const shared = (pageId) => renderDocument({ pageId, lang: 'en', title: 'T', description: 'D', main: '<main id="main"><h1>X</h1></main>', jsonLd: [], scripts: [] })
+    .match(/<meta property="og:image" content="https:\/\/[^"]+\/assets\/img\/([^"]+)">/)[1];
+  assert.equal(shared('live-music'), 'hero-poster.webp');
+  assert.equal(shared('eat'), 'pages/eat.webp');
 });
 
 import { dayList } from '../../src/components.mjs';

@@ -28,9 +28,11 @@ test('activities: dance classes and the four the user will sell are bookable, in
   assert.deepEqual(ACTIVITIES.filter((a) => a.bookable).map((a) => a.id),
     ['dance-classes', 'dominican-cooking', 'neighborhood-tour', 'laguna-dudu-playa-grande', 'whale-watching']);
   assert.deepEqual(ACTIVITIES.filter((a) => !a.bookable).map((a) => a.id),
-    ['playa-sosua', 'playa-alicia', 'snorkel-diving', 'jewish-museum', 'live-music']);
+    ['playa-sosua', 'playa-alicia', 'snorkel-diving', 'jewish-museum', 'live-music', 'catamaran', 'laguna-sov',
+      'puerto-plata', 'damajagua', 'cayo-arena', 'horseback', 'cabarete', 'rio-san-juan']);
   assert.equal(ACTIVITIES.find((a) => a.id === 'live-music').page, 'live-music');
-  for (const a of ACTIVITIES.filter((x) => x.id !== 'live-music')) assert.equal(a.photo.src, `assets/img/activities/${a.id}.webp`);
+  // Cabarete has the photo of the sister guide; an excursion, its own.
+  for (const a of ACTIVITIES.filter((x) => !['live-music', 'cabarete'].includes(x.id) && !x.excursion)) assert.equal(a.photo.src, `assets/img/activities/${a.id}.webp`);
 });
 
 test('transport: the options that sources confirm for Sosúa, grouped, no prices yet', () => {
@@ -93,8 +95,10 @@ test('no phone numbers in the guide data, except 911 in the emergency tip', () =
   assert.doesNotMatch(JSON.stringify({ ...COLLECTIONS, VENUES, TIPS: TIPS.filter((tip) => tip.id !== 'emergency') }), /\b911\b/);
 });
 
-test('the Jewish Museum card asks visitors to check that it is open (renovation announced in 2026)', () => {
+test('the Jewish Museum is closed for now: its card says so first, and nothing offers it as a plan', () => {
   const museum = ACTIVITIES.find((a) => a.id === 'jewish-museum');
-  assert.match(museum.body.en, /check that it is open/);
-  assert.match(museum.body.es, /confirma que esté abierto/);
+  assert.match(museum.body.en, /^Closed for now\./);
+  assert.match(museum.body.es, /^Cerrado por el momento\./);
+  assert.equal(museum.closed, true);
+  assert.equal(museum.glance, undefined);
 });

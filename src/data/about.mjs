@@ -4,6 +4,13 @@
  * rest says how the guide works today. Change it, and `updated`, when any of that changes.
  */
 import { BRAND, EMAIL, SISTER } from '../site.mjs';
+import { photoCredits } from './media.mjs';
+
+/** One line of the photo credits: author, license and what the photo shows. */
+const credit = ({ credit: { url, author, license, licenseUrl }, shows }) => {
+  const link = `[${author}](${url.replaceAll('(', '%28').replaceAll(')', '%29')}), [${license}](${licenseUrl})`;
+  return { en: `${link}. ${shows.en}.`, es: `${link}. ${shows.es}.` };
+};
 
 export const ABOUT = {
   id: 'about',
@@ -51,6 +58,16 @@ export const ABOUT = {
           es: 'Una foto de otro pueblo nunca hace de Sosúa. Si todavía no tenemos una real, ponemos un dibujo en su lugar.',
         },
       }],
+    },
+    {
+      id: 'photo-credits',
+      heading: { en: 'Photo credits', es: 'Créditos de las fotos' },
+      body: [{
+        p: {
+          en: 'The authors of these photos share them under Creative Commons licenses, and we cropped them for the guide. Here are all of them, also the ones that turn up on the home page without a credit.',
+          es: 'Los autores de estas fotos las comparten con licencias Creative Commons, y nosotros las recortamos para la guía. Aquí están todas, también las que salen en la portada sin crédito.',
+        },
+      }, { list: photoCredits().map(credit) }],
     },
     {
       id: 'partners',

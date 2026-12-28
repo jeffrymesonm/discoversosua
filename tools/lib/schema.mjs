@@ -184,7 +184,23 @@ export function serviceListNode(lang) {
 }
 
 /**
- * The four excursions with their price range in US dollars.
+ * What to do in the town and around it, in the order of the table of the activities page. Some are
+ * places and others are things to do in the water or in the street, so each entry says only its name,
+ * what it is and where its card is.
+ * @param {string} lang - Language code.
+ * @returns {object} ItemList.
+ */
+export function activityListNode(lang) {
+  const url = pageUrl('activities', lang);
+  const listed = ACTIVITIES.filter((a) => a.glance);
+  return {
+    '@type': 'ItemList', name: ui('page.activities.h1', lang), numberOfItems: listed.length,
+    itemListElement: listed.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: t(a.name, lang), description: t(a.body, lang), url: `${url}#${a.id}` })),
+  };
+}
+
+/**
+ * The five excursions with their price range in US dollars.
  * @param {string} lang - Language code.
  * @returns {object} ItemList of TouristTrip.
  */
@@ -193,7 +209,7 @@ export function excursionListNode(lang) {
   return {
     '@type': 'ItemList', name: ui('page.excursions.h1', lang),
     itemListElement: EXCURSIONS.map((e, i) => {
-      const all = e.boats ? e.boats.map((b) => b.usd) : e.prices.map((p) => p.usd);
+      const all = e.boats ? e.boats.map((b) => b.usd) : e.prices.flatMap((p) => (e.option ? [p.usd, p.optionUsd] : [p.usd]));
       return {
         '@type': 'ListItem', position: i + 1,
         item: {

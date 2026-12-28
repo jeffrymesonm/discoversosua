@@ -6,6 +6,7 @@ import path from 'node:path';
 import { build } from '../build.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
+import { MEDIA } from '../../src/data/media.mjs';
 import { EMAIL, LANGS, PAGES, SITE_PAGES, pageFile, relativeHref } from '../../src/site.mjs';
 
 let outDir;
@@ -42,5 +43,28 @@ test('it says that the guide is a partner of every company that takes the bookin
     const partners = mainOf(lang).match(/<section id="partners"[\s\S]*?<\/section>/)[0];
     for (const company of companies) assert.ok(partners.includes(`>${company}</a>`), `${lang}: ${company}`);
     assert.match(partners, { en: /We are partners of/, es: /Estamos asociados a/ }[lang]);
+  }
+});
+
+test('it credits every photo whose license asks for it, once, with links to the photo and the license', () => {
+  const photos = [...new Map(MEDIA.filter((m) => m.credit.licenseUrl).map((m) => [m.credit.url, m.credit])).values()];
+  assert.ok(photos.length > 5);
+  const encoded = (url) => url.replaceAll('(', '%28').replaceAll(')', '%29');
+  for (const lang of LANGS) {
+    const credits = mainOf(lang).match(/<section id="photo-credits"[\s\S]*?<\/section>/)?.[0] ?? '';
+    for (const { url, author, license, licenseUrl } of photos) {
+      const link = `<a href="${encoded(url)}" rel="noopener">${author}</a>, <a href="${licenseUrl}" rel="noopener">${license}</a>`;
+      assert.equal(credits.split(link).length, 2, `${lang}: ${author} ${url}`);
+    }
+    assert.equal(credits.match(/<li>/g).length, photos.length, lang);
+  }
+});
+
+test('the footer of every page leads to the photo credits', () => {
+  const label = { en: 'Photo credits', es: 'Créditos de las fotos' };
+  for (const p of SITE_PAGES) for (const lang of LANGS) {
+    const html = page(p.id, lang);
+    const link = html.slice(html.indexOf('<footer')).match(new RegExp(`<a class="footer-link" href="([^"]*)">(?:(?!</a>)[\\s\\S])*<span>${label[lang]}</span></a>`));
+    assert.equal(link?.[1], `${relativeHref(p.id, lang, 'about', lang)}#photo-credits`, `${p.id}/${lang}`);
   }
 });

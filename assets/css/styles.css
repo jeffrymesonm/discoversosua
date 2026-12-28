@@ -1203,6 +1203,16 @@ html:not(.js) .menu-toggle {
   list-style: none;
 }
 
+/* The five excursions. Phones: two by two and the last one across, with a wide photo. Tablets: three
+   and two. Wide screens: the five in a row. */
+.highlight-grid--five > :last-child {
+  grid-column: span 2;
+}
+
+.highlight-grid--five > :last-child .guide-item__img {
+  aspect-ratio: 16 / 9;
+}
+
 /* Cards with a paragraph each: one per row on phones and two from 768 px, with a wide photo. */
 .highlight-grid--plan {
   grid-template-columns: minmax(0, 1fr);
@@ -1254,6 +1264,22 @@ html:not(.js) .menu-toggle {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .highlight-grid--five {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .highlight-grid--five > :nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .highlight-grid--five > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .highlight-grid--five > :nth-child(n + 4) .guide-item__img {
+    aspect-ratio: 16 / 9;
+  }
+
   .highlight-grid--plan {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1272,6 +1298,18 @@ html:not(.js) .menu-toggle {
 @media (min-width: 1280px) {
   .guide-grid {
     gap: 1rem;
+  }
+
+  .highlight-grid--five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .highlight-grid--five > :nth-child(n) {
+    grid-column: auto;
+  }
+
+  .highlight-grid--five > :nth-child(n) .guide-item__img {
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -2661,7 +2699,8 @@ button.footer-link {
   font-weight: 600;
 }
 
-.prose .table-wrap {
+.prose .table-wrap,
+.glance {
   padding: 1rem 1.25rem;
   border-radius: var(--radius);
 }
@@ -2701,6 +2740,48 @@ button.footer-link {
 
 .post-table tbody tr:last-child > * {
   border-bottom: 0;
+}
+
+/* The four columns of "What to do" do not fit a phone: each row is stacked, label beside value. */
+@media (max-width: 767px) {
+  .glance table,
+  .glance caption,
+  .glance tbody,
+  .glance tr,
+  .glance tbody th {
+    display: block;
+  }
+
+  .glance thead {
+    display: none;
+  }
+
+  .glance tr {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--color-card);
+  }
+
+  .glance tr:last-child {
+    border-bottom: 0;
+  }
+
+  .glance tbody th,
+  .glance td {
+    padding: 0.15rem 0;
+    border-bottom: 0;
+  }
+
+  .glance td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .glance td::before {
+    content: attr(data-label);
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
 }
 
 .post-photo {

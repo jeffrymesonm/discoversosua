@@ -2,7 +2,7 @@
 
 > A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, five places to eat, live music each week, excursions with prices and how to get around.
 
-Booking is open for the four excursions, each on the site linked next to it: https://discoversosua.com/excursions/
+Booking is open for the five excursions, each on the site linked next to it: https://discoversosua.com/excursions/
 
 Website: https://discoversosua.com/
 Made by: Discover Sosúa is made by the Discover Cabarete Sosúa team. We live in the area, and we also make the guide to Cabarete, the town next door. https://discoversosua.com/about/
@@ -17,8 +17,8 @@ Facts last checked: 2026-12-27
 - [Home](https://discoversosua.com/): A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, five places to eat, live music each week, excursions with prices and how to get around.
 - [Eat](https://discoversosua.com/eat/): The five Sosúa restaurants that food guides agree on: seafood at sunset, a menu that changes daily, pizza for families, Mexican food and an Italian bakery.
 - [Live music](https://discoversosua.com/live-music/): Where to hear live bands in Sosúa: The Finish Line on Wednesday, the Hard Rock Cafe and Hotel Voramar on Friday, Smiley’s Bar on Saturday.
-- [Activities](https://discoversosua.com/activities/): What to do in Sosúa: swim at Playa Sosúa, watch the sunset at Playa Alicia, snorkel and dive on the reefs, visit the Jewish Museum or see whales in winter.
-- [Excursions](https://discoversosua.com/excursions/): Four excursions from Sosúa and what they cost: Puerto Plata with a guide, Cayo Arena by boat, horseback riding and a private catamaran from Sosúa beach.
+- [Activities](https://discoversosua.com/activities/): Fifteen things to do in Sosúa, each with where it is, the best time to go and what it costs: the bay, the reefs, live music, a water park and day trips.
+- [Excursions](https://discoversosua.com/excursions/): Five excursions from Sosúa and what they cost: Puerto Plata with a guide, Cayo Arena by boat, the Damajagua waterfalls, horseback riding and a catamaran.
 - [Getting around](https://discoversosua.com/getting-around/): Guaguas and shared cars from Sosúa to Puerto Plata and Cabarete, with their routes and fares, and Caribe Tours times to Santiago and Santo Domingo.
 - [Services](https://discoversosua.com/health-and-services/): Where to find a hospital, doctor, dentist, pharmacy, bank, supermarket, laundry or gym in Sosúa, each with its map, and what to do in an emergency.
 - [Tips](https://discoversosua.com/tips/): Before you visit Sosúa: the free e-ticket, the airport 15 to 20 minutes away, paying in pesos, plugs, the best months for diving, tap water and safety.
@@ -58,6 +58,7 @@ Page: https://discoversosua.com/excursions/
 
 - Puerto Plata City Tour: A guided day in Puerto Plata, the city next to Sosúa, that ends with free time on the sand at Playa Dorada. With a guide. Ends with free time at Playa Dorada. Pickup at your hotel in Sosúa and the ride back included. Price per person, by group size: 1–2 people US$30; 3–5 people US$20; 6–14 people US$15; 15–50 people US$12. Book on SG Caribbean: https://caribbeansgtransferstours.com/excursions.html#tour-city
 - Punta Rusia & Cayo Arena: From Punta Rusia, a boat takes you to Cayo Arena, a sandbar surrounded by sea and reef. It fills the whole day. Full day, 8:00 AM to 5:30 PM. Dominican buffet lunch and drinks included. From 4 people. Pickup at your hotel in Sosúa and the ride back included. Price per person, by group size: 4 people US$123.95; 5–10 people US$100; 11–50 people US$85. Book on SG Caribbean: https://caribbeansgtransferstours.com/excursions.html#exc1
+- Damajagua Waterfalls: A river inside a narrow canyon: you go up on foot with a guide and come down through the water. The zipline over the trees is optional. Minimum age: 12. The last tour leaves at 3 PM. Buffet lunch at the falls and water on the way included. Pickup at your hotel in Sosúa and the ride back included. Price per person, by group size: 1–2 people US$100; 3–5 people US$75; 6–14 people US$65; 15–50 people US$50. With zipline: 1–2 people US$120; 3–5 people US$100; 6–14 people US$80; 15–50 people US$70. Book on SG Caribbean: https://caribbeansgtransferstours.com/excursions.html#tour-damajagua
 - Horseback Riding: On horseback through the countryside and along the beach, until the horses step into the water. 1 h 30 ride. Shared with other visitors. Pickup at your hotel in Sosúa and the ride back included. Price per person, by group size: 1–2 people US$85; 3–5 people US$70; 6–14 people US$65; 15–50 people US$60. Book on SG Caribbean: https://caribbeansgtransferstours.com/excursions.html#tour-horse
 - Private Catamaran: It leaves from Sosúa’s own beach: four hours at sea with the whole boat for your group. 4 hours from Sosúa beach. Only your group on board. Snorkeling included. Transport to the beach not included. Price for the whole boat: The Ocean King IV US$1,000 for the whole boat, 15 people included, +US$45 each extra person; Fountaine Pajot 43 ft US$1,100 for the whole boat, 15 people included, +US$25 each extra person; Libreterre 52 ft US$1,250 for the whole boat, 20 people included, +US$25 each extra person; Blue Sky (with jacuzzi) US$1,300 for the whole boat, 15 people included, +US$30 each extra person. Book on Pop Catamaran Tours: https://popcatamarantours.com/catamaran-sosua/
 
@@ -65,16 +66,24 @@ Page: https://discoversosua.com/excursions/
 
 Page: https://discoversosua.com/activities/
 
-- Dance classes: Learn Dominican bachata, salsa or merengue in a private class with Fraimy Pérez, a Dominican teacher. You can start from zero and come on your own. The classes are in Cabarete, about 15 minutes away, and you agree on the day and the meeting point by WhatsApp. Book on Salsa Bachata Cabarete: https://salsabachatacabarete.com/index-en.html
+- Playa Sosúa: A crescent of golden sand about a kilometer long. The bay shelters it from the waves, so the water is calm and shallow, and bars, restaurants and shops line the back of the beach. Weekends and holidays are the busy days. Where: In town, between the two neighborhoods. When: A weekday morning. Cost: Free; chairs are rented.
+- Playa Alicia: The quieter beach, about five minutes on foot from the main one and at the bottom of a long staircase. It faces west, so people come for the sunset. Where: Below El Batey, 5 minutes on foot. When: Late afternoon, for the sunset. Cost: Free.
+- Snorkeling and diving: There are reefs near the shore, so a mask and fins are enough to start. Divers go to the Airport Wall, 10 minutes by boat from the bay: a wall of coral that starts at about 10 meters and drops to almost 30, open to every certification level. Where: From the sand, or 10 minutes by boat. When: March to September, in the morning. Cost: Free with your own mask; dives are paid.
+- Jewish Museum: Closed for now. In the 1940s, Jewish refugees who had fled Nazi Europe settled in Sosúa and built up its dairy and meat industry. The museum, beside the synagogue, tells their story with photographs and letters. In 2026 the government gave the first money to renovate it.
+- Live music: Bands play on Wednesdays, Fridays and Saturdays, from a poolside barbecue to the stage of the Hard Rock Cafe. Where: Bars and hotels in town. When: Wednesday, Friday and Saturday nights. Cost: Depends on the bar.
+- Go out on a catamaran: The boats leave from the sand of Playa Sosúa. You rent the whole catamaran for four hours, with your people only and masks to snorkel, so the more you are, the less each one pays. Where: Leaves from Playa Sosúa. When: 4 hours at sea. Cost: from US$1,000 whole boat, up to 15 people.
+- Laguna SOV, the water park: Pools, slides for children and adults, inflatables and a play area with water, all in Sosúa Ocean Village. It is the plan for a day when the children have had enough sand. Where: 3 km, on the road to Cabarete. When: Every day, 10 AM to 6 PM. Cost: You pay for a day pass.
+- Puerto Plata, the city next door: Half a day is enough for the sixteenth-century fort on the point, the Amber Museum, the central park with its wooden houses and two streets made for photos, one full of umbrellas and the other painted pink. After that comes the beach. Where: 25 km, a little over half an hour by car. When: Tuesday to Saturday, with the museums open. Cost: from US$12 per person, groups of 15+.
+- Slide down the 27 waterfalls of Damajagua: A river in a narrow canyon, with waterfalls that you come down by sliding, jumping or, if you prefer, by a ladder. The guide, the helmet and the life jacket come with the entrance. There are routes of 7, 12 and 27 falls, and you have to be at least 12 years old. Where: Imbert, 57 km, a little over an hour by car. When: Early; the last tour leaves at 3 PM. Cost: from US$50 per person, groups of 15+.
+- Snorkel at Cayo Arena: A spot of white sand far from the shore, with a reef that begins a few steps from where you leave your towel. The boat goes out from Punta Rusia, and the day includes lunch. Where: By road to Punta Rusia, then by boat. When: 8:00 AM to 5:30 PM. Cost: from US$85 per person, groups of 11+.
+- Ride a horse into the sea: First the countryside, then the beach and at the end the water, all in an hour and a half. They come for you to the hotel, and you ride with other visitors. Where: They pick you up at your hotel in Sosúa. When: An hour and a half. Cost: from US$60 per person, groups of 15+.
+- Cabarete, for the wind and the dinner: The next town along the coast lives off the wind. Go in the afternoon to see dozens of kites over the water, take a surf or kitesurf lesson if you feel like it, and stay for dinner with the table on the sand. Where: 14 km, about 20 minutes. When: From the afternoon on. Cost: Free to watch; lessons are paid.
+- Boat through Laguna Gri-Gri: In the fishing town of Río San Juan you get into a small boat that goes through channels of mangrove, stops at a cave where swallows nest and leaves you at Playa Caletón for a swim in shallow water. Where: Río San Juan, 64 km, just over an hour by car. When: Any day; toward sunset for the birds. Cost: You pay for the boat, not for the beach.
+- Dance classes: Learn Dominican bachata, salsa or merengue in a private class with Fraimy Pérez, a Dominican teacher. You can start from zero and come on your own. The classes are in Cabarete, about 15 minutes away, and you agree on the day and the meeting point by WhatsApp. Where: In Cabarete, about 15 minutes away. When: Whenever you arrange it. Cost: See the teacher’s site. Book on Salsa Bachata Cabarete: https://salsabachatacabarete.com/index-en.html
 - Dominican cooking (bookable soon): A hands-on class: you cook the dishes Dominicans eat at home.
 - Neighborhood tour (bookable soon): See the Sosúa where people live, away from the hotels and the beach.
-- Laguna Dudú and Playa Grande (bookable soon): A day along the coast to the east. In Cabrera, Laguna Dudú has turquoise freshwater pools among caves and forest, with kayaks and a zipline that drops you into the deepest one. Playa Grande is a wide Atlantic beach with cliffs behind it.
-- Whale watching (bookable soon): Humpback whales gather in Samaná Bay each winter. The boats that go out to see them run from January to March.
-- Playa Sosúa: A crescent of golden sand about a kilometer long. The bay shelters it from the waves, so the water is calm and shallow, and bars, restaurants and shops line the back of the beach. Weekends and holidays are the busy days.
-- Playa Alicia: The quieter beach, about five minutes on foot from the main one and at the bottom of a long staircase. It faces west, so people come for the sunset.
-- Snorkeling and diving: There are reefs near the shore, so a mask and fins are enough to start. Divers go to the Airport Wall, 10 minutes by boat from the bay: a wall of coral that starts at about 10 meters and drops to almost 30, open to every certification level.
-- Jewish Museum: In the 1940s, Jewish refugees who had fled Nazi Europe settled in Sosúa and built up its dairy and meat industry. The museum, beside the synagogue, tells their story with photographs and letters. Renovation plans were announced in 2026, so check that it is open before you go.
-- Live music: Bands play on Wednesdays, Fridays and Saturdays, from a poolside barbecue to the stage of the Hard Rock Cafe.
+- Laguna Dudú and Playa Grande (bookable soon): A day along the coast to the east. In Cabrera, Laguna Dudú has turquoise freshwater pools among caves and forest, with kayaks and a zipline that drops you into the deepest one. Playa Grande is a wide Atlantic beach with cliffs behind it. Where: 74 km to Playa Grande, 92 km to Dudú. When: Allow the whole day. Cost: Free beach; ask at the lagoon.
+- Whale watching (bookable soon): Humpback whales gather in Samaná Bay each winter. The boats that go out to see them run from January to March. Where: Samaná Bay, about 180 km away. When: Only from January to March. Cost: You pay for the boat.
 
 ## Getting around
 
@@ -154,6 +163,11 @@ Page: https://discoversosua.com/tips/
 
 Page: https://discoversosua.com/blog/
 
+- [Sosúa in one, two or three days](https://discoversosua.com/blog/sosua-itinerary-three-days/): With one day in Sosúa, swim and snorkel at Playa Sosúa in the morning, walk through El Batey after lunch and see the sunset from Playa Alicia. With two, add a day out: Damajagua, Cayo Arena or Puerto Plata. With three, go out on a boat or dive, and finish the afternoon in Cabarete with dinner on the sand. If you can, choose days that include a Wednesday, Friday or Saturday, for the live music.
+- [Which beach in Sosúa is yours?](https://discoversosua.com/blog/beaches-in-sosua/): Sosúa has two beaches a few minutes apart on foot. Playa Sosúa is the big one: calm, shallow water, food, chairs for rent and a lot of life, above all on Sundays. Playa Alicia is smaller and quieter, with the sunset in front and almost no services. For a long golden beach with waves, go to Playa Grande, 74 km to the east. Playa Dorada, the one with the resorts, is 19 km to the west.
+- [Sosúa with children](https://discoversosua.com/blog/sosua-with-children/): Sosúa is the easiest town on this coast with small children, because its bay is sheltered and the water is shallow near the sand. Go to Playa Sosúa on a weekday morning. When they get bored, there is a water park, Laguna SOV, 3 km away, and boats through the mangroves in Río San Juan. The waterfalls of Damajagua are for children of 12 or older.
+- [A day at the waterfalls of Damajagua](https://discoversosua.com/blog/damajagua-waterfalls-from-sosua/): The 27 waterfalls of Damajagua are near Imbert, 57 km from Sosúa, a little over an hour by car. You go up on foot with a guide and come back through the water. Most tours do 7 falls, in 2 to 3 hours. The minimum age is 12, and the last tour leaves at 3 PM. You need closed shoes and to be at ease in deep water, though everyone wears a life jacket. After heavy rain, call first: the park closes when the river rises.
+- [Sosúa in the rain](https://discoversosua.com/blog/rainy-day-in-sosua/): If it rains in Sosúa, go to Puerto Plata, 25 km away: the Amber Museum and the rum museum are indoors and fit in one morning. In town you can have a long breakfast, take a dance class in Cabarete or wait for the live music. Put off snorkeling, because the bay turns cloudy, and Damajagua, because the river rises. The rain is most likely in November and December.
 - [The history of Sosúa](https://discoversosua.com/blog/history-of-sosua/): Sosúa was a banana port of the United Fruit Company until 1916. In 1940 it became a farming settlement for Jewish refugees who had escaped Nazi Europe: the Dominican Republic had offered to take up to 100,000 people, and fewer than 1,000 managed to arrive. Most left after the war. Tourism came once the Puerto Plata airport opened, in 1979.
 - [How to get to Samaná from Sosúa](https://discoversosua.com/blog/how-to-get-to-samana-from-sosua/): Samaná is about 180 km (112 miles) from Sosúa along the coast, some 4 hours by car through Río San Juan, Nagua and Sánchez. Las Terrenas is about 3 hours 40 minutes away. Without a car, take one of the guaguas that come from Puerto Plata, in the early morning or in the early afternoon, and change in Sánchez if you need to. Ask about the times the day before.
 - [How to use public transport in Sosúa](https://discoversosua.com/blog/public-transport-in-sosua/): Stand on the main road, on the side that goes your way, and wave at the guaguas (vans) or carros públicos (shared cars) that run between Puerto Plata, Sosúa, Cabarete and Río San Juan. Say where you are going, pay in pesos with small bills and tell the driver when you want to get off. For short trips in town there are motoconchos, the motorbike taxis: agree on the price first.
@@ -199,6 +213,30 @@ On Wednesday: The Finish Line. On Friday: Hard Rock Cafe Sosúa and Hotel Vorama
 
 Keep to the lit streets, don’t walk alone late, and take a taxi if you are staying outside the center. Agree on the fare before you set off.
 
+### What are the top things to do in Sosúa?
+
+Swimming at Playa Sosúa, snorkeling or diving on the reef, the sunset from Playa Alicia, live music on Wednesdays, Fridays and Saturdays, and a catamaran trip that leaves from the beach. If you have a day to go out, choose between Puerto Plata, the waterfalls of Damajagua, Cayo Arena and Cabarete.
+
+### Is Sosúa good for a trip with children?
+
+Yes. The bay is sheltered, and the water is shallow near the sand. When they tire of the beach there is Laguna SOV, a water park 3 km away that opens every day from 10 AM to 6 PM, and the boats of Laguna Gri-Gri, a little over an hour by car. The waterfalls of Damajagua are for children of 12 or older.
+
+### What is there to do in Sosúa on a rainy day?
+
+Go to Puerto Plata, 25 km away, for the Amber Museum and the rum museum, have coffee and pastries in El Batey, or take a dance class in Cabarete. In the evening there may be live music. Don’t go to Damajagua that day, nor out to snorkel, because the rivers rise and the bay turns cloudy.
+
+### Which things to do in Sosúa are free?
+
+Both beaches, the sunset at Playa Alicia, snorkeling from the sand if you bring your mask, and a walk by day through El Batey and Los Charamicos, the two neighborhoods at the ends of the bay. In Cabarete, 20 minutes away, it costs nothing to watch the kites in the afternoon.
+
+### What is there in Sosúa if you don’t dive?
+
+Plenty. You can see part of the reef with a mask from the beach, or rent a catamaran with your friends. On land there are live music, two neighborhoods to walk around and a water park, and the waterfalls of Damajagua and the old town of Puerto Plata are close enough for a day out.
+
+### Can you ride the cable car in Puerto Plata now?
+
+No. The cable car stopped in June 2024, although many guides still list it. In October 2026 the works for new cabins began, and the government’s target is the first quarter of 2028. To go up the mountain today you need a guide, on foot, or a 4x4.
+
 ### Can you snorkel from the beach in Sosúa?
 
 Yes. The bay is sheltered and the reefs start near the shore, both at Playa Sosúa and at Playa Alicia. At Playa Sosúa, head for the rocks at the eastern end.
@@ -213,7 +251,7 @@ Playa Alicia, about five minutes on foot from Playa Sosúa and at the bottom of 
 
 ### Why is there a Jewish museum in Sosúa?
 
-In the 1940s, Jewish refugees who had fled Nazi Europe settled in Sosúa and built up its dairy and meat industry. The museum, beside the synagogue, tells their story with photographs and letters. Renovation plans were announced in 2026, so check that it is open before you go.
+Because in the 1940s Jewish refugees who had fled Nazi Europe settled here and built up the town’s dairy and meat industry. The museum, beside the synagogue in El Batey, tells their story, but it is closed for now.
 
 ### Which months are for whale watching from Sosúa?
 
@@ -226,6 +264,10 @@ Price per person, by group size: US$30 for 1–2 people, US$20 for 3–5 people,
 ### What does the trip to Punta Rusia and Cayo Arena cost from Sosúa?
 
 Price per person, by group size: US$123.95 for 4 people, US$100 for 5–10 people and US$85 for 11–50 people. Full day, 8:00 AM to 5:30 PM. Dominican buffet lunch and drinks included. From 4 people. Pickup at your hotel in Sosúa and the ride back included.
+
+### What does the trip to the Damajagua waterfalls cost from Sosúa?
+
+Price per person, by group size: US$100 for 1–2 people, US$75 for 3–5 people, US$65 for 6–14 people and US$50 for 15–50 people. With zipline: US$120 for 1–2 people, US$100 for 3–5 people, US$80 for 6–14 people and US$70 for 15–50 people. Minimum age: 12. The last tour leaves at 3 PM. Buffet lunch at the falls and water on the way included. Pickup at your hotel in Sosúa and the ride back included.
 
 ### What does horseback riding cost in Sosúa?
 
@@ -323,6 +365,50 @@ Yes. In El Batey most people in restaurants, hotels and dive shops speak English
 
 On this coast it rains least from June to September and most in November and December. Hurricane season lasts from June to November, with September as its most active month. For diving, visibility is best from March to September.
 
+### How many days should I spend in Sosúa?
+
+One day is enough for the two beaches and the town. With three you can add a day trip, a boat or a dive, and an evening in Cabarete. Divers usually want more, because there are close to 20 sites.
+
+### Can you see Sosúa in one day from Puerto Plata?
+
+Yes. It is 25 km, a little over half an hour by car, and guaguas run between the two towns. Spend the morning at Playa Sosúa and leave after the sunset at Playa Alicia, by taxi, because at night there are few guaguas.
+
+### Playa Sosúa or Playa Alicia: which is better?
+
+Playa Sosúa if you want food, chairs, shade and shallow water for children. Playa Alicia if you want quiet and the sunset. They are about five minutes apart on foot, so you can use one in the morning and the other in the afternoon.
+
+### Is the sea calm in Sosúa?
+
+Yes, for most of the year. The bay is closed by a reef, so few waves reach the beach. Stay away from the lanes of the boats, and after heavy rain wait for the water to clear.
+
+### What time does Laguna SOV open?
+
+From 10 AM to 6 PM, every day, according to its website. It is on the road from Sosúa to Cabarete, about 3 km from the center.
+
+### Which beach in Sosúa is best for toddlers?
+
+Playa Sosúa, in the morning and on a weekday. The water is calm and shallow near the sand, and there are restrooms, food and shade. Even so, few beaches here have lifeguards, so stay within reach of them.
+
+### How long does it take to get to Damajagua from Sosúa?
+
+A little over an hour by car: it is 57 km, by way of Puerto Plata and the road to Santiago. The last tour leaves at 3 PM, so don’t set out late.
+
+### From what age can children go to Damajagua?
+
+From 12. Below that age, the boat of Laguna Gri-Gri or the water park near Sosúa are better plans.
+
+### Can I go to Damajagua if I am afraid to jump?
+
+Yes. No jump is compulsory, not even the highest ones, of 7 or 8 meters. There is always a slide or a ladder.
+
+### When does it rain most in Sosúa?
+
+In November and December. The months with the least rain are June to September, and that is also when divers see best under water.
+
+### Can you snorkel in Sosúa after rain?
+
+After a light shower, yes. After heavy rain, wait a day or two, because the water of the bay carries mud and you see very little.
+
 ### How many Jewish refugees settled in Sosúa?
 
 Fewer than 1,000. The United States Holocaust Memorial Museum counts 645 Jews admitted to the country between 1938 and 1945, and the archives of the organization that paid for the settlement speak of more than 700 settlers.
@@ -392,12 +478,17 @@ Dairy products are, according to the virtual museum of the settlers: the factory
 - [Inicio (español)](https://discoversosua.com/es/): Una guía de Sosúa, República Dominicana, para visitantes: playas y arrecifes, cinco sitios para comer, música en vivo, excursiones con precios y transporte.
 - [Comer (español)](https://discoversosua.com/es/eat/): Los cinco restaurantes de Sosúa en los que coinciden las guías: mariscos al atardecer, una carta que cambia cada día, pizza en familia, mexicana y pasteles.
 - [Música en vivo (español)](https://discoversosua.com/es/live-music/): Dónde escuchar bandas en vivo en Sosúa: The Finish Line el miércoles, Hard Rock Cafe y Hotel Voramar el viernes, Smiley’s Bar el sábado.
-- [Actividades (español)](https://discoversosua.com/es/activities/): Qué hacer en Sosúa: bañarte en Playa Sosúa, ver el atardecer en Playa Alicia, snorkel y buceo en los arrecifes, el Museo Judío o las ballenas en invierno.
-- [Excursiones (español)](https://discoversosua.com/es/excursions/): Cuatro excursiones desde Sosúa y lo que cuestan: Puerto Plata con guía, Cayo Arena en barco, una cabalgata y un catamarán privado desde la playa de Sosúa.
+- [Actividades (español)](https://discoversosua.com/es/activities/): Quince cosas que hacer en Sosúa, con dónde queda cada una, el mejor momento y lo que cuesta: la bahía, los arrecifes, la música en vivo y las excursiones.
+- [Excursiones (español)](https://discoversosua.com/es/excursions/): Cinco excursiones desde Sosúa y lo que cuestan: Puerto Plata con guía, Cayo Arena en barco, los charcos de Damajagua, una cabalgata y un catamarán.
 - [Transporte (español)](https://discoversosua.com/es/getting-around/): Guaguas y carros públicos de Sosúa a Puerto Plata y Cabarete, con sus rutas y precios, y los horarios de Caribe Tours a Santiago y Santo Domingo.
 - [Servicios (español)](https://discoversosua.com/es/health-and-services/): Dónde hay hospital, médico, dentista, farmacia, banco, supermercado, lavandería o gimnasio en Sosúa, cada uno con su mapa, y qué hacer en una emergencia.
 - [Consejos (español)](https://discoversosua.com/es/tips/): Antes de visitar Sosúa: el e-ticket gratis, el aeropuerto a entre 15 y 20 minutos, pagar en pesos, enchufes, los mejores meses para bucear, agua y seguridad.
 - [Blog (español)](https://discoversosua.com/es/blog/): Artículos sobre Sosúa: su historia y los colonos judíos, su queso, sus dos barrios, sus arrecifes, cómo moverte y cómo llegar a Samaná.
+- [Sosúa en uno, dos o tres días (español)](https://discoversosua.com/es/blog/que-ver-en-sosua-en-tres-dias/): Un plan para ver Sosúa en uno, dos o tres días: la bahía y el atardecer, una excursión a Damajagua, Cayo Arena o Puerto Plata, y una noche en Cabarete.
+- [¿Cuál es tu playa en Sosúa? (español)](https://discoversosua.com/es/blog/playas-de-sosua/): ¿Playa Sosúa o Playa Alicia? Qué tiene cada una, por dónde entrar al agua, cuándo se llenan y seis playas más de esta costa, con la distancia a cada una.
+- [Sosúa con niños (español)](https://discoversosua.com/es/blog/sosua-con-ninos/): Sosúa con niños: por qué la bahía les va bien, un parque acuático a 3 km, dónde comer mientras juegan, excursiones según la edad y qué es mejor saltarse.
+- [Un día en los charcos de Damajagua (español)](https://discoversosua.com/es/blog/charcos-de-damajagua-desde-sosua/): Un día en los charcos de Damajagua desde Sosúa: cuál de las tres rutas elegir, desde qué edad, qué zapatos llevar, cómo llegar y cuándo cierra el parque.
+- [Sosúa bajo la lluvia (español)](https://discoversosua.com/es/blog/sosua-con-lluvia/): Qué hacer en Sosúa si llueve: los museos del ámbar y del ron de Puerto Plata con su horario, planes en el pueblo, qué aplazar y qué meses son los de más agua.
 - [La historia de Sosúa (español)](https://discoversosua.com/es/blog/historia-de-sosua/): Cómo un puerto bananero de la costa norte se convirtió en refugio de judíos que escaparon de la Europa nazi, y qué queda de esa historia en Sosúa.
 - [Cómo llegar a Samaná desde Sosúa (español)](https://discoversosua.com/es/blog/como-llegar-a-samana-desde-sosua/): De Sosúa a Samaná o Las Terrenas en carro, en guagua o con chofer: distancias, tiempos, dónde se cambia de guagua y qué preguntar antes de salir.
 - [Cómo usar el transporte público en Sosúa (español)](https://discoversosua.com/es/blog/transporte-publico-en-sosua/): Guaguas, carros públicos y motoconchos en Sosúa: dónde esperar, cómo pararlos, cómo pagar, cómo pedir tu parada y qué hacer de noche.

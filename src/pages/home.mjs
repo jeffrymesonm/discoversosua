@@ -80,7 +80,8 @@ function whereInShort(venues, lang) {
 
 /**
  * Every card of the guide, in category order. A card shows a photo, or, for restaurants and music
- * places (no licensed photos of them), a handwritten mark: the cuisine or the nights.
+ * places (no licensed photos of them), a handwritten mark: the cuisine or the nights. The days out
+ * stay on the activities page: the excursions have their own cards here.
  * @param {string} lang - Language code.
  * @returns {Array<{category: string, href: string, title: string, meta: string, photo?: string, mark?: string}>} Cards.
  */
@@ -88,7 +89,7 @@ function guideCards(lang) {
   return [
     ...RESTAURANTS.map((r) => ({ category: 'eat', href: to(lang, 'eat', r.id), title: r.name, meta: ui('eat.listTitle', lang), mark: t(r.cuisine, lang) })),
     ...VENUES.map((v) => ({ category: 'live-music', href: to(lang, 'live-music', v.id), title: v.name, meta: venueNights(v.id, lang), mark: venueMark(v.id, lang) })),
-    ...ACTIVITIES.filter((a) => a.photo).map((a) => ({
+    ...ACTIVITIES.filter((a) => a.photo && !a.trip && !a.closed).map((a) => ({
       category: 'activities', href: to(lang, 'activities', a.id), title: t(a.name, lang),
       meta: ui('nav.activities', lang), photo: a.photo.src,
     })),
@@ -201,7 +202,7 @@ export function render(lang) {
         <p class="section__text">${esc(ui('home.excursionsText', lang))}</p>
       </div>
       <div class="container">
-        <ul class="highlight-grid">
+        <ul class="highlight-grid highlight-grid--five">
           ${EXCURSIONS.map((e, i) => `<li data-reveal style="--delay: ${i * 80}ms">
             <a class="guide-item__card card" href="${to(lang, 'excursions', e.id)}">
               ${img({ file: e.photo.src, lang, prefix, className: 'guide-item__img', decorative: true })}

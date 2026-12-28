@@ -71,8 +71,11 @@ function cuisineInSentence(cuisine, lang) {
   return lang === 'en' && PROPER.test(cuisine.en) ? cuisine.en : lowerFirst(cuisine[lang]);
 }
 
+/** The price of each group size, e.g. "US$30 for 1–2 people"; `key` is "usd" or "optionUsd". */
+const byGroup = (e, key, lang) => e.prices.map((p) => `${formatUsd(p[key])} ${lang === 'en' ? 'for' : 'para'} ${p.group[lang]}`);
+
 /**
- * The prices of an excursion as one sentence.
+ * The prices of an excursion as one sentence, and another with its option if it has one.
  * @param {object} e - Excursion.
  * @param {string} lang - Language code.
  * @returns {string} E.g. "Price per person, by group size: US$30 for 1–2 people, … and US$12 for 15–50 people."
@@ -82,8 +85,9 @@ function priceSentence(e, lang) {
     ? e.boats.map((b) => (lang === 'en'
       ? `${b.name[lang]}, ${formatUsd(b.usd)} with ${b.included} people included and ${formatUsd(b.extraUsd)} for each extra person`
       : `${b.name[lang]}, ${formatUsd(b.usd)} con ${b.included} personas incluidas y ${formatUsd(b.extraUsd)} por cada persona extra`))
-    : e.prices.map((p) => `${formatUsd(p.usd)} ${lang === 'en' ? 'for' : 'para'} ${p.group[lang]}`);
-  return `${e.priceUnit[lang]}: ${e.boats ? items.join('; ') : listPhrase(items, lang)}.`;
+    : byGroup(e, 'usd', lang);
+  const option = e.option ? ` ${e.option.with[lang]}: ${listPhrase(byGroup(e, 'optionUsd', lang), lang)}.` : '';
+  return `${e.priceUnit[lang]}: ${e.boats ? items.join('; ') : listPhrase(items, lang)}.${option}`;
 }
 
 const restaurant = (id) => find(RESTAURANTS, id);
@@ -97,6 +101,13 @@ const snorkel = activity('snorkel-diving');
 const mainBeach = activity('playa-sosua');
 const alicia = activity('playa-alicia');
 const museum = activity('jewish-museum');
+
+/** Pages only the answers about what to do cite. */
+const checked = '2026-12-27';
+const CABLE_CAR = [
+  { url: 'https://www.diariolibre.com/politica/gobierno/2026/10/03/inician-trabajos-para-modernizar-teleferico-de-puerto-plata/3677880', checked },
+  { url: 'https://www.exploras.do/blog/teleferico-puerto-plata-cable-car-closed-isabel-de-torres', checked },
+];
 const publicRides = TRANSPORT.filter((m) => m.group === 'public');
 const line = (id) => find(LINES, id);
 const bus = (id) => find(BUSES.destinations, id);
@@ -133,6 +144,7 @@ const busesChecked = (lang) => (lang === 'en'
 const EXCURSION_QUESTIONS = {
   'city-tour': { en: 'What does the Puerto Plata City Tour cost from Sosúa?', es: '¿Qué precio tiene el City Tour por Puerto Plata desde Sosúa?' },
   'punta-rusia': { en: 'What does the trip to Punta Rusia and Cayo Arena cost from Sosúa?', es: '¿Qué precio tiene la excursión a Punta Rusia y Cayo Arena desde Sosúa?' },
+  damajagua: { en: 'What does the trip to the Damajagua waterfalls cost from Sosúa?', es: '¿Qué precio tiene la excursión a los charcos de Damajagua desde Sosúa?' },
   horseback: { en: 'What does horseback riding cost in Sosúa?', es: '¿Qué precio tiene la cabalgata en Sosúa?' },
   catamaran: { en: 'What does it cost to rent a private catamaran in Sosúa?', es: '¿Cuánto cuesta alquilar un catamarán privado en Sosúa?' },
 };
@@ -231,6 +243,66 @@ export const FAQS = [
   },
 
   {
+    id: 'best-things-to-do',
+    page: 'activities',
+    question: { en: 'What are the top things to do in Sosúa?', es: '¿Cuáles son los mejores planes en Sosúa?' },
+    answer: {
+      en: 'Swimming at Playa Sosúa, snorkeling or diving on the reef, the sunset from Playa Alicia, live music on Wednesdays, Fridays and Saturdays, and a catamaran trip that leaves from the beach. If you have a day to go out, choose between Puerto Plata, the waterfalls of Damajagua, Cayo Arena and Cabarete.',
+      es: 'Bañarte en Playa Sosúa, hacer snorkel o bucear en el arrecife, ver el atardecer desde Playa Alicia, oír música en vivo los miércoles, viernes y sábados, y salir en catamarán desde la playa. Si tienes un día para salir del pueblo, elige entre Puerto Plata, los charcos de Damajagua, Cayo Arena y Cabarete.',
+    },
+    sources: sourcesOf(mainBeach, alicia, snorkel, activity('live-music'), activity('catamaran'), activity('puerto-plata'), activity('damajagua'), activity('cayo-arena'), activity('cabarete')),
+  },
+  {
+    id: 'with-children',
+    page: 'activities',
+    question: { en: 'Is Sosúa good for a trip with children?', es: '¿Es Sosúa buen sitio para ir con niños?' },
+    answer: {
+      en: 'Yes. The bay is sheltered, and the water is shallow near the sand. When they tire of the beach there is Laguna SOV, a water park 3 km away that opens every day from 10 AM to 6 PM, and the boats of Laguna Gri-Gri, a little over an hour by car. The waterfalls of Damajagua are for children of 12 or older.',
+      es: 'Sí. La bahía es protegida y el agua es baja cerca de la arena. Cuando se cansen de la playa está Laguna SOV, un parque acuático a 3 km que abre todos los días de 10 AM a 6 PM, y los botes de la Laguna Gri-Gri, a poco más de una hora en carro. A los charcos de Damajagua se puede ir a partir de los 12 años.',
+    },
+    sources: sourcesOf(mainBeach, activity('laguna-sov'), activity('rio-san-juan'), activity('damajagua')),
+  },
+  {
+    id: 'when-it-rains',
+    page: 'activities',
+    question: { en: 'What is there to do in Sosúa on a rainy day?', es: '¿Qué se puede hacer en Sosúa un día de lluvia?' },
+    answer: {
+      en: 'Go to Puerto Plata, 25 km away, for the Amber Museum and the rum museum, have coffee and pastries in El Batey, or take a dance class in Cabarete. In the evening there may be live music. Don’t go to Damajagua that day, nor out to snorkel, because the rivers rise and the bay turns cloudy.',
+      es: 'Ve a Puerto Plata, a 25 km, a ver el Museo del Ámbar y el del ron, toma café con algo dulce en El Batey o apúntate a una clase de baile en Cabarete. Por la noche quizá haya música en vivo. Ese día no vayas a Damajagua ni a hacer snorkel, porque los ríos crecen y la bahía se enturbia.',
+    },
+    sources: [...sourcesOf(activity('puerto-plata'), activity('dance-classes'), activity('live-music'), activity('damajagua')), { url: 'https://www.exploras.do/blog/sosua-beach-guide', checked }],
+  },
+  {
+    id: 'free-things',
+    page: 'activities',
+    question: { en: 'Which things to do in Sosúa are free?', es: '¿Qué planes de Sosúa son gratis?' },
+    answer: {
+      en: 'Both beaches, the sunset at Playa Alicia, snorkeling from the sand if you bring your mask, and a walk by day through El Batey and Los Charamicos, the two neighborhoods at the ends of the bay. In Cabarete, 20 minutes away, it costs nothing to watch the kites in the afternoon.',
+      es: 'Las dos playas, el atardecer en Playa Alicia, el snorkel desde la arena si traes tu máscara, y un paseo de día por El Batey y Los Charamicos, los dos barrios de los extremos de la bahía. En Cabarete, a 20 minutos, ver las cometas por la tarde no cuesta nada.',
+    },
+    sources: sourcesOf(mainBeach, alicia, snorkel, activity('cabarete')),
+  },
+  {
+    id: 'without-diving',
+    page: 'activities',
+    question: { en: 'What is there in Sosúa if you don’t dive?', es: '¿Qué hay en Sosúa si no buceas?' },
+    answer: {
+      en: 'Plenty. You can see part of the reef with a mask from the beach, or rent a catamaran with your friends. On land there are live music, two neighborhoods to walk around and a water park, and the waterfalls of Damajagua and the old town of Puerto Plata are close enough for a day out.',
+      es: 'Bastante. Parte del arrecife se ve con una máscara desde la playa, o puedes alquilar un catamarán con tus amigos. En tierra hay música en vivo, dos barrios para caminar y un parque acuático, y para pasar el día tienes cerca los charcos de Damajagua y el centro antiguo de Puerto Plata.',
+    },
+    sources: sourcesOf(snorkel, activity('catamaran'), activity('live-music'), activity('laguna-sov'), activity('damajagua'), activity('puerto-plata')),
+  },
+  {
+    id: 'cable-car',
+    page: 'activities',
+    question: { en: 'Can you ride the cable car in Puerto Plata now?', es: '¿Se puede subir ahora al teleférico de Puerto Plata?' },
+    answer: {
+      en: 'No. The cable car stopped in June 2024, although many guides still list it. In October 2026 the works for new cabins began, and the government’s target is the first quarter of 2028. To go up the mountain today you need a guide, on foot, or a 4x4.',
+      es: 'No. El teleférico paró en junio de 2024, aunque muchas guías todavía lo recomiendan. En octubre de 2026 empezaron las obras para poner cabinas nuevas, y la meta del Gobierno es el primer trimestre de 2028. Hoy a la montaña se sube con guía, a pie, o en un 4x4.',
+    },
+    sources: CABLE_CAR,
+  },
+  {
     id: 'where-to-snorkel',
     page: 'activities',
     question: { en: 'Can you snorkel from the beach in Sosúa?', es: '¿Se puede hacer snorkel desde la playa en Sosúa?' },
@@ -264,7 +336,10 @@ export const FAQS = [
     id: 'jewish-history',
     page: 'activities',
     question: { en: 'Why is there a Jewish museum in Sosúa?', es: '¿Por qué hay un museo judío en Sosúa?' },
-    answer: museum.body,
+    answer: {
+      en: 'Because in the 1940s Jewish refugees who had fled Nazi Europe settled here and built up the town’s dairy and meat industry. The museum, beside the synagogue in El Batey, tells their story, but it is closed for now.',
+      es: 'Porque en los años 40 se establecieron aquí refugiados judíos que huyeron de la Europa nazi y levantaron la industria de lácteos y carne del pueblo. El museo, junto a la sinagoga de El Batey, cuenta su historia, pero por el momento está cerrado.',
+    },
     sources: sourcesOf(museum),
   },
   {

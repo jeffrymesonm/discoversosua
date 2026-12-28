@@ -48,7 +48,7 @@ test('excursion answers carry every price of the data', () => {
   for (const e of EXCURSIONS) {
     const f = FAQS.find((x) => x.id === `price-${e.id}`);
     assert.ok(f, e.id);
-    const prices = e.boats ? e.boats.flatMap((b) => [b.usd, b.extraUsd]) : e.prices.map((p) => p.usd);
+    const prices = e.boats ? e.boats.flatMap((b) => [b.usd, b.extraUsd]) : e.prices.flatMap((p) => [p.usd, ...(p.optionUsd ? [p.optionUsd] : [])]);
     for (const usd of prices) for (const lang of ['en', 'es']) assert.ok(f.answer[lang].includes(formatUsd(usd)), `${e.id} ${usd} ${lang}`);
   }
 });

@@ -18,10 +18,10 @@ test('canonical and reciprocal hreflang alternates', () => {
   assert.ok(tags.includes('<meta property="og:locale" content="es_ES">'));
 });
 
-test('sitemap lists the 34 pages, each with the day its facts were checked', () => {
+test('sitemap lists the 44 pages, each with the day its facts were checked', () => {
   const xml = sitemapXml();
-  assert.equal((xml.match(/<loc>/g) || []).length, 34);
-  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 34);
+  assert.equal((xml.match(/<loc>/g) || []).length, 44);
+  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 44);
   assert.ok(xml.includes(`<loc>${ORIGIN}/getting-around/</loc>\n    <lastmod>${checkedOn('getting-around')}</lastmod>`));
 });
 
@@ -54,7 +54,7 @@ test('Sosúa is identified by Wikipedia and Wikidata, with its coordinates and p
   assert.deepEqual([place.geo.latitude, place.geo.longitude], [19.749444, -70.517222]);
   assert.equal(place.containedInPlace.name, 'Puerto Plata');
   assert.deepEqual(place.includesAttraction.map((a) => a.url), [
-    `${ORIGIN}/activities/#playa-sosua`, `${ORIGIN}/activities/#playa-alicia`, `${ORIGIN}/activities/#jewish-museum`]);
+    `${ORIGIN}/activities/#playa-sosua`, `${ORIGIN}/activities/#playa-alicia`]);
   assert.equal(placeNode('es')['@id'], place['@id']);
 });
 
@@ -114,7 +114,7 @@ test('excursion offers match the data and name no provider', () => {
   assert.doesNotMatch(JSON.stringify(trips), /"provider"/);
   for (const e of EXCURSIONS) {
     const trip = trips.itemListElement.map((i) => i.item).find((x) => x.name === e.name.en);
-    const all = e.boats ? e.boats.map((b) => b.usd) : e.prices.map((p) => p.usd);
+    const all = e.boats ? e.boats.map((b) => b.usd) : e.prices.flatMap((p) => [p.usd, ...(p.optionUsd ? [p.optionUsd] : [])]);
     assert.equal(trip.offers.lowPrice, Math.min(...all));
     assert.equal(trip.offers.highPrice, Math.max(...all));
   }

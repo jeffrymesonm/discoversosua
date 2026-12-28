@@ -124,3 +124,15 @@ test('card links are named by their title, not by the photo description', () => 
 test('guide cards do not repeat the booking label', () => {
   assert.doesNotMatch(page('home', 'en'), /guide-item__meta">Booking opens soon</);
 });
+
+test('the five excursions fill their rows: no card is left alone in half a row', () => {
+  const css = fs.readFileSync(new URL('../../assets/css/styles.css', import.meta.url), 'utf8');
+  for (const l of LANGS) {
+    const grid = page('home', l).match(/<ul class="highlight-grid highlight-grid--five">[\s\S]*?<\/ul>/)?.[0] ?? '';
+    assert.equal((grid.match(/<li\b/g) || []).length, 5, l);
+  }
+  // Phones: two by two, and the last one across. Tablets: three and two. Wide screens: the five in a row.
+  assert.match(css, /\.highlight-grid--five > :last-child \{\s*grid-column: span 2;/);
+  assert.match(css, /\.highlight-grid--five \{\s*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);/);
+  assert.match(css, /\.highlight-grid--five \{\s*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/);
+});

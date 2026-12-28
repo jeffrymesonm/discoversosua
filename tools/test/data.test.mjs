@@ -30,9 +30,9 @@ test('checkEntries wants https, except from the museum that only answers on http
   assert.equal(from('http://www.sosuamuseum.org/our-origins/'), 0);
 });
 
-test('excursions: the four the user picked, with valid data', () => {
+test('excursions: the five the user picked, with valid data', () => {
   assert.deepEqual(checkEntries('excursions', EXCURSIONS), []);
-  assert.deepEqual(EXCURSIONS.map((e) => e.id), ['city-tour', 'punta-rusia', 'horseback', 'catamaran']);
+  assert.deepEqual(EXCURSIONS.map((e) => e.id), ['city-tour', 'punta-rusia', 'damajagua', 'horseback', 'catamaran']);
 });
 
 test('excursion prices match the source', () => {
@@ -40,6 +40,8 @@ test('excursion prices match the source', () => {
   assert.deepEqual(usd('city-tour'), [30, 20, 15, 12]);
   assert.deepEqual(usd('punta-rusia'), [123.95, 100, 85]);
   assert.deepEqual(usd('horseback'), [85, 70, 65, 60]);
+  assert.deepEqual(usd('damajagua'), [100, 75, 65, 50]);
+  assert.deepEqual(EXCURSIONS.find((e) => e.id === 'damajagua').prices.map((p) => p.optionUsd), [120, 100, 80, 70]);
   assert.deepEqual(EXCURSIONS.find((e) => e.id === 'catamaran').boats.map((b) => [b.name.en, b.usd, b.included, b.extraUsd]), [
     ['The Ocean King IV', 1000, 15, 45],
     ['Fountaine Pajot 43 ft', 1100, 15, 25],

@@ -1,5 +1,5 @@
 /**
- * excursions.mjs — /excursions/: the four excursions with their lowest price, the full price table
+ * excursions.mjs — /excursions/: the five excursions with their lowest price, the full price table
  * and the button to the site that books each one.
  * No deposits, payment methods or boat details beyond the table.
  */
@@ -12,7 +12,7 @@ import { t } from '../text.mjs';
 import { EXCURSIONS } from '../data/excursions.mjs';
 
 /**
- * Price table of an excursion: by group size, or by boat.
+ * Price table of an excursion: by group size, with one more column if it has an option, or by boat.
  * @param {object} e - Excursion.
  * @param {string} lang - Language code.
  * @returns {string} A <table>.
@@ -29,10 +29,11 @@ function priceTable(e, lang) {
               </tbody>
             </table></div>`;
   }
-  const rows = e.prices.map((p) => `<tr><th scope="row">${esc(t(p.group, lang))}</th><td>${formatUsd(p.usd)}</td></tr>`).join('\n              ');
+  const rows = e.prices.map((p) => `<tr><th scope="row">${esc(t(p.group, lang))}</th><td>${formatUsd(p.usd)}</td>${e.option ? `<td>${formatUsd(p.optionUsd)}</td>` : ''}</tr>`).join('\n              ');
+  const columns = e.option ? [t(e.option.without, lang), t(e.option.with, lang)] : [ui('excursions.perPerson', lang)];
   return `<div class="table-wrap"><table class="price-table">
               ${caption}
-              <thead><tr><th scope="col">${esc(ui('excursions.group', lang))}</th><th scope="col">${esc(ui('excursions.perPerson', lang))}</th></tr></thead>
+              <thead><tr>${[ui('excursions.group', lang), ...columns].map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
               <tbody>
               ${rows}
               </tbody>

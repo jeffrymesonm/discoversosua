@@ -108,8 +108,8 @@ export const post = {
         { photo: 'assets/img/activities/jewish-museum.webp' },
         { list: [
           {
-            en: '**The synagogue and the [Jewish Museum](page:activities#jewish-museum)**, in El Batey. The wooden synagogue dates from the first years of the settlement. The museum has opened irregularly in recent years and its renovation was announced in 2026, so check before you go.',
-            es: '**La sinagoga y el [Museo Judío](page:activities#jewish-museum)**, en El Batey. La sinagoga, de madera, es de los primeros años de la colonia. El museo ha abierto de forma irregular en los últimos años y en 2026 se anunció su renovación, así que confirma antes de ir.',
+            en: '**The synagogue and the [Jewish Museum](page:activities#jewish-museum)**, in El Batey. The wooden synagogue dates from the first years of the settlement. The museum is closed for now; its renovation was announced in 2026.',
+            es: '**La sinagoga y el [Museo Judío](page:activities#jewish-museum)**, en El Batey. La sinagoga, de madera, es de los primeros años de la colonia. El museo está cerrado por el momento; en 2026 se anunció su renovación.',
           },
           {
             en: '**Los Pilotillos**, at the east end of Playa Sosúa: cement posts of the banana port. The settlers’ children used to dive from them.',

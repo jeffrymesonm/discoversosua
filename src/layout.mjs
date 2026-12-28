@@ -153,6 +153,7 @@ function consentNotice(pageId, lang) {
 function footer(pageId, lang) {
   const link = (id, href = relativeHref(pageId, lang, id, lang)) => `<li><a class="footer-link" href="${attr(href)}"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui(`nav.${id}`, lang))}</span></a></li>`;
   const langLink = (other) => `<li><a class="footer-link" href="${attr(relativeHref(pageId, lang, pageId, other))}" hreflang="${other}" lang="${other}"><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui(`lang.${other}`, lang))}</span></a></li>`;
+  const credits = link('photo-credits', `${relativeHref(pageId, lang, 'about', lang)}#photo-credits`);
   const contact = link('contact', `${relativeHref(pageId, lang, 'home', lang)}#contact`);
   const cookies = `<li hidden><button class="footer-link" type="button" data-consent-open><svg class="footer-link__icon" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg><span>${esc(ui('footer.cookies', lang))}</span></button></li>`;
   return `<footer class="site-footer" data-menu-inert>
@@ -167,7 +168,7 @@ function footer(pageId, lang) {
             ${['getting-around', 'services', 'tips', 'blog', 'home'].map((id) => link(id)).join('\n            ')}
           </ul>
           <ul class="footer-links" data-reveal style="--delay: 200ms">
-            ${[...LANGS.map(langLink), link('about'), contact, link('privacy'), cookies].join('\n            ')}
+            ${[...LANGS.map(langLink), link('about'), credits, contact, link('privacy'), cookies].join('\n            ')}
           </ul>
         </nav>
         <p class="site-footer__sister">${esc(ui('footer.sister', lang))} <a href="${attr(t(SISTER.url, lang))}" rel="noopener">${esc(SISTER.name)}</a></p>

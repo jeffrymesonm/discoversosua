@@ -45,28 +45,28 @@
   </url>
   <url>
     <loc>https://discoversosua.com/activities/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/activities/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/activities/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/activities/"/>
   </url>
   <url>
     <loc>https://discoversosua.com/es/activities/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/activities/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/activities/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/activities/"/>
   </url>
   <url>
     <loc>https://discoversosua.com/excursions/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/excursions/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/excursions/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/excursions/"/>
   </url>
   <url>
     <loc>https://discoversosua.com/es/excursions/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/excursions/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/excursions/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/excursions/"/>
@@ -115,17 +115,87 @@
   </url>
   <url>
     <loc>https://discoversosua.com/blog/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/"/>
   </url>
   <url>
     <loc>https://discoversosua.com/es/blog/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/blog/sosua-itinerary-three-days/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/sosua-itinerary-three-days/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/que-ver-en-sosua-en-tres-dias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/sosua-itinerary-three-days/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/es/blog/que-ver-en-sosua-en-tres-dias/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/sosua-itinerary-three-days/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/que-ver-en-sosua-en-tres-dias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/sosua-itinerary-three-days/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/blog/beaches-in-sosua/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/beaches-in-sosua/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/playas-de-sosua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/beaches-in-sosua/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/es/blog/playas-de-sosua/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/beaches-in-sosua/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/playas-de-sosua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/beaches-in-sosua/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/blog/sosua-with-children/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/sosua-with-children/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/sosua-con-ninos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/sosua-with-children/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/es/blog/sosua-con-ninos/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/sosua-with-children/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/sosua-con-ninos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/sosua-with-children/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/blog/damajagua-waterfalls-from-sosua/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/damajagua-waterfalls-from-sosua/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/charcos-de-damajagua-desde-sosua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/damajagua-waterfalls-from-sosua/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/es/blog/charcos-de-damajagua-desde-sosua/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/damajagua-waterfalls-from-sosua/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/charcos-de-damajagua-desde-sosua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/damajagua-waterfalls-from-sosua/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/blog/rainy-day-in-sosua/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/rainy-day-in-sosua/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/sosua-con-lluvia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/rainy-day-in-sosua/"/>
+  </url>
+  <url>
+    <loc>https://discoversosua.com/es/blog/sosua-con-lluvia/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://discoversosua.com/blog/rainy-day-in-sosua/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://discoversosua.com/es/blog/sosua-con-lluvia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://discoversosua.com/blog/rainy-day-in-sosua/"/>
   </url>
   <url>
     <loc>https://discoversosua.com/blog/history-of-sosua/</loc>
