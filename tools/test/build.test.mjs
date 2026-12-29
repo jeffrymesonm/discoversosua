@@ -119,9 +119,43 @@ test('live music: the three days in order, each with its places, and where the n
   assert.ok(page('live-music', 'es').includes('una guía local publicada en noviembre de 2025'));
 });
 
-test('eat: five restaurants and the honest ranking line', () => {
-  assert.equal(count(page('eat', 'en'), 'class="info-card__title'), 5);
+/** The blocks under the top 5: [anchor, {en, es} title, [[id, name]]]. */
+const OTHER_BLOCKS = [
+  ['eat-local', { en: 'Local food', es: 'Comida local' }, [['tony-yaroa', 'Tony Yaroa'], ['copa-cabana', 'Copa Cabana Bar Lounge']]],
+  ['eat-more', { en: 'Also in Sosúa', es: 'También en Sosúa' }, [['margot', 'Margot Restaurant'], ['hispaniola-diners-club', 'Hispaniola Diners Club']]],
+];
+
+test('eat: the top 5 with its honest ranking line, and the other places apart', () => {
+  for (const lang of LANGS) {
+    const html = page('eat', lang);
+    const top = html.split('id="eat-local"')[0];
+    assert.equal(count(top, 'class="info-card__title'), 5, lang);
+    assert.match(top, /class="source-note"/, lang);
+    for (const [anchor, title, places] of OTHER_BLOCKS) {
+      const block = html.split(`id="${anchor}"`)[1].split('</section>')[0];
+      assert.ok(block.includes(`>${title[lang]}</h2>`), `${lang}: ${anchor}`);
+      assert.equal(count(block, 'class="info-card__title'), places.length, `${lang}: ${anchor}`);
+      for (const [, name] of places) assert.ok(block.includes(`>${name}</h3>`), `${lang}: ${name}`);
+      assert.doesNotMatch(block, /class="source-note"/, `${lang}: ${anchor}`);
+    }
+  }
   assert.ok(page('eat', 'en').includes('Based on Restaurant Guru and local food guides, December 2026'));
+});
+
+test('the home guide and llms.txt show the other places to eat, not as part of the top 5', () => {
+  for (const lang of LANGS) {
+    const cards = [...page('home', lang).matchAll(/href="[^"]*eat\/#([^"]+)"[\s\S]*?guide-item__meta">([^<]+)</g)];
+    const meta = Object.fromEntries(cards.map((m) => [m[1], m[2]]));
+    for (const [, title, places] of OTHER_BLOCKS) for (const [id] of places) assert.equal(meta[id], title[lang], `${lang}: ${id}`);
+  }
+  const [top, ...rest] = read('llms.txt').split('## Where to eat (top 5)')[1].split('\n## ')[0].split('\n### ');
+  for (const [, title, places] of OTHER_BLOCKS) {
+    const block = rest.find((part) => part.startsWith(title.en));
+    for (const [, name] of places) {
+      assert.ok(block.includes(`- ${name} (`), name);
+      assert.ok(!top.includes(name), name);
+    }
+  }
 });
 
 test('getting around shows the fares of the planner, the buses and their questions, and no other price yet', () => {

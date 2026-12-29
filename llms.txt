@@ -1,6 +1,6 @@
 # Discover Sosúa
 
-> A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, five places to eat, live music each week, excursions with prices and how to get around.
+> A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, where to eat, live music each week, excursions with prices and how to get around.
 
 Booking is open for the five excursions, each on the site linked next to it: https://discoversosua.com/excursions/
 
@@ -10,11 +10,11 @@ Contact: discovercabaretesosua@gmail.com, or the form at https://discoversosua.c
 Languages: English at the root, Spanish under /es/
 About: A town in Puerto Plata province, on the north coast of the Dominican Republic, set on a sheltered bay with reefs for snorkeling and diving. Coordinates 19.749444, -70.517222.
 Sister guide, for the town 15 minutes away: Discover Cabarete, https://discovercabarete.com/
-Facts last checked: 2026-12-27
+Facts last checked: 2026-12-29
 
 ## Pages
 
-- [Home](https://discoversosua.com/): A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, five places to eat, live music each week, excursions with prices and how to get around.
+- [Home](https://discoversosua.com/): A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, where to eat, live music each week, excursions with prices and how to get around.
 - [Eat](https://discoversosua.com/eat/): The five Sosúa restaurants that food guides agree on: seafood at sunset, a menu that changes daily, pizza for families, Mexican food and an Italian bakery.
 - [Live music](https://discoversosua.com/live-music/): Where to hear live bands in Sosúa: The Finish Line on Wednesday, the Hard Rock Cafe and Hotel Voramar on Friday, Smiley’s Bar on Saturday.
 - [Activities](https://discoversosua.com/activities/): Fifteen things to do in Sosúa, each with where it is, the best time to go and what it costs: the bay, the reefs, live music, a water park and day trips.
@@ -35,6 +35,16 @@ Page: https://discoversosua.com/eat/
 - Dolci e Sapori (Italian bakery and kitchen): On Pedro Clisante street, a bakery and a restaurant in one: pastries and coffee in the morning, pizza and dinner later on.
 
 Based on Restaurant Guru and local food guides, December 2026.
+
+### Local food
+
+- Tony Yaroa (Yaroa and burgers): Fast food for the night: it opens in the evening. Order the yaroa, fries or mashed plantain with meat and cheese on top, which Dominicans eat on the street after going out. It also makes burgers, quesadillas and burritos.
+- Copa Cabana Bar Lounge (Dominican): A Dominican restaurant where you can try sancocho, the country’s stew of meat and root vegetables. There are also soups and shrimp.
+
+### Also in Sosúa
+
+- Margot Restaurant (Sushi, pizza and pasta): Just off Dr. Alejo Martínez street, in El Batey, with an indoor dining room and a terrace. One menu covers sushi, pizza, fresh pasta and seafood, so everyone at the table finds something.
+- Hispaniola Diners Club (International): Up on the hill of Residencial Hispaniola, at the east end of Sosúa, with a view of the town and the sea. International cooking, and a place for dinner more than for lunch.
 
 ## Live music
 
@@ -475,7 +485,7 @@ Dairy products are, according to the virtual museum of the settlers: the factory
 
 ## Optional
 
-- [Inicio (español)](https://discoversosua.com/es/): Una guía de Sosúa, República Dominicana, para visitantes: playas y arrecifes, cinco sitios para comer, música en vivo, excursiones con precios y transporte.
+- [Inicio (español)](https://discoversosua.com/es/): Una guía de Sosúa, República Dominicana, para visitantes: playas y arrecifes, dónde comer, música en vivo, excursiones con precios y transporte.
 - [Comer (español)](https://discoversosua.com/es/eat/): Los cinco restaurantes de Sosúa en los que coinciden las guías: mariscos al atardecer, una carta que cambia cada día, pizza en familia, mexicana y pasteles.
 - [Música en vivo (español)](https://discoversosua.com/es/live-music/): Dónde escuchar bandas en vivo en Sosúa: The Finish Line el miércoles, Hard Rock Cafe y Hotel Voramar el viernes, Smiley’s Bar el sábado.
 - [Actividades (español)](https://discoversosua.com/es/activities/): Quince cosas que hacer en Sosúa, con dónde queda cada una, el mejor momento y lo que cuesta: la bahía, los arrecifes, la música en vivo y las excursiones.

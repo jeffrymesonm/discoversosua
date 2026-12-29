@@ -6,7 +6,7 @@
  */
 import { PAGES } from '../../src/site.mjs';
 import { SOSUA } from '../../src/data/place.mjs';
-import { RANKING, RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { RANKING, ALL_RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { VENUES } from '../../src/data/music.mjs';
 import { ACTIVITIES } from '../../src/data/activities.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
@@ -22,7 +22,7 @@ import { PRIVACY } from '../../src/data/privacy.mjs';
 
 /** The data each inner page shows; the home page shows a bit of everything. */
 const PAGE_DATA = {
-  eat: [RANKING, ...RESTAURANTS],
+  eat: [RANKING, ...ALL_RESTAURANTS],
   'live-music': VENUES,
   activities: ACTIVITIES,
   excursions: EXCURSIONS,

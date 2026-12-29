@@ -4,7 +4,7 @@ import { checkEntries } from '../lib/data-check.mjs';
 import { serviceListNode, restaurantListNode, venueListNode } from '../lib/schema.mjs';
 import { mapUrl } from '../../src/maps.mjs';
 import { SERVICES, SERVICE_GROUPS } from '../../src/data/services.mjs';
-import { RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { ALL_RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { VENUES } from '../../src/data/music.mjs';
 import { LANGS } from '../../src/site.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
@@ -30,7 +30,7 @@ test('mapUrl searches Google Maps for the place, with every character encoded', 
 });
 
 test('every restaurant and live music venue has its map, named after the place for screen readers', () => {
-  for (const [entries, page] of [[RESTAURANTS, eat], [VENUES, liveMusic]]) {
+  for (const [entries, page] of [[ALL_RESTAURANTS, eat], [VENUES, liveMusic]]) {
     for (const lang of LANGS) {
       const { main } = page.render(lang);
       for (const e of entries) assert.ok(hasMap(card(main, e.id), e.map, e.name, lang), `${e.id}/${lang}`);
@@ -39,7 +39,7 @@ test('every restaurant and live music venue has its map, named after the place f
 });
 
 test('a map button promises only what Google Maps has of the place', () => {
-  const kinds = Object.fromEntries([...RESTAURANTS, ...VENUES].map((e) => [e.id, e.map.kind || 'place']));
+  const kinds = Object.fromEntries([...ALL_RESTAURANTS, ...VENUES].map((e) => [e.id, e.map.kind || 'place']));
   for (const id of ['waterfront-playa-alicia', 'casa-veintiuno', 'voramar']) assert.equal(kinds[id], 'phone', id);
   assert.equal(kinds.smileys, 'spot');
   assert.equal(ui('map.phone', 'es'), 'Mapa y teléfono');
@@ -47,7 +47,7 @@ test('a map button promises only what Google Maps has of the place', () => {
 });
 
 test('no two places share a map search', () => {
-  const queries = [...RESTAURANTS, ...VENUES, ...SERVICES].filter((e) => e.map).map((e) => e.map.query);
+  const queries = [...ALL_RESTAURANTS, ...VENUES, ...SERVICES].filter((e) => e.map).map((e) => e.map.query);
   assert.equal(new Set(queries).size, queries.length);
 });
 

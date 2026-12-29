@@ -38,7 +38,7 @@ export const post = {
       body: [
         { list: [
           { en: '**Laguna SOV.** Pools, slides, inflatables and a children’s area, in Sosúa Ocean Village. It opens every day from 10 AM to 6 PM.', es: '**Laguna SOV.** Piscinas, toboganes, inflables y zona infantil, en Sosúa Ocean Village. Abre todos los días de 10 AM a 6 PM.' },
-          { en: '**A meal with a play area.** One of [our five restaurants](page:eat#nlb), just east of the center, has a corner where they play while you finish eating.', es: '**Comer con zona de juegos.** Uno de [nuestros cinco restaurantes](page:eat#nlb), un poco al este del centro, tiene un rincón donde juegan mientras terminas de comer.' },
+          { en: '**A meal with a play area.** One of the [restaurants in this guide](page:eat#nlb), just east of the center, has a corner where they play while you finish eating.', es: '**Comer con zona de juegos.** Uno de los [restaurantes de esta guía](page:eat#nlb), un poco al este del centro, tiene un rincón donde juegan mientras terminas de comer.' },
           { en: '**The kites of Cabarete.** Twenty minutes by car. In the afternoon the sky fills with colors, and it costs nothing to look.', es: '**Las cometas de Cabarete.** Veinte minutos en carro. Por la tarde el cielo se llena de colores, y mirar no cuesta nada.' },
         ] },
       ],

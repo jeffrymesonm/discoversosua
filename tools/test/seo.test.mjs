@@ -7,7 +7,7 @@ import { SITE_PAGES, PAGES, LEGAL_PAGES, LANGS, ORIGIN } from '../../src/site.mj
 import { ui } from '../../src/i18n/ui.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
-import { RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { ALL_RESTAURANTS } from '../../src/data/restaurants.mjs';
 
 test('canonical and reciprocal hreflang alternates', () => {
   const tags = seoHeadTags({ pageId: 'eat', lang: 'es' });
@@ -91,9 +91,13 @@ test('the publisher has its logo, large enough for Google (112 px)', () => {
   assert.ok(logo.width >= 112 && logo.height >= 112);
 });
 
+test('the title of the eat page counts every place on it', () => {
+  for (const lang of ['en', 'es']) assert.equal(Number(ui('page.eat.title', lang).match(/\d+/)[0]), ALL_RESTAURANTS.length, lang);
+});
+
 test('restaurants are listed with their cuisine and point at their card', () => {
   const list = restaurantListNode('en');
-  assert.equal(list.itemListElement.length, RESTAURANTS.length);
+  assert.equal(list.itemListElement.length, ALL_RESTAURANTS.length);
   assert.equal(list.itemListElement[0].item['@type'], 'Restaurant');
   assert.equal(list.itemListElement[0].item.url, `${ORIGIN}/eat/#waterfront-playa-alicia`);
   assert.equal(list.itemListElement[0].item.address.addressRegion, 'Puerto Plata');

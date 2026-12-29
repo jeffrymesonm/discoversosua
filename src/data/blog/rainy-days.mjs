@@ -46,7 +46,7 @@ export const post = {
       heading: { en: 'If you prefer to stay', es: 'Si prefieres quedarte' },
       body: [
         { list: [
-          { en: '**A slow breakfast.** On Pedro Clisante street there is an Italian bakery with pastries and coffee, one of [our five places to eat](page:eat).', es: '**Un desayuno sin prisa.** En la calle Pedro Clisante hay una pastelería italiana con dulces y café, uno de [nuestros cinco sitios para comer](page:eat).' },
+          { en: '**A slow breakfast.** On Pedro Clisante street there is an Italian bakery with pastries and coffee, one of the [places to eat](page:eat) in this guide.', es: '**Un desayuno sin prisa.** En la calle Pedro Clisante hay una pastelería italiana con dulces y café, uno de los [sitios para comer](page:eat) de esta guía.' },
           { en: '**A dance class.** The [private classes](page:activities#dance-classes) are in Cabarete, 15 minutes away. You leave knowing the basic step of bachata.', es: '**Una clase de baile.** Las [clases privadas](page:activities#dance-classes) son en Cabarete, a 15 minutos. Es un buen día para aprender el paso básico de la bachata.' },
           { en: '**The gym.** There are several in town, and [here they are](page:services).', es: '**El gimnasio.** En el pueblo hay varios, y [aquí los tienes](page:services).' },
           { en: '**Live music.** Wednesdays, Fridays and Saturdays. See [who plays and where](page:live-music), and ask if the place has a roof.', es: '**Música en vivo.** Miércoles, viernes y sábados. Mira [dónde tocan](page:live-music) y pregunta si el sitio tiene techo.' },

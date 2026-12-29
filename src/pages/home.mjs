@@ -17,7 +17,7 @@ import { img, picture, formatUsd, venueNights, photoNote, faqSection, postCards,
 import { SISTER, relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
-import { RESTAURANTS } from '../data/restaurants.mjs';
+import { RESTAURANTS, OTHER_PLACES } from '../data/restaurants.mjs';
 import { VENUES, DAY_NAMES, musicDays, venueDays } from '../data/music.mjs';
 import { ACTIVITIES } from '../data/activities.mjs';
 import { EXCURSIONS } from '../data/excursions.mjs';
@@ -87,7 +87,9 @@ function whereInShort(venues, lang) {
  */
 function guideCards(lang) {
   return [
-    ...RESTAURANTS.map((r) => ({ category: 'eat', href: to(lang, 'eat', r.id), title: r.name, meta: ui('eat.listTitle', lang), mark: t(r.cuisine, lang) })),
+    ...[{ id: 'list', places: RESTAURANTS }, ...OTHER_PLACES].flatMap(({ id, places }) => places.map((r) => ({
+      category: 'eat', href: to(lang, 'eat', r.id), title: r.name, meta: ui(`eat.${id}Title`, lang), mark: t(r.cuisine, lang),
+    }))),
     ...VENUES.map((v) => ({ category: 'live-music', href: to(lang, 'live-music', v.id), title: v.name, meta: venueNights(v.id, lang), mark: venueMark(v.id, lang) })),
     ...ACTIVITIES.filter((a) => a.photo && !a.trip && !a.closed).map((a) => ({
       category: 'activities', href: to(lang, 'activities', a.id), title: t(a.name, lang),

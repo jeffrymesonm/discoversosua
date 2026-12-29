@@ -16,7 +16,7 @@ import { pageName } from '../../src/i18n/page-name.mjs';
 import { t } from '../../src/text.mjs';
 import { media, shareImage } from '../../src/data/media.mjs';
 import { SOSUA } from '../../src/data/place.mjs';
-import { RESTAURANTS } from '../../src/data/restaurants.mjs';
+import { ALL_RESTAURANTS } from '../../src/data/restaurants.mjs';
 import { VENUES } from '../../src/data/music.mjs';
 import { SERVICES } from '../../src/data/services.mjs';
 import { mapUrl } from '../../src/maps.mjs';
@@ -136,7 +136,7 @@ export function webPageNode({ pageId, lang, title, description, image }) {
 }
 
 /**
- * The top 5 restaurants, each pointing at its card on the page.
+ * The places to eat, the top 5 first, each pointing at its card on the page.
  * @param {string} lang - Language code.
  * @returns {object} ItemList of Restaurant.
  */
@@ -144,7 +144,7 @@ export function restaurantListNode(lang) {
   const url = pageUrl('eat', lang);
   return {
     '@type': 'ItemList', name: ui('page.eat.h1', lang),
-    itemListElement: RESTAURANTS.map((r, i) => ({
+    itemListElement: ALL_RESTAURANTS.map((r, i) => ({
       '@type': 'ListItem', position: i + 1,
       item: { '@type': 'Restaurant', '@id': `${url}#${r.id}`, url: `${url}#${r.id}`, name: r.name, servesCuisine: t(r.cuisine, lang), description: t(r.why, lang), address, hasMap: mapUrl(r.map.query) },
     })),

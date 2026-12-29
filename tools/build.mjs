@@ -50,7 +50,7 @@ import * as about from '../src/pages/about.mjs';
 import * as privacy from '../src/pages/privacy.mjs';
 import { EXCURSIONS } from '../src/data/excursions.mjs';
 import { VENUES, DAY_NAMES, musicDays } from '../src/data/music.mjs';
-import { RANKING, RESTAURANTS } from '../src/data/restaurants.mjs';
+import { RANKING, RESTAURANTS, OTHER_PLACES, ALL_RESTAURANTS } from '../src/data/restaurants.mjs';
 import { ACTIVITIES } from '../src/data/activities.mjs';
 import { TRANSPORT } from '../src/data/transport.mjs';
 import { LINES } from '../src/data/routes.mjs';
@@ -110,7 +110,7 @@ function withBanner(text) {
  */
 function validate() {
   const problems = [
-    ...checkEntries('excursions', EXCURSIONS), ...checkEntries('venues', VENUES), ...checkEntries('restaurants', RESTAURANTS),
+    ...checkEntries('excursions', EXCURSIONS), ...checkEntries('venues', VENUES), ...checkEntries('restaurants', ALL_RESTAURANTS),
     ...checkEntries('activities', ACTIVITIES), ...checkEntries('transport', TRANSPORT), ...checkEntries('routes', LINES), ...checkEntries('buses', [BUSES]),
     ...checkEntries('services', SERVICES), ...checkEntries('tips', TIPS), ...(USEFUL_SITES.length ? checkEntries('useful-sites', USEFUL_SITES) : []),
     ...checkEntries('place', [SOSUA]), ...checkEntries('faq', FAQS), ...checkEntries('blog', POSTS), ...checkEntries('about', [ABOUT]), ...checkEntries('privacy', [PRIVACY]),
@@ -153,6 +153,7 @@ function llmsTxt() {
   const booking = `Booking is open for the five excursions, each on the site linked next to it: ${absoluteUrl(pagePath('excursions', lang))}`;
   const page = (id) => absoluteUrl(pagePath(id, lang));
   const glance = (a) => (a.glance ? ` Where: ${t(a.glance.where, lang)}. When: ${t(a.glance.when, lang)}. Cost: ${costOf(a, lang)}.` : '');
+  const placeToEat = (r) => `- ${r.name} (${t(r.cuisine, lang)}): ${t(r.why, lang)}`;
   const faqLines = (id) => faqsOf(id).flatMap((f) => [`### ${t(f.question, lang)}`, '', t(f.answer, lang), '']);
   const lines = [
     `# ${BRAND}`, '',
@@ -164,7 +165,8 @@ function llmsTxt() {
     '## Pages', '',
     ...PAGES.map((p) => `- [${ui(`nav.${p.id}`, lang)}](${page(p.id)}): ${ui(`page.${p.id}.description`, lang)}`), '',
     '## Where to eat (top 5)', '', `Page: ${page('eat')}`, '',
-    ...RESTAURANTS.map((r) => `- ${r.name} (${t(r.cuisine, lang)}): ${t(r.why, lang)}`), '', `${t(RANKING.label, lang)}.`, '',
+    ...RESTAURANTS.map(placeToEat), '', `${t(RANKING.label, lang)}.`, '',
+    ...OTHER_PLACES.flatMap(({ id, places }) => [`### ${ui(`eat.${id}Title`, lang)}`, '', ...places.map(placeToEat), '']),
     '## Live music', '', `Page: ${page('live-music')}`, '',
     ...musicDays().map(({ day, venues }) => `- ${DAY_NAMES[lang][day]}: ${venues.map((v) => v.name).join(', ')}`), '',
     ...VENUES.map((v) => `- ${v.name}: ${t(v.description, lang)}`), '', ui('music.note', lang), '',
