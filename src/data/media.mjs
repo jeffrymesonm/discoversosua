@@ -2,6 +2,9 @@
  * media.mjs — Every photo of the site: what it shows (its alt text, in both languages) and its credit.
  *
  * Owner: photos from the operator's own sites (tours, boats, whales, Playa Sosúa from the air, snorkeling).
+ * Rancho El Contento: photos from the ranch's own site, shown to send people to it (the user's decision,
+ * 2026-12-30). They belong to the ranch and have no free license, so the pages name it under them. If it
+ * asks to take them down, put drawings in their place (src/data/photos-needed.mjs).
  * The rest come from Wikimedia Commons, Flickr and the WordPress photo directory, December 2026, and were taken
  * in the place they are shown for (`taken`); what has no such photo yet shows a drawing
  * (src/data/photos-needed.mjs). CC0 and public domain photos need no credit. Creative Commons photos
@@ -19,6 +22,9 @@ const HOME_PHOTO = 'assets/img/hero-poster.webp';
 const owner = { license: 'Owner' };
 const cc0 = (url, author = null) => ({ license: 'CC0', url, author });
 const pd = (url, author = null) => ({ license: 'Public domain', url, author });
+const RANCH = { en: 'Rancho El Contento', es: 'Rancho El Contento' };
+/** A photo of the ranch, by its file name on the ranch's site. */
+const ranch = (file) => ({ license: 'Rancho El Contento', author: 'Rancho El Contento', url: `https://www.ranchoelcontento.com/wp-content/uploads/2020/10/${file}`, taken: 'Rancho El Contento' });
 /** A Creative Commons license that asks for the credit, e.g. cc('BY-SA', '3.0', url, author). */
 const cc = (kind, version, url, author) => ({ license: `CC ${kind} ${version}`, licenseUrl: `https://creativecommons.org/licenses/${kind.toLowerCase()}/${version}/`, url, author });
 
@@ -108,9 +114,11 @@ export const MEDIA = [
   { file: 'assets/img/blog/snorkeling-diving.webp', credit: SRC.coral, shows: { en: 'Golden branching coral and a blue sea fan on a reef in Sosúa', es: 'Coral dorado en ramas y un abanico de mar azul en un arrecife de Sosúa' } },
   { file: 'assets/img/blog/samana.webp', credit: SRC.lasTerrenas, place: { en: 'Las Terrenas, Samaná', es: 'Las Terrenas, Samaná' }, shows: { en: 'A beach in Las Terrenas, with palm trees leaning over the sand', es: 'Una playa de Las Terrenas, con palmeras inclinadas sobre la arena' } },
   { file: 'assets/img/blog/public-transport.webp', credit: SRC.fruitTruck, shows: { en: 'A pickup loaded with fruit next to the road sign to Los Charamicos, Playa Sosúa, El Batey and Cabarete', es: 'Una camioneta cargada de frutas junto al letrero de la carretera a Los Charamicos, Playa Sosúa, El Batey y Cabarete' } },
+  { file: 'assets/img/blog/horse-ranch.webp', credit: ranch('b9d58d61-e695-4dbb-a214-6ee9a4434460.jpg'), place: RANCH, shows: { en: 'A rider on a brown horse standing in a calm river, with a dog beside them in the water', es: 'Una persona sobre un caballo marrón, parado en un río tranquilo, con un perro al lado en el agua' } },
 
   // Activities
   { file: 'assets/img/activities/neighborhood-tour.webp', credit: SRC.charamicos, shows: SHOWS.charamicos, place: { en: 'Los Charamicos, Sosúa', es: 'Los Charamicos, Sosúa' } },
+  { file: 'assets/img/activities/horse-ranch.webp', credit: ranch('3d4cc553-61dd-4cc4-ba45-8f9415503e4d.jpg'), place: RANCH, shows: { en: 'A rider seen from behind on a brown horse, crossing a clear, shallow river', es: 'Una persona de espaldas sobre un caballo marrón cruza un río claro y poco profundo' } },
   { file: 'assets/img/activities/whale-watching.webp', credit: owner, shows: { en: 'A humpback whale leaping out of the sea', es: 'Una ballena jorobada saltando fuera del mar' } },
   { file: 'assets/img/activities/playa-sosua.webp', credit: owner, shows: SHOWS.aerial },
   { file: 'assets/img/activities/playa-alicia.webp', credit: SRC.playaAlicia, shows: { en: 'Playa Alicia with blue umbrellas on the sand and mountains across the bay', es: 'Playa Alicia con sombrillas azules en la arena y montañas al otro lado de la bahía' } },

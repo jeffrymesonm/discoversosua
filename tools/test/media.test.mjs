@@ -32,11 +32,13 @@ test('every entry says what it shows in both languages', () => {
   for (const m of MEDIA) assert.ok(m.shows.en.trim() && m.shows.es.trim(), m.file);
 });
 
-test('credits: owner photos, or free licenses with a source page', () => {
+test('credits: owner photos, those of the ranch, or free licenses with a source page', () => {
   for (const m of MEDIA) {
     const { license, licenseUrl, url, author } = m.credit;
     // Only licenses that allow ads on the page and cropping: no NC and no ND.
-    assert.match(license, /^(Owner|CC0|Public domain|CC BY(-SA)? \d\.\d)$/, m.file);
+    assert.match(license, /^(Owner|Rancho El Contento|CC0|Public domain|CC BY(-SA)? \d\.\d)$/, m.file);
+    // The ranch's photos have no free license: only where the guide sends people to it, and with its name.
+    if (license === 'Rancho El Contento') assert.ok(/\/horse-ranch\.webp$/.test(m.file) && m.place.es === license, m.file);
     if (license !== 'Owner') assert.match(url, /^https:\/\//, m.file);
     // A license that asks for the credit has everything the note under the photo prints.
     assert.equal(Boolean(licenseUrl), license.startsWith('CC BY'), m.file);
@@ -68,6 +70,7 @@ test('a photo that is not the owner’s was taken in the place it is shown for',
     const elsewhere = {
       'blog/samana': 'Samaná', sister: 'Cabarete', 'activities/laguna-dudu-playa-grande': 'Cabrera',
       'activities/rio-san-juan': 'Río San Juan', 'activities/dominican-cooking': 'Punta Cana',
+      'activities/horse-ranch': 'Rancho El Contento', 'blog/horse-ranch': 'Rancho El Contento',
     };
     assert.equal(m.credit.taken, elsewhere[m.file.replace(/^assets\/img\/|\.webp$/g, '')] ?? 'Sosúa', m.file);
   }

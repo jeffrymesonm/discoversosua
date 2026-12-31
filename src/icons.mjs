@@ -12,8 +12,6 @@ export const ICONS = {
   cheese: '<path class="art__wash" d="M13 54H90V80H13Z"/><path d="M8 50L64 22C78 26 86 37 87 50Z"/><path d="M8 50V77H87V50"/><circle cx="27" cy="63" r="5"/><circle cx="62" cy="67" r="6"/><circle cx="45" cy="60" r="3"/><path d="M57 40a6 4 0 1 0 12 0a6 4 0 1 0 -12 0"/><path d="M78 77a6 6 0 0 1 9-7"/>',
   /** A diving mask and a snorkel. */
   mask: '<path class="art__wash" d="M12 45C12 35 18 32 26 32H60C68 32 73 36 73 46C73 60 66 68 57 68C49 68 49 59 43 59C37 59 36 68 28 68C18 68 12 60 12 45Z"/><path d="M8 42C8 32 14 28 22 28H58C66 28 71 33 71 43C71 57 64 65 55 65C47 65 46 56 40 56C34 56 33 65 25 65C15 65 8 57 8 42Z"/><path d="M18 40q3-5 9-5"/><path d="M85 8V56C85 74 74 82 56 79"/><path d="M71 40H85M85 8h-7"/><circle cx="22" cy="80" r="3"/><circle cx="33" cy="88" r="2.4"/><circle cx="14" cy="90" r="2"/>',
-  /** A horseshoe with its nails. */
-  horseshoe: '<path class="art__wash" d="M27 88H41C31 66 30 34 51 34S71 66 61 88H75C89 62 88 16 51 16S13 62 27 88Z"/><path d="M23 84H37C27 62 26 30 47 30S67 62 57 84H71C85 58 84 12 47 12S9 58 23 84Z"/><path d="M20 62l5-2M19 48l6 0M23 34l5 3M33 24l3 5M61 24l-3 5M71 34l-5 3M75 48l-6 0M74 62l-5-2"/>',
 };
 
 /**

@@ -295,8 +295,15 @@ test('a photo with a place says where it was taken', () => {
   assert.match(activityCard('neighborhood-tour', 'es'), /Foto: Los Charamicos, Sosúa</);
 });
 
+test('the ranch shows its own photos, with its name under them, on the card and in the article', () => {
+  for (const [lang, note] of [['en', 'Photo'], ['es', 'Foto']]) {
+    assert.match(activityCard('horse-ranch', lang), new RegExp(`<img\\b[^>]*activities/horse-ranch\\.webp[\\s\\S]*${note}: Rancho El Contento<`), lang);
+    assert.match(page('blog/horse-ranch', lang), new RegExp(`<img\\b[^>]*blog/horse-ranch\\.webp[\\s\\S]*?<figcaption class="photo-note">${note}: Rancho El Contento<`), lang);
+  }
+});
+
 test('a card without a photo of its place shows an icon', () => {
-  for (const id of ['scuba-diving', 'dance-classes', 'horse-ranch', 'laguna-sov']) {
+  for (const id of ['scuba-diving', 'dance-classes', 'laguna-sov']) {
     assert.match(activityCard(id, 'en'), /class="art"[\s\S]*?<svg/, id);
     assert.doesNotMatch(activityCard(id, 'en'), /<img\b|photo-note/, id);
   }
