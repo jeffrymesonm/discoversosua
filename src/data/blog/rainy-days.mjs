@@ -69,8 +69,8 @@ export const post = {
       heading: { en: 'The months with the most rain', es: 'Los meses de más lluvia' },
       body: [
         { p: {
-          en: 'On the north coast it [rains most in November and December and least from June to September](page:tips#season). If you come at the end of the year, don’t leave the most important trip for the last day: with one day of margin you can change it.',
-          es: 'En la costa norte [llueve más en noviembre y diciembre, y menos de junio a septiembre](page:tips#season). Si vienes a fin de año, no dejes la excursión más importante para el último día: con un día de margen la puedes cambiar.',
+          en: 'On the north coast it [rains most in November and December and least from June to September](page:tips#season). If you come at the end of the year, don’t leave [the excursion](page:excursions) you want most for the last day: with one day of margin you can change it.',
+          es: 'En la costa norte [llueve más en noviembre y diciembre, y menos de junio a septiembre](page:tips#season). Si vienes a fin de año, no dejes [la excursión](page:excursions) que más te interesa para el último día: con un día de margen la puedes cambiar.',
         } },
       ],
     },

@@ -34,6 +34,10 @@ export const post = {
           en: '**Playa Alicia.** Follow the rocks at the edge of the beach. It is quieter, but there are few services: bring water and something for shade.',
           es: '**Playa Alicia.** Sigue las rocas del borde de la playa. Es más tranquila, pero tiene pocos servicios: lleva agua y algo para la sombra.',
         } },
+        { p: {
+          en: 'If you would rather go out by boat, the [private catamaran](page:excursions#catamaran) leaves from Playa Sosúa and includes snorkeling. It suits a group, because you rent the whole boat.',
+          es: 'Si prefieres salir en barco, el [catamarán privado](page:excursions#catamaran) sale de Playa Sosúa e incluye el snorkel. Conviene a un grupo, porque se alquila el barco entero.',
+        } },
       ],
     },
     {

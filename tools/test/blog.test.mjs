@@ -213,3 +213,14 @@ test('IndexNow: the key is published and every page is in the notice', () => {
   assert.equal(notice.keyLocation, `${ORIGIN}/${INDEXNOW_KEY}.txt`);
   assert.equal(notice.urlList.length, SITE_PAGES.length * LANGS.length);
 });
+
+test('the articles about trips lead to the excursions from their text, in both languages', () => {
+  for (const id of ['beaches', 'rainy-days', 'transport', 'reefs', 'damajagua', 'horse-ranch', 'three-days', 'with-kids']) {
+    const { sections } = POSTS.find((post) => post.id === id);
+    for (const lang of ['en', 'es']) {
+      const texts = [];
+      JSON.stringify(sections, (key, value) => { if (key === lang) texts.push(value); return value; });
+      assert.match(texts.join(' '), /\]\(page:excursions/, `${id}: ${lang}`);
+    }
+  }
+});

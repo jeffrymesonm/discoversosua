@@ -32,6 +32,10 @@ export const post = {
             ['Caribe Tours', { en: 'A large bus with a ticket and a seat', es: 'Un autobús grande, con boleto y asiento' }, { en: 'Santiago and Santo Domingo', es: 'Santiago y Santo Domingo' }],
           ],
         } },
+        { p: {
+          en: 'If you would rather not depend on them for a day trip, four of our [excursions](page:excursions) include the pickup at your hotel and the way back.',
+          es: 'Si para un paseo de un día prefieres no depender de ellos, cuatro de nuestras [excursiones](page:excursions) incluyen la recogida en tu hotel y el regreso.',
+        } },
       ],
     },
     {
