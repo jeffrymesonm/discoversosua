@@ -36,8 +36,8 @@ test('the footer of every page leads to it, and the menu does not', () => {
   }
 });
 
-test('it says that the guide is a partner of every company that takes the bookings of its excursions', () => {
-  const companies = [...new Set(EXCURSIONS.map((e) => e.booking.site))];
+test('it says that the guide is a partner of the company that books the catamaran and of SG Caribbean', () => {
+  const companies = ['SG Caribbean', ...new Set(EXCURSIONS.filter((e) => e.booking).map((e) => e.booking.site))];
   assert.equal(companies.length, 2);
   for (const lang of LANGS) {
     const partners = mainOf(lang).match(/<section id="partners"[\s\S]*?<\/section>/)[0];

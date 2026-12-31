@@ -27,7 +27,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES, SITE_PAGES, LANGS, BRAND, EMAIL, ORIGIN, INDEXNOW_KEY, ADSENSE_CLIENT, SISTER, pageFile, pagePath } from '../src/site.mjs';
+import { PAGES, SITE_PAGES, LANGS, BRAND, BOOKING_WHATSAPP, EMAIL, ORIGIN, INDEXNOW_KEY, ADSENSE_CLIENT, SISTER, pageFile, pagePath } from '../src/site.mjs';
 import { UI, ui } from '../src/i18n/ui.mjs';
 import { t } from '../src/text.mjs';
 import { renderDocument } from '../src/layout.mjs';
@@ -150,7 +150,7 @@ export function adsTxt() {
  * when its facts were checked, the questions visitors ask and the Spanish pages. */
 function llmsTxt() {
   const lang = 'en';
-  const booking = `Booking is open for the five excursions, each on the site linked next to it: ${absoluteUrl(pagePath('excursions', lang))}`;
+  const booking = `Booking is open for the five excursions, each in the way written next to it: ${absoluteUrl(pagePath('excursions', lang))}`;
   const page = (id) => absoluteUrl(pagePath(id, lang));
   const glance = (a) => (a.glance ? ` Where: ${t(a.glance.where, lang)}. When: ${t(a.glance.when, lang)}. Cost: ${costOf(a, lang)}.` : '');
   const placeToEat = (r) => `- ${r.name} (${t(r.cuisine, lang)}): ${t(r.why, lang)}`;
@@ -176,7 +176,7 @@ function llmsTxt() {
       const prices = e.boats
         ? e.boats.map((b) => `${t(b.name, lang)} ${formatUsd(b.usd)} for the whole boat, ${b.included} people included, +${formatUsd(b.extraUsd)} each extra person`).join('; ')
         : `${byGroup('usd')}${e.option ? `. ${t(e.option.with, lang)}: ${byGroup('optionUsd')}` : ''}`;
-      return `- ${t(e.name, lang)}: ${t(e.summary, lang)} ${e.facts.map((f) => t(f, lang)).join('. ')}. ${t(e.priceUnit, lang)}: ${prices}. ${ui('booking.on', lang).replace('{site}', e.booking.site)}: ${t(e.booking.url, lang)}`;
+      return `- ${t(e.name, lang)}: ${t(e.summary, lang)} ${e.facts.map((f) => t(f, lang)).join('. ')}. ${t(e.priceUnit, lang)}: ${prices}. ${e.booking ? `${ui('booking.on', lang).replace('{site}', e.booking.site)}: ${t(e.booking.url, lang)}` : `Book it with the form at ${page('excursions')}#book, on WhatsApp (${BOOKING_WHATSAPP.number}) or by email (${EMAIL}).`}`;
     }), '',
     '## Activities', '', `Page: ${page('activities')}`, '',
     ...ACTIVITIES.map((a) => `- ${t(a.name, lang)}${a.bookable && !a.booking ? ' (bookable soon)' : ''}: ${t(a.body, lang)}${glance(a)}${a.booking ? ` ${ui('booking.on', lang).replace('{site}', a.booking.site)}: ${t(a.booking.url, lang)}` : ''}`), '',

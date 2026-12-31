@@ -1362,6 +1362,32 @@ html:not(.js) .menu-toggle {
   resize: vertical;
 }
 
+/* A <select> with the arrow of the site. */
+.select {
+  position: relative;
+  display: block;
+}
+
+.select select {
+  padding-right: 3rem;
+  -webkit-appearance: none;
+  appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.select svg {
+  position: absolute;
+  top: 50%;
+  right: 1.1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  rotate: 90deg;
+  translate: 0 -50%;
+  color: var(--color-accent);
+  pointer-events: none;
+}
+
 /* Out of sight for people; robots fill it in and give themselves away. */
 .contact__trap {
   position: absolute;
@@ -2018,7 +2044,38 @@ button.footer-link {
 }
 
 .trip__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   padding-top: 0.25rem;
+}
+
+.trip__email,
+.booking__direct {
+  color: var(--color-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.trip__email a,
+.booking__direct a {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* A little smaller on 320px phones, so the address stays on one line. */
+.trip__email a {
+  font-size: min(1rem, 4vw);
+}
+
+/* The booking form: the buttons of the cards lead to it, and it stops below the fixed bar. */
+.booking {
+  scroll-margin-top: 3rem;
+}
+
+.booking__direct {
+  text-align: center;
 }
 
 /* A long label takes two lines on a narrow phone instead of leaving the card. */

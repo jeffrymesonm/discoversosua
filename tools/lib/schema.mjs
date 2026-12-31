@@ -214,7 +214,7 @@ export function excursionListNode(lang) {
         '@type': 'ListItem', position: i + 1,
         item: {
           '@type': 'TouristTrip', '@id': `${url}#${e.id}`, url: `${url}#${e.id}`, name: t(e.name, lang), description: t(e.summary, lang), image: absoluteUrl(`/${e.photo.src}`),
-          offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...all), highPrice: Math.max(...all), offerCount: all.length, url: t(e.booking.url, lang) },
+          offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...all), highPrice: Math.max(...all), offerCount: all.length, url: e.booking ? t(e.booking.url, lang) : `${url}#book` },
         },
       };
     }),

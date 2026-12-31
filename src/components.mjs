@@ -27,7 +27,7 @@ export function bookingSoon(lang) {
 }
 
 /**
- * What closes an excursion or an activity open for booking: the button to the site that takes its bookings.
+ * What closes an excursion or an activity booked on another site: the button to it.
  * @param {{booking: {site: string, url: {en: string, es: string}}}} item - Excursion or activity.
  * @param {string} lang - Language code.
  * @returns {string} Markup.
@@ -246,45 +246,69 @@ export function faqSection(pageId, lang, titleKey = 'faq.title') {
 }
 
 /**
- * The contact form of the home page (id "contact"; every footer leads to it). It posts to Formspree,
- * and assets/js/contact.js sends it without leaving the page. Formspree gives a meaning to some names:
- * "email" is who the answer goes to, "subject" the subject of the email, "_language" the language of
- * its own pages, and a message with "_gotcha" filled in, which only robots see, is thrown away.
+ * One labelled field of a form.
+ * @param {string} id - Id of the control.
+ * @param {string} label - Its label.
+ * @param {string} control - The control, with that id.
+ * @param {string} [className] - Class to add to the field.
+ * @returns {string} Markup.
+ */
+export function formField(id, label, control, className = '') {
+  return `<div class="contact__field${className && ` ${className}`}">
+            <label class="contact__label" for="${attr(id)}">${esc(label)}</label>
+            ${control}
+          </div>`;
+}
+
+/** The two fields every form asks for: who writes, and where the answer goes. */
+export function whoFields(lang) {
+  return `${formField('contact-name', ui('contact.name', lang), '<input class="contact__input" id="contact-name" name="name" type="text" autocomplete="name" required>')}
+          ${formField('contact-email', ui('contact.email', lang), '<input class="contact__input" id="contact-email" name="email" type="email" autocomplete="email" required>')}`;
+}
+
+/**
+ * A form that writes to the guide, one per page, and the thanks that take its place. It posts to
+ * Formspree, and assets/js/contact.js sends it without leaving the page. Formspree gives a meaning to
+ * some names: "email" is who the answer goes to, "subject" the subject of the email, "_language" the
+ * language of its own pages, and a message with "_gotcha" filled in, which only robots see, is thrown away.
+ * @param {{pageId: string, lang: string, subject: string, fields: string, send: string, done: string}} options -
+ *   pageId: the page it is on; subject: in Spanish, for the user; fields: their markup; send: the
+ *   label of the button; done: the thanks.
+ * @returns {string} Markup.
+ */
+export function messageForm({ pageId, lang, subject, fields, send, done }) {
+  const text = (key) => esc(ui(`contact.${key}`, lang));
+  const says = ['sending', 'invalid', 'busy', 'failed'].map((key) => `data-${key}="${attr(ui(`contact.${key}`, lang).replace('{email}', EMAIL))}"`).join(' ');
+  return `<form class="contact card" action="${attr(CONTACT_FORM)}" method="post" ${says} data-contact-form data-reveal>
+          <input type="hidden" name="subject" value="${attr(`${subject} desde ${BRAND} (${lang.toUpperCase()})`)}">
+          <input type="hidden" name="_language" value="${attr(lang)}">
+          <div class="contact__trap" aria-hidden="true"><label for="contact-trap">${text('trap')}</label><input id="contact-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          ${fields}
+          <div class="contact__end">
+            <button class="btn btn--primary" type="submit" data-contact-send>${esc(send)}</button>
+            <p class="contact__privacy">${text('privacy')} <a href="${attr(relativeHref(pageId, lang, 'privacy', lang))}#data-we-receive">${esc(ui('nav.privacy', lang))}</a></p>
+          </div>
+          <p class="contact__status" role="status" data-contact-status></p>
+        </form>
+        <p class="contact contact--done card" tabindex="-1" data-contact-done hidden>${esc(done)}</p>`;
+}
+
+/**
+ * The contact form of the home page (id "contact"; every footer leads to it).
  * @param {string} lang - Language code.
  * @returns {string} The section.
  */
 export function contactSection(lang) {
   const text = (key) => esc(ui(`contact.${key}`, lang));
-  const says = ['sending', 'invalid', 'busy', 'failed'].map((key) => `data-${key}="${attr(ui(`contact.${key}`, lang).replace('{email}', EMAIL))}"`).join(' ');
+  const message = formField('contact-message', ui('contact.message', lang),
+    '<textarea class="contact__input contact__input--long" id="contact-message" name="message" rows="6" required></textarea>', 'contact__field--wide');
   return `<section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container section__head">
         <h2 class="section__title display" id="contact-title" data-words>${text('title')}</h2>
         <p class="section__text">${text('text')}</p>
       </div>
       <div class="container">
-        <form class="contact card" action="${attr(CONTACT_FORM)}" method="post" ${says} data-contact-form data-reveal>
-          <input type="hidden" name="subject" value="${attr(`Mensaje desde ${BRAND} (${lang.toUpperCase()})`)}">
-          <input type="hidden" name="_language" value="${attr(lang)}">
-          <div class="contact__trap" aria-hidden="true"><label for="contact-trap">${text('trap')}</label><input id="contact-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
-          <div class="contact__field">
-            <label class="contact__label" for="contact-name">${text('name')}</label>
-            <input class="contact__input" id="contact-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="contact__field">
-            <label class="contact__label" for="contact-email">${text('email')}</label>
-            <input class="contact__input" id="contact-email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="contact__field contact__field--wide">
-            <label class="contact__label" for="contact-message">${text('message')}</label>
-            <textarea class="contact__input contact__input--long" id="contact-message" name="message" rows="6" required></textarea>
-          </div>
-          <div class="contact__end">
-            <button class="btn btn--primary" type="submit" data-contact-send>${text('send')}</button>
-            <p class="contact__privacy">${text('privacy')} <a href="${attr(relativeHref('home', lang, 'privacy', lang))}#data-we-receive">${esc(ui('nav.privacy', lang))}</a></p>
-          </div>
-          <p class="contact__status" role="status" data-contact-status></p>
-        </form>
-        <p class="contact contact--done card" tabindex="-1" data-contact-done hidden>${text('done')}</p>
+        ${messageForm({ pageId: 'home', lang, subject: 'Mensaje', fields: `${whoFields(lang)}\n          ${message}`, send: ui('contact.send', lang), done: ui('contact.done', lang) })}
       </div>
     </section>`;
 }

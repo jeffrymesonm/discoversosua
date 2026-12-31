@@ -29,12 +29,19 @@ export const BRAND = 'Discover Sosúa';
 /** The logo, from the site root: in the bar of every page and in the publisher's structured data. */
 export const LOGO = 'assets/img/logo.webp';
 
-/** Email address of the guide: with the contact form, the only contact the site gives. */
+/** Email address of the guide: its contact, with the forms and the WhatsApp of the excursions. */
 export const EMAIL = 'discovercabaretesosua@gmail.com';
 
 /**
- * Where the contact form of the home page sends the messages: the user's form at Formspree, which
- * forwards them by email. Both guides use the same one; the subject says which guide a message is from.
+ * WhatsApp of the user, who takes the bookings of every excursion but the catamaran (their decision,
+ * 2026-12-31). The only one the site may link to: the build stops at any other.
+ */
+export const BOOKING_WHATSAPP = { number: '+1 809 994 0447', url: 'https://wa.me/18099940447' };
+
+/**
+ * Where the contact form of the home page and the booking form of the excursions send what the visitor
+ * writes: the user's form at Formspree, which forwards it by email. Both guides use the same one; the
+ * subject says which guide a message is from, and whether it is a booking.
  */
 export const CONTACT_FORM = 'https://formspree.io/f/xjyrjqko';
 

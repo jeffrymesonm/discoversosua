@@ -53,17 +53,9 @@ const tripCard = (id, lang) => page('excursions', lang).match(new RegExp(`<artic
 
 test('excursions: all five can be booked, and the lowest price', () => {
   for (const lang of LANGS) assert.doesNotMatch(page('excursions', lang), /btn--soon/);
-  assert.ok(page('excursions', 'en').includes('from US$12'));
-  assert.ok(page('excursions', 'es').includes('desde US$12'));
+  assert.ok(page('excursions', 'en').includes('from US$17'));
+  assert.ok(page('excursions', 'es').includes('desde US$17'));
   assert.ok(page('excursions', 'en').includes('US$1,000'));
-});
-
-test('the other four excursions are booked on their own card of SG Caribbean, in the language of the page', () => {
-  const button = (id, lang) => tripCard(id, lang).match(/<div class="trip__actions">(.*?)<\/div>/)[1];
-  for (const [id, anchor] of [['city-tour', 'tour-city'], ['punta-rusia', 'exc1'], ['damajagua', 'tour-damajagua'], ['horseback', 'tour-horse']]) {
-    assert.equal(button(id, 'en'), `<a class="btn btn--primary" href="https://caribbeansgtransferstours.com/excursions.html#${anchor}" rel="noopener">Book on SG Caribbean</a>`);
-    assert.equal(button(id, 'es'), `<a class="btn btn--primary" href="https://caribbeansgtransferstours.com/es/excursions.html#${anchor}" rel="noopener">Reservar en SG Caribbean</a>`);
-  }
 });
 
 test('Damajagua says the minimum age and the last tour, and has a price with and without the zipline', () => {
@@ -71,7 +63,7 @@ test('Damajagua says the minimum age and the last tour, and has a price with and
     const trip = tripCard('damajagua', lang);
     assert.ok(trip.includes(`<li>${age}</li>`) && trip.includes(`<li>${last}</li>`), lang);
     assert.deepEqual([...trip.matchAll(/<th scope="col">([^<]+)</g)].map((m) => m[1]), head);
-    assert.ok(trip.includes(`<th scope="row">${group}</th><td>US$100</td><td>US$120</td>`), lang);
+    assert.ok(trip.includes(`<th scope="row">${group}</th><td>US$105</td><td>US$125</td>`), lang);
   }
   assert.match(read('llms.txt'), /Damajagua Waterfalls: .*Minimum age: 12\..*With zipline: .*US\$/);
 });
@@ -218,7 +210,7 @@ test('local scripts and styles carry a content version', () => {
 
 test('llms.txt and robots.txt', () => {
   const llms = read('llms.txt');
-  for (const name of ['Punta Rusia', 'Smiley’s Bar', 'Casa Veintiuno', 'Booking is open for the five excursions', 'Book on SG Caribbean: https://caribbeansgtransferstours.com/excursions.html#tour-city', 'Book on Pop Catamaran Tours: https://popcatamarantours.com/catamaran-sosua/']) assert.ok(llms.includes(name), name);
+  for (const name of ['Punta Rusia', 'Smiley’s Bar', 'Casa Veintiuno', 'Booking is open for the five excursions', 'Book on Pop Catamaran Tours: https://popcatamarantours.com/catamaran-sosua/']) assert.ok(llms.includes(name), name);
   for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Is the tap water in Sosúa safe to drink?', '## Health and services', 'Centro Médico Bournigal', 'Chill & Grill: ',
     `Page: ${ORIGIN}/eat/`, `${ORIGIN}/es/tips/`, `Contact: ${EMAIL}`]) assert.ok(llms.includes(part), part);
   const robots = read('robots.txt');

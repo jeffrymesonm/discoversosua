@@ -15,7 +15,7 @@ const credit = ({ credit: { url, author, license, licenseUrl }, shows }) => {
 export const ABOUT = {
   id: 'about',
   /** The day the text last changed, YYYY-MM-DD. */
-  updated: '2026-12-27',
+  updated: '2026-12-31',
   sources: [{ by: 'user', checked: '2026-12-27' }, { by: 'internal', checked: '2026-12-27' }],
   sections: [
     {
@@ -74,8 +74,8 @@ export const ABOUT = {
       heading: { en: 'The companies we work with', es: 'Las empresas con las que trabajamos' },
       body: [{
         p: {
-          en: '**We are partners of [SG Caribbean](https://caribbeansgtransferstours.com/) and [Pop Catamaran Tours](https://popcatamarantours.com/)**, the companies that take the bookings for the [excursions](page:excursions) in this guide. We tell you so that you can decide knowing it. You book on their websites, not here.',
-          es: '**Estamos asociados a [SG Caribbean](https://caribbeansgtransferstours.com/es/) y a [Pop Catamaran Tours](https://popcatamarantours.com/es/)**, las empresas que toman las reservas de las [excursiones](page:excursions) de esta guía. Te lo contamos para que decidas sabiéndolo. Reservas en sus webs, no aquí.',
+          en: '**We are partners of [SG Caribbean](https://caribbeansgtransferstours.com/)**, which offers transfers and tours, **and of [Pop Catamaran Tours](https://popcatamarantours.com/)**. We tell you so that you can decide knowing it. The private catamaran is booked on Pop Catamaran Tours’ website; for the other [excursions](page:excursions) in this guide, you write to us, by form, WhatsApp or email.',
+          es: '**Estamos asociados a [SG Caribbean](https://caribbeansgtransferstours.com/es/)**, que ofrece traslados y tours, **y a [Pop Catamaran Tours](https://popcatamarantours.com/es/)**. Te lo contamos para que decidas sabiéndolo. El catamarán privado se reserva en la web de Pop Catamaran Tours; para las demás [excursiones](page:excursions) de esta guía nos escribes a nosotros, por formulario, WhatsApp o correo.',
         },
       }, {
         p: {

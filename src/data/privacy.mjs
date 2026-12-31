@@ -3,7 +3,7 @@
  *
  * It says what the site does today, plus the advertising statements Google requires of a site with
  * AdSense. Change it, and `updated`, before the site starts doing something else with data: another
- * field in the contact form, more statistics than assets/js/analytics.js, another ad network, something
+ * field in one of the forms, more statistics than assets/js/analytics.js, another ad network, something
  * new kept in the browser (a test looks for the last one).
  */
 import { ANALYTICS_ID, BRAND, EMAIL, SISTER } from '../site.mjs';
@@ -21,9 +21,9 @@ const STATISTICS_COOKIES = ['_ga', ANALYTICS_ID.replace('G-', '_ga_')];
 export const PRIVACY = {
   id: 'privacy',
   /** The day the text last changed, YYYY-MM-DD. */
-  updated: '2026-12-27',
+  updated: '2026-12-31',
   sources: [
-    { by: 'internal', checked: '2026-12-27' },
+    { by: 'internal', checked: '2026-12-31' },
     { url: 'https://formspree.io/legal/privacy-policy/', checked: '2026-12-27' },
     { url: 'https://support.google.com/adsense/answer/1348695', checked: '2026-12-23' },
     { url: 'https://support.google.com/analytics/answer/11397207', checked: '2026-12-23' },
@@ -36,14 +36,14 @@ export const PRIVACY = {
       heading: { en: 'In short', es: 'En corto' },
       body: [{
         list: [
-          { en: 'You do not need an account. Only the contact form asks for your name and email, so that we can answer you.',
-            es: 'No necesitas una cuenta. Solo el formulario de contacto te pide tu nombre y tu correo, para poder responderte.' },
+          { en: 'You do not need an account. Only the contact form and the one to book an excursion ask for your name and email, so that we can answer you.',
+            es: 'No necesitas una cuenta. Solo el formulario de contacto y el de reservar una excursión te piden tu nombre y tu correo, para poder responderte.' },
           { en: 'We count visits with Google Analytics, which uses cookies, only if you accept it.',
             es: 'Contamos las visitas con Google Analytics, que usa cookies, solo si lo aceptas.' },
           { en: 'The guide may show Google ads, which use cookies. You can turn off personalized ads.',
             es: 'La guía puede mostrar anuncios de Google, que usan cookies. Puedes desactivar los anuncios personalizados.' },
-          { en: 'The buttons for maps and bookings open other websites, each with its own privacy rules.',
-            es: 'Los botones de mapas y reservas abren otras webs, cada una con sus propias reglas de privacidad.' },
+          { en: 'The buttons for maps, WhatsApp and some bookings open other websites, each with its own privacy rules.',
+            es: 'Los botones de mapas, de WhatsApp y de algunas reservas abren otras webs, cada una con sus propias reglas de privacidad.' },
         ],
       }],
     },
@@ -62,16 +62,16 @@ export const PRIVACY = {
       heading: { en: 'The data we receive', es: 'Los datos que nos llegan' },
       body: [
         { p: {
-          en: 'The guide has no accounts or comments, so reading it does not tell us who you are. Apart from the [visit statistics](page:privacy#visit-statistics), we only receive data from you if you write to us, by email or with the [contact form](page:home#contact): your email address, your name if you give it, and what you tell us. We use it only to help you with what you ask, and we do not sell it.',
-          es: 'La guía no tiene cuentas ni comentarios, así que leerla no nos dice quién eres. Aparte de las [estadísticas de visitas](page:privacy#visit-statistics), solo nos llegan datos tuyos si nos escribes, por correo o con el [formulario de contacto](page:home#contact): tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. Los usamos solo para ayudarte con lo que pides, y no los vendemos.',
+          en: 'The guide has no accounts or comments, so reading it does not tell us who you are. Apart from the [visit statistics](page:privacy#visit-statistics), we only receive data from you if you write to us, by email, by WhatsApp, with the [contact form](page:home#contact) or with the one to [book an excursion](page:excursions#book): your email address, your name if you give it, and what you tell us. If you ask for an excursion, that includes which one, the day and how many people; if you write by WhatsApp, your phone number. We use it only to help you with what you ask, and we do not sell it.',
+          es: 'La guía no tiene cuentas ni comentarios, así que leerla no nos dice quién eres. Aparte de las [estadísticas de visitas](page:privacy#visit-statistics), solo nos llegan datos tuyos si nos escribes, por correo, por WhatsApp, con el [formulario de contacto](page:home#contact) o con el de [reservar una excursión](page:excursions#book): tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. Si pides una excursión, eso incluye cuál, el día y cuántas personas; si escribes por WhatsApp, tu número de teléfono. Los usamos solo para ayudarte con lo que pides, y no los vendemos.',
         } },
         { p: {
-          en: 'The contact form works with Formspree, a service from another company that receives what you write, forwards it to our mailbox and keeps a copy under [its privacy policy](https://formspree.io/legal/privacy-policy/). Your browser sends nothing to Formspree until you press the button.',
-          es: 'El formulario de contacto funciona con Formspree, un servicio de otra empresa que recibe lo que escribes, lo reenvía a nuestro correo y guarda una copia según [su política de privacidad](https://formspree.io/legal/privacy-policy/) (en inglés). Tu navegador no envía nada a Formspree hasta que pulsas el botón.',
+          en: 'Both forms work with Formspree, a service from another company that receives what you write, forwards it to our mailbox and keeps a copy under [its privacy policy](https://formspree.io/legal/privacy-policy/). Your browser sends nothing to Formspree until you press the button.',
+          es: 'Los dos formularios funcionan con Formspree, un servicio de otra empresa que recibe lo que escribes, lo reenvía a nuestro correo y guarda una copia según [su política de privacidad](https://formspree.io/legal/privacy-policy/) (en inglés). Tu navegador no envía nada a Formspree hasta que pulsas el botón.',
         } },
         { p: {
-          en: 'Our mailbox is a Gmail account, so Google stores those emails under [its own privacy policy](https://policies.google.com/privacy).',
-          es: 'Nuestro correo es una cuenta de Gmail, así que Google guarda esos mensajes según [su propia política de privacidad](https://policies.google.com/privacy).',
+          en: 'Our mailbox is a Gmail account, so Google stores those emails under [its own privacy policy](https://policies.google.com/privacy). WhatsApp messages go through WhatsApp, which has [its own too](https://www.whatsapp.com/legal/privacy-policy).',
+          es: 'Nuestro correo es una cuenta de Gmail, así que Google guarda esos mensajes según [su propia política de privacidad](https://policies.google.com/privacy). Los de WhatsApp pasan por WhatsApp, que tiene [la suya](https://www.whatsapp.com/legal/privacy-policy).',
         } },
       ],
     },
@@ -102,8 +102,8 @@ export const PRIVACY = {
         { list: [
           { en: `Your browser keeps two cookies, **${STATISTICS_COOKIES[0]}** and **${STATISTICS_COOKIES[1]}**, for up to two years. They hold a random number that tells one browser from another, not your name.`,
             es: `Tu navegador guarda dos cookies, **${STATISTICS_COOKIES[0]}** y **${STATISTICS_COOKIES[1]}**, hasta dos años. Llevan un número al azar que distingue un navegador de otro, no tu nombre.` },
-          { en: 'Google receives the pages you open, how far you read, the links you follow to other websites, whether you use the contact form (not what you write in it), the website you came from, your approximate location (such as the city) and the kind of device and browser you use.',
-            es: 'Google recibe las páginas que abres, hasta dónde lees, los enlaces a otras webs que sigues, si usas el formulario de contacto (no lo que escribes en él), la web de la que vienes, tu ubicación aproximada (como la ciudad) y el tipo de dispositivo y de navegador que usas.' },
+          { en: 'Google receives the pages you open, how far you read, the links you follow to other websites, whether you use the forms (not what you write in them), the website you came from, your approximate location (such as the city) and the kind of device and browser you use.',
+            es: 'Google recibe las páginas que abres, hasta dónde lees, los enlaces a otras webs que sigues, si usas los formularios (no lo que escribes en ellos), la web de la que vienes, tu ubicación aproximada (como la ciudad) y el tipo de dispositivo y de navegador que usas.' },
           { en: 'We see those data as totals and use them only to improve the guide. We have turned off their use for ads.',
             es: 'Nosotros vemos esos datos como totales y los usamos solo para mejorar la guía. Hemos desactivado su uso para anuncios.' },
           { en: 'Google says that Google Analytics [does not store the IP addresses](https://support.google.com/analytics/answer/12017362) of visitors from the European Union, the United Kingdom or Switzerland.',
@@ -144,8 +144,8 @@ export const PRIVACY = {
       heading: { en: 'Links to other websites', es: 'Enlaces a otras webs' },
       body: [{
         p: {
-          en: 'The map buttons open Google Maps, and the booking buttons open the website named on the button, which takes the reservation. Those websites receive nothing from you until you open the link. From then on their own privacy policies apply, also to the data you give them to book or to pay.',
-          es: 'Los botones de mapa abren Google Maps, y los de reserva abren la web que nombra el botón, que es la que toma la reserva. Esas webs no reciben nada tuyo hasta que abres el enlace. Desde ese momento se aplican sus propias políticas de privacidad, también a los datos que les des para reservar o pagar.',
+          en: 'The map buttons open Google Maps, the WhatsApp buttons open WhatsApp, and the buttons to book on another website open the one they name, which takes the reservation. Those websites receive nothing from you until you open the link. From then on their own privacy policies apply, also to the data you give them to book or to pay.',
+          es: 'Los botones de mapa abren Google Maps, los de WhatsApp abren WhatsApp, y los de reservar en otra web abren la que nombra el botón, que es la que toma la reserva. Esas webs no reciben nada tuyo hasta que abres el enlace. Desde ese momento se aplican sus propias políticas de privacidad, también a los datos que les des para reservar o pagar.',
         },
       }],
     },

@@ -35,13 +35,13 @@ test('excursions: the five the user picked, with valid data', () => {
   assert.deepEqual(EXCURSIONS.map((e) => e.id), ['city-tour', 'punta-rusia', 'damajagua', 'horseback', 'catamaran']);
 });
 
-test('excursion prices match the source', () => {
+test('excursion prices: US$5 per person over SG Caribbean, boats at the price of the source', () => {
   const usd = (id) => EXCURSIONS.find((e) => e.id === id).prices.map((p) => p.usd);
-  assert.deepEqual(usd('city-tour'), [30, 20, 15, 12]);
-  assert.deepEqual(usd('punta-rusia'), [123.95, 100, 85]);
-  assert.deepEqual(usd('horseback'), [85, 70, 65, 60]);
-  assert.deepEqual(usd('damajagua'), [100, 75, 65, 50]);
-  assert.deepEqual(EXCURSIONS.find((e) => e.id === 'damajagua').prices.map((p) => p.optionUsd), [120, 100, 80, 70]);
+  assert.deepEqual(usd('city-tour'), [35, 25, 20, 17]);
+  assert.deepEqual(usd('punta-rusia'), [128.95, 105, 90]);
+  assert.deepEqual(usd('horseback'), [90, 75, 70, 65]);
+  assert.deepEqual(usd('damajagua'), [105, 80, 70, 55]);
+  assert.deepEqual(EXCURSIONS.find((e) => e.id === 'damajagua').prices.map((p) => p.optionUsd), [125, 105, 85, 75]);
   assert.deepEqual(EXCURSIONS.find((e) => e.id === 'catamaran').boats.map((b) => [b.name.en, b.usd, b.included, b.extraUsd]), [
     ['The Ocean King IV', 1000, 15, 45],
     ['Fountaine Pajot 43 ft', 1100, 15, 25],
