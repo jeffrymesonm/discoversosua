@@ -62,9 +62,25 @@ test('every post cites at least two public sources, by name', () => {
   }
 });
 
-test('no fares and no phone numbers: the fares wait for the user', () => {
-  const texts = POSTS.map(({ sources, ...post }) => post);
-  assert.doesNotMatch(JSON.stringify(texts), /US\$|RD\$|DOP|€|\$\s?\d|\d+ (pesos|dollars|dólares)|\b(809|829|849)\b|\+1/);
+/** The prices of the horse ranch, from its own list: the seven rides and the pickup. */
+const RANCH_RIDES = [50, 50, 65, 69, 110, 115, 169];
+const RANCH_PICKUP = [10, 15, 20];
+
+test('no fares and no phone numbers: the only prices are those the user asked for, of the horse ranch', () => {
+  const allowed = new RegExp(`US\\$(${[...RANCH_RIDES, ...RANCH_PICKUP].join('|')})\\b`, 'g');
+  const texts = POSTS.map(({ sources, ...post }) => (post.id === 'horse-ranch' ? JSON.stringify(post).replace(allowed, '') : JSON.stringify(post)));
+  assert.doesNotMatch(texts.join('\n'), /US\$|RD\$|DOP|€|\$\s?\d|\d+ (pesos|dollars|dólares)|\b(809|829|849)\b|\+1/);
+});
+
+test('the horse ranch: its seven rides with their prices, the pickup in Sosúa and how to book, and the guide’s own ride apart', () => {
+  const post = POSTS.find((p) => p.id === 'horse-ranch');
+  const { table } = post.sections.flatMap((s) => s.body).find((b) => b.table);
+  assert.deepEqual(table.rows.map((row) => row[2]), RANCH_RIDES.map((usd) => `US$${usd}`));
+  for (const lang of LANGS) {
+    const html = unescape(page(postPageId(post.id), lang));
+    for (const text of ['105 kg', 'Veragua', 'href="https://www.ranchoelcontento.com/kontakt/"', `href="${relativeHref(postPageId(post.id), lang, 'excursions', lang)}#horseback"`]) assert.ok(html.includes(text), `${lang}: ${text}`);
+    for (const usd of [20, Math.min(...RANCH_RIDES), Math.max(...RANCH_RIDES)]) assert.ok(post.answer[lang].includes(`US$${usd}`), `${lang}: ${usd}`);
+  }
 });
 
 test('the diving article offers Superior Dive: the first dive, the course, how to book and the map', () => {

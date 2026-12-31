@@ -2,9 +2,10 @@
  * activities.mjs — Things to do in and around Sosúa.
  *
  * "bookable" are the same as on Discover Cabarete: the four the user will sell (2026-12-22), which
- * carry "Booking opens soon", and the two the user chose, the dance classes (2026-12-23) and diving
- * with Superior Dive (2026-12-30): they have a "booking", the site of whoever gives them, which also
- * has the prices. The others are general information, with no prices or named schools: those on the
+ * carry "Booking opens soon", and the three the user chose, the dance classes (2026-12-23), diving
+ * with Superior Dive and the rides of Rancho El Contento (2026-12-30): they have a "booking", the site
+ * of whoever gives them, which also has the prices. The lowest price of the ranch is the only one
+ * written here, because the user asked for the ranch's information. The others are general information, with no prices or named schools: those on the
  * bay and, with "trip", the days out.
  *
  * - "glance": where it is, when to go and what it costs, for the table at the top of the page and
@@ -288,6 +289,28 @@ export const ACTIVITIES = [
     },
     photo: { src: 'assets/img/activities/dance-classes.webp' },
     sources: [{ by: 'user', checked: '2026-12-23' }, { url: 'https://salsabachatacabarete.com/', checked: '2026-12-23' }],
+  },
+  {
+    id: 'horse-ranch',
+    bookable: true,
+    booking: { site: 'Rancho El Contento', url: { en: 'https://www.ranchoelcontento.com/kontakt/', es: 'https://www.ranchoelcontento.com/kontakt/' } },
+    post: 'horse-ranch',
+    name: { en: 'Horse rides at Rancho El Contento', es: 'A caballo en Rancho El Contento' },
+    body: {
+      en: 'Seven rides, from an hour on the beach to a whole day between mountains, river and waterfall, on horses that live loose in a herd. Most are open to beginners, and there is one without galloping for families. They pick you up in Sosúa if you are two or more. Write in English or Spanish, the day before at the latest.',
+      es: 'Siete rutas, desde una hora por la playa hasta un día entero entre montañas, río y cascada, con caballos que viven sueltos en manada. La mayoría admite principiantes, y hay una sin galope para familias. Te recogen en Sosúa si son dos o más. Escribe en español o en inglés, como tarde el día antes.',
+    },
+    glance: {
+      where: { en: 'Veragua, some 15 minutes beyond Cabarete', es: 'Veragua, unos 15 minutos después de Cabarete' },
+      when: { en: 'From 1 to 7 hours, booked a day ahead', es: 'De 1 a 7 horas, con reserva un día antes' },
+      cost: { en: 'from US$50 per person, pickup not included', es: 'desde US$50 por persona, sin la recogida' },
+    },
+    photo: { src: 'assets/img/activities/horse-ranch.webp' },
+    sources: [
+      { by: 'user', checked: '2026-12-30' },
+      { url: 'https://www.ranchoelcontento.com/preise-und-weitere-infos/', checked: '2026-12-30' },
+      { url: 'https://www.ranchoelcontento.com/ueber-uns/', checked: '2026-12-30' },
+    ],
   },
   {
     id: 'dominican-cooking',

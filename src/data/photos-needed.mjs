@@ -16,6 +16,8 @@ export const PHOTOS_NEEDED = [
   { file: 'assets/img/activities/scuba-diving.webp', icon: 'mask', size: CARD, need: 'Buzos de Superior Dive bajo el agua, o su barco en la bahía', where: 'Actividades y portada' },
   { file: 'assets/img/activities/dance-classes.webp', icon: 'dancers', size: CARD, need: 'Una clase de salsa o bachata de Salsa Bachata Cabarete', where: 'Actividades y portada' },
   { file: 'assets/img/activities/laguna-sov.webp', icon: 'mask', size: CARD, need: 'Las piscinas o los toboganes de Laguna SOV', where: 'Actividades y portada' },
+  { file: 'assets/img/activities/horse-ranch.webp', icon: 'horseshoe', size: CARD, need: 'Un paseo de Rancho El Contento por la playa o el río (con permiso del rancho)', where: 'Actividades y portada' },
+  { file: 'assets/img/blog/horse-ranch.webp', icon: 'horseshoe', size: WIDE, need: 'Los caballos o el grupo de Rancho El Contento (con permiso del rancho)', where: 'Artículo de Rancho El Contento' },
   { file: 'assets/img/blog/rainy-days.webp', icon: 'guitar', size: WIDE, need: 'Sosúa bajo la lluvia, o gente a cubierto en un bar o un café', where: 'Artículo de los días de lluvia' },
   { file: 'assets/img/blog/sosua-cheese.webp', icon: 'cheese', size: WIDE, need: 'El queso de Sosúa: en la tienda, en la fábrica o servido', where: 'Artículo del queso de Sosúa' },
 ];

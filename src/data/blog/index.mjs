@@ -15,7 +15,7 @@
  * - `sources`: where its facts come from, each with the name printed at the end of the post.
  *
  * Nothing is invented: a fact no source gives is left out, and fares wait for the user, as in the
- * rest of the guide. No post imports the site map or the interface strings, which read this file.
+ * rest of the guide (the only prices are those of the horse ranch, which the user asked for). No post imports the site map or the interface strings, which read this file.
  */
 import { post as history } from './history.mjs';
 import { post as cheese } from './cheese.mjs';
@@ -28,9 +28,10 @@ import { post as withKids } from './with-kids.mjs';
 import { post as rainyDays } from './rainy-days.mjs';
 import { post as threeDays } from './three-days.mjs';
 import { post as damajagua } from './damajagua.mjs';
+import { post as horseRanch } from './horse-ranch.mjs';
 
 /** Every post, in the order the blog page shows them. */
-export const POSTS = [threeDays, beaches, withKids, damajagua, rainyDays, history, samana, transport, reefs, neighborhoods, cheese];
+export const POSTS = [threeDays, beaches, withKids, damajagua, horseRanch, rainyDays, history, samana, transport, reefs, neighborhoods, cheese];
 
 /**
  * Page id of a post.

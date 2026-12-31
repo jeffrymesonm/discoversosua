@@ -56,13 +56,13 @@ test('the list says of each thing where it is, when to go and what it costs, and
   }
 });
 
-test('the only prices of the list are those of the guide’s own excursions', () => {
+test('the only prices of the list are those of the guide’s own excursions and the lowest of the horse ranch', () => {
   for (const lang of LANGS) {
     const table = glance(lang);
     const prices = [...table.matchAll(/US\$[\d,.]+\d/g)].map((m) => m[0]);
     const trips = listed.filter((a) => a.excursion).map((a) => EXCURSIONS.find((e) => e.id === a.excursion));
     assert.ok(trips.length, lang);
-    assert.deepEqual(prices, trips.map((e) => formatUsd(e.from.usd)), lang);
+    assert.deepEqual(prices, [...trips.map((e) => formatUsd(e.from.usd)), 'US$50'], lang);
   }
 });
 

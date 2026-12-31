@@ -1,7 +1,7 @@
 /**
  * sources.mjs — The pages the blog posts cite, with the name printed in each post's list of sources.
  * Read 2026-12-22, except those of the articles about what to do, read 2026-12-27, and those of
- * Superior Dive, 2026-12-30. The virtual museum of the settlers only answers on http.
+ * Superior Dive and of the horse ranch, 2026-12-30. The virtual museum of the settlers only answers on http.
  */
 
 const checked = '2026-12-22';
@@ -62,5 +62,10 @@ export const SRC = {
   superiorSites: { url: 'https://superiordivesosua.com/diving-dominican-republic-dive-sites-sosua/', name: { en: 'Superior Dive: dive sites of Sosúa Bay', es: 'Superior Dive: puntos de buceo de la bahía de Sosúa (en inglés)' }, checked: latest },
   superiorFirstDive: { url: 'https://superiordivesosua.com/scuba-discovery-try-diving-one-day-intro/', name: { en: 'Superior Dive: the first dive, in one day', es: 'Superior Dive: la primera inmersión, en un día (en inglés)' }, checked: latest },
   superiorCourses: { url: 'https://superiordivesosua.com/learn-to-dive-dominican-republic-scuba-diving-sdi-padi/', name: { en: 'Superior Dive: diving courses', es: 'Superior Dive: cursos de buceo (en inglés)' }, checked: latest },
+  ranchPrices: { url: 'https://www.ranchoelcontento.com/preise-und-weitere-infos/', name: { en: 'Rancho El Contento: prices, levels and conditions (in German)', es: 'Rancho El Contento: precios, niveles y condiciones (en alemán)' }, checked: latest },
+  ranchHalfDay: { url: 'https://www.ranchoelcontento.com/halbtages-touren/', name: { en: 'Rancho El Contento: half-day rides (in German)', es: 'Rancho El Contento: rutas de medio día (en alemán)' }, checked: latest },
+  ranchFullDay: { url: 'https://www.ranchoelcontento.com/ganztages-touren/', name: { en: 'Rancho El Contento: full-day rides (in German)', es: 'Rancho El Contento: rutas de día completo (en alemán)' }, checked: latest },
+  ranchAbout: { url: 'https://www.ranchoelcontento.com/ueber-uns/', name: { en: 'Rancho El Contento: the ranch and its horses (in German)', es: 'Rancho El Contento: el rancho y sus caballos (en alemán)' }, checked: latest },
+  ranchContact: { url: 'https://www.ranchoelcontento.com/kontakt/', name: { en: 'Rancho El Contento: contact (in German)', es: 'Rancho El Contento: contacto (en alemán)' }, checked: latest },
   music: { url: 'https://pasodominican.com/live-music-sosua/', name: { en: 'Paso Dominican: live music in Sosúa', es: 'Paso Dominican: música en vivo en Sosúa (en inglés)' }, checked },
 };

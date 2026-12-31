@@ -23,8 +23,8 @@ before(() => {
   ({ files } = build({ root: ROOT, outDir }));
 });
 
-test('writes the 44 pages and the site files', () => {
-  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 44);
+test('writes the 46 pages and the site files', () => {
+  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 46);
   for (const p of SITE_PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
   for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'feed.xml', 'es/feed.xml']) assert.ok(files.includes(f), f);
 });
@@ -112,6 +112,14 @@ test('diving is booked on the site of Superior Dive, and its card leads to the a
   assert.match(card('en'), /href="[^"]*blog\/snorkeling-and-diving-in-sosua\/"/);
   assert.match(card('es'), /href="[^"]*blog\/snorkel-y-buceo-en-sosua\/"/);
   assert.match(read('llms.txt'), /Scuba diving with Superior Dive: .*Book on Superior Dive: https:\/\/superiordivesosua\.com\//);
+});
+
+test('the horse ranch is booked on its contact page, and its card leads to the article', () => {
+  const card = (lang) => page('activities', lang).match(/<article class="info-card card" id="horse-ranch"[\s\S]*?<\/article>/)[0];
+  assert.match(card('en'), /<a class="btn btn--primary" href="https:\/\/www\.ranchoelcontento\.com\/kontakt\/" rel="noopener">Book on Rancho El Contento<\/a>/);
+  assert.match(card('es'), /<a class="btn btn--primary" href="https:\/\/www\.ranchoelcontento\.com\/kontakt\/" rel="noopener">Reservar en Rancho El Contento<\/a>/);
+  assert.match(card('en'), /href="[^"]*blog\/horseback-riding-near-sosua\/"/);
+  assert.match(card('es'), /href="[^"]*blog\/montar-a-caballo-cerca-de-sosua\/"/);
 });
 
 test('live music: the three days in order, each with its places, and where the nights come from', () => {
@@ -288,7 +296,7 @@ test('a photo with a place says where it was taken', () => {
 });
 
 test('a card without a photo of its place shows an icon', () => {
-  for (const id of ['scuba-diving', 'dance-classes', 'laguna-sov']) {
+  for (const id of ['scuba-diving', 'dance-classes', 'horse-ranch', 'laguna-sov']) {
     assert.match(activityCard(id, 'en'), /class="art"[\s\S]*?<svg/, id);
     assert.doesNotMatch(activityCard(id, 'en'), /<img\b|photo-note/, id);
   }
