@@ -67,6 +67,22 @@ test('no fares and no phone numbers: the fares wait for the user', () => {
   assert.doesNotMatch(JSON.stringify(texts), /US\$|RD\$|DOP|€|\$\s?\d|\d+ (pesos|dollars|dólares)|\b(809|829|849)\b|\+1/);
 });
 
+test('the diving article offers Superior Dive: the first dive, the course, how to book and the map', () => {
+  for (const lang of LANGS) {
+    const html = unescape(page(postPageId('reefs'), lang));
+    const section = html.match(/id="superior-dive"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section, lang);
+    assert.ok(section.includes('href="https://superiordivesosua.com/scuba-diving-in-sosua-contact-us-at-superior-dive-sosua/"'), lang);
+    assert.ok(section.includes('href="https://superiordivesosua.com/pricing-diving-sosua-dominican-republic-cabarete-puerto-plata/"'), lang);
+    assert.ok(section.includes('href="https://www.google.com/maps/search/?api=1&query=Superior%20Dive%20Sosua"'), lang);
+    for (const fact of lang === 'en' ? [/9 meters/, /Open Water/, /18 meters/, /know how to swim/] : [/9 metros/, /Open Water/, /18 metros/, /saber nadar/]) assert.match(section, fact, lang);
+  }
+});
+
+test('rich text: an address with "&" is escaped once', () => {
+  assert.equal(rich('[M](https://example.com/?a=1&b=2)', { pageId: postPageId('reefs'), lang: 'en' }), '<a href="https://example.com/?a=1&amp;b=2" rel="noopener">M</a>');
+});
+
 test('tables: every row has a cell for each heading', () => {
   for (const post of POSTS) for (const { table } of post.sections.flatMap((s) => s.body)) {
     if (table) for (const row of table.rows) assert.equal(row.length, table.head.length, `${post.id}: ${table.caption.en}`);

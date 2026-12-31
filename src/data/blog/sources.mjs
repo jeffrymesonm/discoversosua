@@ -1,10 +1,12 @@
 /**
  * sources.mjs — The pages the blog posts cite, with the name printed in each post's list of sources.
- * Read 2026-12-22, except those of the articles about what to do, read 2026-12-27. The virtual museum of the settlers only answers on http.
+ * Read 2026-12-22, except those of the articles about what to do, read 2026-12-27, and those of
+ * Superior Dive, 2026-12-30. The virtual museum of the settlers only answers on http.
  */
 
 const checked = '2026-12-22';
 const later = '2026-12-27';
+const latest = '2026-12-30';
 const museum = (path, name) => ({ url: `http://www.sosuamuseum.org/${path}`, name, checked });
 
 export const SRC = {
@@ -56,5 +58,9 @@ export const SRC = {
   monkeyJungle: { url: 'https://monkeysindominicanrepublic.com/guides/sosua-dominican-republic-guide/', name: { en: 'Monkeys in Dominican Republic: Monkey Jungle, near Sosúa', es: 'Monkeys in Dominican Republic: Monkey Jungle, cerca de Sosúa (en inglés)' }, checked: later },
   drrBeaches: { url: 'https://drrevealed.com/blog/beaches/best-beaches-near-sos-a-2026-ultimate-beach-guide-top-picks', name: { en: 'DR Revealed: beaches near Sosúa, 2026', es: 'DR Revealed: playas cerca de Sosúa, 2026 (en inglés)' }, checked: later },
   adsSosua: { url: 'https://adssosua.com/gobierno-entrega-rd25-millones/', name: { en: 'ADS Sosúa: funds to renovate the Jewish Museum, 2026 (in Spanish)', es: 'ADS Sosúa: fondos para renovar el Museo Judío, 2026' }, checked: later },
+  superiorDive: { url: 'https://superiordivesosua.com/', name: { en: 'Superior Dive: the dive center', es: 'Superior Dive: el centro de buceo (en inglés)' }, checked: latest },
+  superiorSites: { url: 'https://superiordivesosua.com/diving-dominican-republic-dive-sites-sosua/', name: { en: 'Superior Dive: dive sites of Sosúa Bay', es: 'Superior Dive: puntos de buceo de la bahía de Sosúa (en inglés)' }, checked: latest },
+  superiorFirstDive: { url: 'https://superiordivesosua.com/scuba-discovery-try-diving-one-day-intro/', name: { en: 'Superior Dive: the first dive, in one day', es: 'Superior Dive: la primera inmersión, en un día (en inglés)' }, checked: latest },
+  superiorCourses: { url: 'https://superiordivesosua.com/learn-to-dive-dominican-republic-scuba-diving-sdi-padi/', name: { en: 'Superior Dive: diving courses', es: 'Superior Dive: cursos de buceo (en inglés)' }, checked: latest },
   music: { url: 'https://pasodominican.com/live-music-sosua/', name: { en: 'Paso Dominican: live music in Sosúa', es: 'Paso Dominican: música en vivo en Sosúa (en inglés)' }, checked },
 };

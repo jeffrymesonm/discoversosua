@@ -36,9 +36,9 @@ test('restaurants: the user’s own picks stay out of the top 5 of the guides', 
   }
 });
 
-test('activities: dance classes and the four the user will sell are bookable, in order', () => {
+test('activities: diving, dance classes and the four the user will sell are bookable, in order', () => {
   assert.deepEqual(ACTIVITIES.filter((a) => a.bookable).map((a) => a.id),
-    ['dance-classes', 'dominican-cooking', 'neighborhood-tour', 'laguna-dudu-playa-grande', 'whale-watching']);
+    ['scuba-diving', 'dance-classes', 'dominican-cooking', 'neighborhood-tour', 'laguna-dudu-playa-grande', 'whale-watching']);
   assert.deepEqual(ACTIVITIES.filter((a) => !a.bookable).map((a) => a.id),
     ['playa-sosua', 'playa-alicia', 'snorkel-diving', 'jewish-museum', 'live-music', 'catamaran', 'laguna-sov',
       'puerto-plata', 'damajagua', 'cayo-arena', 'horseback', 'cabarete', 'rio-san-juan']);
@@ -91,8 +91,11 @@ test('tips: the seasons are those of the north coast, where winter is the rainy 
   assert.doesNotMatch(JSON.stringify(TIPS), /driest from December|December to April is the driest/);
 });
 
-test('activities: only the dance classes take bookings today, on the teacher’s site in each language', () => {
-  assert.deepEqual(ACTIVITIES.filter((a) => a.booking).map((a) => a.id), ['dance-classes']);
+test('activities: only diving and the dance classes take bookings today, on the site of whoever gives them', () => {
+  assert.deepEqual(ACTIVITIES.filter((a) => a.booking).map((a) => a.id), ['scuba-diving', 'dance-classes']);
+  // The site of Superior Dive is only in English.
+  const contact = 'https://superiordivesosua.com/scuba-diving-in-sosua-contact-us-at-superior-dive-sosua/';
+  assert.deepEqual(ACTIVITIES.find((a) => a.id === 'scuba-diving').booking, { site: 'Superior Dive', url: { en: contact, es: contact } });
   const { booking, body } = ACTIVITIES.find((a) => a.id === 'dance-classes');
   assert.deepEqual(booking, { site: 'Salsa Bachata Cabarete', url: { en: 'https://salsabachatacabarete.com/index-en.html', es: 'https://salsabachatacabarete.com/' } });
   for (const lang of ['en', 'es']) assert.match(body[lang], /Cabarete/);

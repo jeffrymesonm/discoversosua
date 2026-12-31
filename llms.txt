@@ -10,14 +10,14 @@ Contact: discovercabaretesosua@gmail.com, or the form at https://discoversosua.c
 Languages: English at the root, Spanish under /es/
 About: A town in Puerto Plata province, on the north coast of the Dominican Republic, set on a sheltered bay with reefs for snorkeling and diving. Coordinates 19.749444, -70.517222.
 Sister guide, for the town 15 minutes away: Discover Cabarete, https://discovercabarete.com/
-Facts last checked: 2026-12-29
+Facts last checked: 2026-12-30
 
 ## Pages
 
 - [Home](https://discoversosua.com/): A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, where to eat, live music each week, excursions with prices and how to get around.
 - [Eat](https://discoversosua.com/eat/): The five Sosúa restaurants that food guides agree on: seafood at sunset, a menu that changes daily, pizza for families, Mexican food and an Italian bakery.
 - [Live music](https://discoversosua.com/live-music/): Where to hear live bands in Sosúa: The Finish Line on Wednesday, the Hard Rock Cafe and Hotel Voramar on Friday, Smiley’s Bar on Saturday.
-- [Activities](https://discoversosua.com/activities/): Fifteen things to do in Sosúa, each with where it is, the best time to go and what it costs: the bay, the reefs, live music, a water park and day trips.
+- [Activities](https://discoversosua.com/activities/): Sixteen things to do in Sosúa, each with where it is, the best time to go and what it costs: the bay, the reefs, live music, a water park and day trips.
 - [Excursions](https://discoversosua.com/excursions/): Five excursions from Sosúa and what they cost: Puerto Plata with a guide, Cayo Arena by boat, the Damajagua waterfalls, horseback riding and a catamaran.
 - [Getting around](https://discoversosua.com/getting-around/): Guaguas and shared cars from Sosúa to Puerto Plata and Cabarete, with their routes and fares, and Caribe Tours times to Santiago and Santo Domingo.
 - [Services](https://discoversosua.com/health-and-services/): Where to find a hospital, doctor, dentist, pharmacy, bank, supermarket, laundry or gym in Sosúa, each with its map, and what to do in an emergency.
@@ -89,6 +89,7 @@ Page: https://discoversosua.com/activities/
 - Ride a horse into the sea: First the countryside, then the beach and at the end the water, all in an hour and a half. They come for you to the hotel, and you ride with other visitors. Where: They pick you up at your hotel in Sosúa. When: An hour and a half. Cost: from US$60 per person, groups of 15+.
 - Cabarete, for the wind and the dinner: The next town along the coast lives off the wind. Go in the afternoon to see dozens of kites over the water, take a surf or kitesurf lesson if you feel like it, and stay for dinner with the table on the sand. Where: 14 km, about 20 minutes. When: From the afternoon on. Cost: Free to watch; lessons are paid.
 - Boat through Laguna Gri-Gri: In the fishing town of Río San Juan you get into a small boat that goes through channels of mangrove, stops at a cave where swallows nest and leaves you at Playa Caletón for a swim in shallow water. Where: Río San Juan, 64 km, just over an hour by car. When: Any day; toward sunset for the birds. Cost: You pay for the boat, not for the beach.
+- Scuba diving with Superior Dive: Superior Dive is a dive center beside Playa Sosúa. If you have never dived, you can try it in one day: a lesson on land, practice in shallow water and a dive on the reef with your instructor. If you are certified, you go out in a small group, and there are courses to get your card. Always book ahead. Where: Beside the entrance to Playa Sosúa. When: Monday to Saturday, from 9 AM. Cost: See the dive center’s site. Book on Superior Dive: https://superiordivesosua.com/scuba-diving-in-sosua-contact-us-at-superior-dive-sosua/
 - Dance classes: Learn Dominican bachata, salsa or merengue in a private class with Fraimy Pérez, a Dominican teacher. You can start from zero and come on your own. The classes are in Cabarete, about 15 minutes away, and you agree on the day and the meeting point by WhatsApp. Where: In Cabarete, about 15 minutes away. When: Whenever you arrange it. Cost: See the teacher’s site. Book on Salsa Bachata Cabarete: https://salsabachatacabarete.com/index-en.html
 - Dominican cooking (bookable soon): A hands-on class: you cook the dishes Dominicans eat at home.
 - Neighborhood tour (bookable soon): See the Sosúa where people live, away from the hotels and the beach.
@@ -181,7 +182,7 @@ Page: https://discoversosua.com/blog/
 - [The history of Sosúa](https://discoversosua.com/blog/history-of-sosua/): Sosúa was a banana port of the United Fruit Company until 1916. In 1940 it became a farming settlement for Jewish refugees who had escaped Nazi Europe: the Dominican Republic had offered to take up to 100,000 people, and fewer than 1,000 managed to arrive. Most left after the war. Tourism came once the Puerto Plata airport opened, in 1979.
 - [How to get to Samaná from Sosúa](https://discoversosua.com/blog/how-to-get-to-samana-from-sosua/): Samaná is about 180 km (112 miles) from Sosúa along the coast, some 4 hours by car through Río San Juan, Nagua and Sánchez. Las Terrenas is about 3 hours 40 minutes away. Without a car, take one of the guaguas that come from Puerto Plata, in the early morning or in the early afternoon, and change in Sánchez if you need to. Ask about the times the day before.
 - [How to use public transport in Sosúa](https://discoversosua.com/blog/public-transport-in-sosua/): Stand on the main road, on the side that goes your way, and wave at the guaguas (vans) or carros públicos (shared cars) that run between Puerto Plata, Sosúa, Cabarete and Río San Juan. Say where you are going, pay in pesos with small bills and tell the driver when you want to get off. For short trips in town there are motoconchos, the motorbike taxis: agree on the price first.
-- [Snorkeling and diving in Sosúa](https://discoversosua.com/blog/snorkeling-and-diving-in-sosua/): You can snorkel in Sosúa without a boat: the reef is about 100 meters from the sand of Playa Sosúa, and there are rocks with small fish at the edge of Playa Alicia. For divers there are close to 20 sites within reach by boat, from shallow reefs for beginners to a wreck at 35 meters. The water is around 26 to 28 °C (79 to 82 °F).
+- [Snorkeling and diving in Sosúa](https://discoversosua.com/blog/snorkeling-and-diving-in-sosua/): You can snorkel in Sosúa without a boat: the reef is about 100 meters from the sand of Playa Sosúa, and there are rocks with small fish at the edge of Playa Alicia. For divers there are close to 20 sites within reach by boat, from shallow reefs for beginners to a wreck at 35 meters, and you can try diving in one day without experience. The water is around 26 to 28 °C (79 to 82 °F).
 - [El Batey and Los Charamicos](https://discoversosua.com/blog/el-batey-and-los-charamicos/): Playa Sosúa has a neighborhood at each end. El Batey, to the east, was built by the Jewish settlers in the 1940s and is where most hotels, restaurants and shops are. Los Charamicos, to the west, is older and more local. First-time visitors usually stay in El Batey, and you can walk from one to the other along the beach.
 - [The story of Sosúa cheese](https://discoversosua.com/blog/sosua-cheese/): Sosúa cheese comes from a dairy cooperative that Jewish refugees started in 1941, after their crops failed. It was called CILCA, its cheese and butter were sold all over the country by the early 1950s, and it later became the brand Productos Sosúa. The brand was sold to a Mexican company in 2004, and dairy products are still made in Sosúa.
 
@@ -453,7 +454,11 @@ Yes, but not from the door: they pass on the main road outside the airport, on t
 
 ### Can beginners dive in Sosúa?
 
-Yes. The dive centers in El Batey offer try dives and certification courses, and there are shallow sites such as Three Rocks for first dives.
+Yes. With Superior Dive, beside Playa Sosúa, you can try it in one day: a lesson on land, practice in shallow water and a dive with your instructor to 9 meters (30 ft) at most. You have to know how to swim and be in good health.
+
+### How long does it take to get certified to dive in Sosúa?
+
+At least 3 or 4 days in the water for the Open Water course at Superior Dive, plus the theory, which you study online and can finish before the trip. The days do not have to be in a row.
 
 ### How warm is the water in Sosúa?
 
@@ -488,7 +493,7 @@ Dairy products are, according to the virtual museum of the settlers: the factory
 - [Inicio (español)](https://discoversosua.com/es/): Una guía de Sosúa, República Dominicana, para visitantes: playas y arrecifes, dónde comer, música en vivo, excursiones con precios y transporte.
 - [Comer (español)](https://discoversosua.com/es/eat/): Los cinco restaurantes de Sosúa en los que coinciden las guías: mariscos al atardecer, una carta que cambia cada día, pizza en familia, mexicana y pasteles.
 - [Música en vivo (español)](https://discoversosua.com/es/live-music/): Dónde escuchar bandas en vivo en Sosúa: The Finish Line el miércoles, Hard Rock Cafe y Hotel Voramar el viernes, Smiley’s Bar el sábado.
-- [Actividades (español)](https://discoversosua.com/es/activities/): Quince cosas que hacer en Sosúa, con dónde queda cada una, el mejor momento y lo que cuesta: la bahía, los arrecifes, la música en vivo y las excursiones.
+- [Actividades (español)](https://discoversosua.com/es/activities/): Dieciséis cosas que hacer en Sosúa, con dónde queda cada una, el mejor momento y lo que cuesta: la bahía, los arrecifes, la música en vivo y las excursiones.
 - [Excursiones (español)](https://discoversosua.com/es/excursions/): Cinco excursiones desde Sosúa y lo que cuestan: Puerto Plata con guía, Cayo Arena en barco, los charcos de Damajagua, una cabalgata y un catamarán.
 - [Transporte (español)](https://discoversosua.com/es/getting-around/): Guaguas y carros públicos de Sosúa a Puerto Plata y Cabarete, con sus rutas y precios, y los horarios de Caribe Tours a Santiago y Santo Domingo.
 - [Servicios (español)](https://discoversosua.com/es/health-and-services/): Dónde hay hospital, médico, dentista, farmacia, banco, supermercado, lavandería o gimnasio en Sosúa, cada uno con su mapa, y qué hacer en una emergencia.
@@ -502,6 +507,6 @@ Dairy products are, according to the virtual museum of the settlers: the factory
 - [La historia de Sosúa (español)](https://discoversosua.com/es/blog/historia-de-sosua/): Cómo un puerto bananero de la costa norte se convirtió en refugio de judíos que escaparon de la Europa nazi, y qué queda de esa historia en Sosúa.
 - [Cómo llegar a Samaná desde Sosúa (español)](https://discoversosua.com/es/blog/como-llegar-a-samana-desde-sosua/): De Sosúa a Samaná o Las Terrenas en carro, en guagua o con chofer: distancias, tiempos, dónde se cambia de guagua y qué preguntar antes de salir.
 - [Cómo usar el transporte público en Sosúa (español)](https://discoversosua.com/es/blog/transporte-publico-en-sosua/): Guaguas, carros públicos y motoconchos en Sosúa: dónde esperar, cómo pararlos, cómo pagar, cómo pedir tu parada y qué hacer de noche.
-- [Snorkel y buceo en Sosúa (español)](https://discoversosua.com/es/blog/snorkel-y-buceo-en-sosua/): Dónde hacer snorkel en Sosúa sin barco, qué puntos de buceo van con cada nivel, la temperatura del agua y qué vigilar: erizos, barcos y lluvia.
+- [Snorkel y buceo en Sosúa (español)](https://discoversosua.com/es/blog/snorkel-y-buceo-en-sosua/): Dónde hacer snorkel en Sosúa sin barco, los puntos de buceo de cada nivel, cómo probar el buceo en un día con Superior Dive y qué vigilar.
 - [El Batey y Los Charamicos (español)](https://discoversosua.com/es/blog/el-batey-y-los-charamicos/): Sosúa son dos pueblos unidos por una playa: El Batey, con los hoteles, y Los Charamicos, el lado dominicano más antiguo. Cómo es cada uno y dónde quedarse.
 - [La historia del queso de Sosúa (español)](https://discoversosua.com/es/blog/queso-de-sosua/): El queso de Sosúa nació en 1941, cuando los refugiados judíos cambiaron los cultivos por las vacas. La historia de la cooperativa CILCA y de Productos Sosúa.

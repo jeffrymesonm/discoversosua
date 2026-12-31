@@ -2,8 +2,8 @@
  * activities.mjs — /activities/: what to do in and around the town. First a table with everything at
  * a glance (where, when, what it costs), which is also the ItemList of the JSON-LD; then the things
  * to do in town, the day trips (no prices of others, no named schools) and, last, what can be booked:
- * the dance classes (with the button to the teacher's site) and the four activities the user will
- * sell (with the booking label).
+ * diving and the dance classes (with the button to the site of whoever gives them) and the four
+ * activities the user will sell (with the booking label).
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { pageHero, nextLinks, picture, bookingAction, bookingSoon, photoNote, faqSection, postsSection } from '../components.mjs';
@@ -47,10 +47,10 @@ function glanceTable(lang) {
  * @returns {string} Markup, or "".
  */
 function action(a, lang) {
-  if (a.booking) return bookingAction(a, lang);
-  if (a.bookable) return bookingSoon(lang);
+  if (a.bookable && !a.booking) return bookingSoon(lang);
   const link = (href, key) => `<a class="btn btn--secondary" href="${attr(href)}">${esc(ui(key, lang))}<span class="sr-only">: ${esc(t(a.name, lang))}</span></a>`;
   const links = [
+    ...(a.booking ? [bookingAction(a, lang)] : []),
     ...(a.excursion ? [link(`${to(lang, 'excursions')}#${a.excursion}`, 'activities.seeExcursion')] : []),
     ...(a.post ? [link(to(lang, postPageId(a.post)), 'activities.readPost')] : []),
   ];

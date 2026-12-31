@@ -105,6 +105,15 @@ test('activities: the label only on the four the user will sell', () => {
   assert.match(page('activities', 'es'), /id="dance-classes"[\s\S]*?<a class="btn btn--primary" href="https:\/\/salsabachatacabarete\.com\/" rel="noopener">Reservar en Salsa Bachata Cabarete<\/a>/);
 });
 
+test('diving is booked on the site of Superior Dive, and its card leads to the article too', () => {
+  const card = (lang) => page('activities', lang).match(/<article class="info-card card" id="scuba-diving"[\s\S]*?<\/article>/)[0];
+  assert.match(card('en'), /<a class="btn btn--primary" href="https:\/\/superiordivesosua\.com\/[^"]+" rel="noopener">Book on Superior Dive<\/a>/);
+  assert.match(card('es'), /<a class="btn btn--primary" href="https:\/\/superiordivesosua\.com\/[^"]+" rel="noopener">Reservar en Superior Dive<\/a>/);
+  assert.match(card('en'), /href="[^"]*blog\/snorkeling-and-diving-in-sosua\/"/);
+  assert.match(card('es'), /href="[^"]*blog\/snorkel-y-buceo-en-sosua\/"/);
+  assert.match(read('llms.txt'), /Scuba diving with Superior Dive: .*Book on Superior Dive: https:\/\/superiordivesosua\.com\//);
+});
+
 test('live music: the three days in order, each with its places, and where the nights come from', () => {
   for (const id of ['live-music', 'home']) {
     const nights = page(id, 'en').match(/<li class="night card"[\s\S]*?<\/ul>/g).map((li) => [
@@ -279,7 +288,7 @@ test('a photo with a place says where it was taken', () => {
 });
 
 test('a card without a photo of its place shows an icon', () => {
-  for (const id of ['dance-classes', 'laguna-sov']) {
+  for (const id of ['scuba-diving', 'dance-classes', 'laguna-sov']) {
     assert.match(activityCard(id, 'en'), /class="art"[\s\S]*?<svg/, id);
     assert.doesNotMatch(activityCard(id, 'en'), /<img\b|photo-note/, id);
   }

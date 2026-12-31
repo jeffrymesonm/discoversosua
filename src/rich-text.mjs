@@ -6,7 +6,7 @@
  * - [text](https://…), another site.
  * Links between pages are written by id, so a renamed page or post breaks the build, not the link.
  */
-import { esc, attr } from '../tools/lib/html.mjs';
+import { esc } from '../tools/lib/html.mjs';
 import { postPageId } from './data/blog/index.mjs';
 import { relativeHref } from './site.mjs';
 
@@ -38,7 +38,8 @@ export function rich(text, from) {
     .replace(BOLD, '<strong>$1</strong>')
     .replace(LINK, (_, label, target) => {
       const rel = target.startsWith('https://') ? ' rel="noopener"' : '';
-      return `<a href="${attr(hrefOf(target, from))}"${rel}>${label}</a>`;
+      // The text is escaped already, "&" included, so only the quotes are left.
+      return `<a href="${hrefOf(target, from).replace(/"/g, '&quot;')}"${rel}>${label}</a>`;
     });
 }
 

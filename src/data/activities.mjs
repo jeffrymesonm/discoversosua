@@ -2,9 +2,10 @@
  * activities.mjs — Things to do in and around Sosúa.
  *
  * "bookable" are the same as on Discover Cabarete: the four the user will sell (2026-12-22), which
- * carry "Booking opens soon", and the dance classes, the option the user chose (2026-12-23): they
- * have a "booking", the teacher's own site, which also has the prices. The others are general
- * information, with no prices or named schools: those on the bay and, with "trip", the days out.
+ * carry "Booking opens soon", and the two the user chose, the dance classes (2026-12-23) and diving
+ * with Superior Dive (2026-12-30): they have a "booking", the site of whoever gives them, which also
+ * has the prices. The others are general information, with no prices or named schools: those on the
+ * bay and, with "trip", the days out.
  *
  * - "glance": where it is, when to go and what it costs, for the table at the top of the page and
  *   the list in its JSON-LD. Distances and driving times: OpenStreetMap, from the center of Sosúa.
@@ -247,6 +248,28 @@ export const ACTIVITIES = [
       { url: 'https://www.godominicanrepublic.com/things-to-do/laguna-gri-gri', checked },
       { url: 'https://lagunagrigri.com/attractions/playa-caleton/', checked },
       OSM,
+    ],
+  },
+  {
+    id: 'scuba-diving',
+    bookable: true,
+    booking: { site: 'Superior Dive', url: { en: 'https://superiordivesosua.com/scuba-diving-in-sosua-contact-us-at-superior-dive-sosua/', es: 'https://superiordivesosua.com/scuba-diving-in-sosua-contact-us-at-superior-dive-sosua/' } },
+    post: 'reefs',
+    name: { en: 'Scuba diving with Superior Dive', es: 'Buceo con Superior Dive' },
+    body: {
+      en: 'Superior Dive is a dive center beside Playa Sosúa. If you have never dived, you can try it in one day: a lesson on land, practice in shallow water and a dive on the reef with your instructor. If you are certified, you go out in a small group, and there are courses to get your card. Always book ahead.',
+      es: 'Superior Dive es un centro de buceo al lado de Playa Sosúa. Si nunca has buceado, puedes probar en un día: una clase en tierra, práctica en agua poco profunda y una inmersión en el arrecife con tu instructor. Si ya tienes certificación, sales en grupo pequeño, y también hay cursos para sacarla. Reserva siempre con antelación.',
+    },
+    glance: {
+      where: { en: 'Beside the entrance to Playa Sosúa', es: 'Junto a la entrada de Playa Sosúa' },
+      when: { en: 'Monday to Saturday, from 9 AM', es: 'De lunes a sábado, desde las 9 AM' },
+      cost: { en: 'See the dive center’s site', es: 'Consulta la web del centro' },
+    },
+    photo: { src: 'assets/img/activities/scuba-diving.webp' },
+    sources: [
+      { by: 'user', checked: '2026-12-30' },
+      { url: 'https://superiordivesosua.com/', checked: '2026-12-30' },
+      { url: 'https://superiordivesosua.com/scuba-discovery-try-diving-one-day-intro/', checked: '2026-12-30' },
     ],
   },
   {

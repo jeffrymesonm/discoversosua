@@ -102,7 +102,7 @@ export const UI = {
     'music.live': 'Live',
     'list.and': 'and',
     'activities.bookTitle': 'To book with us',
-    'activities.bookText': 'The dance classes already take bookings, on the teacher’s site. The other four will open on this page soon.',
+    'activities.bookText': 'Diving and the dance classes already take bookings, on the site of whoever gives them. The other four will open on this page soon.',
     'activities.glanceTitle': 'All of it in one table',
     'activities.glanceCaption': 'How far each thing is from Sosúa, by road',
     'activities.glanceWhat': 'Thing to do',
@@ -218,8 +218,8 @@ export const UI = {
     'page.live-music.h1': 'Live music in Sosúa',
     'page.live-music.lead': 'Bands play three nights a week. Wednesday is for The Finish Line, Friday for the Hard Rock Cafe and Hotel Voramar, and Saturday for Smiley’s Bar, The Finish Line and the Hard Rock Cafe.',
 
-    'page.activities.title': '15 things to do in Sosúa: beaches, reefs and day trips',
-    'page.activities.description': 'Fifteen things to do in Sosúa, each with where it is, the best time to go and what it costs: the bay, the reefs, live music, a water park and day trips.',
+    'page.activities.title': '16 things to do in Sosúa: beaches, reefs and day trips',
+    'page.activities.description': 'Sixteen things to do in Sosúa, each with where it is, the best time to go and what it costs: the bay, the reefs, live music, a water park and day trips.',
     'page.activities.h1': 'What to do in Sosúa',
     'page.activities.lead': 'In Sosúa, start with the bay: swim at Playa Sosúa, snorkel over the reef and watch the sunset from Playa Alicia. At night there is live music. With another day, go out on a catamaran, see Puerto Plata or slide down the waterfalls of Damajagua, a little over an hour away.',
 
@@ -350,7 +350,7 @@ export const UI = {
     'music.live': 'En vivo',
     'list.and': 'y',
     'activities.bookTitle': 'Para reservar con nosotros',
-    'activities.bookText': 'Las clases de baile ya aceptan reservas, en la web del instructor. Las otras cuatro abrirán pronto en esta página.',
+    'activities.bookText': 'El buceo y las clases de baile ya aceptan reservas, en la web de quien los da. Las otras cuatro actividades abrirán pronto en esta página.',
     'activities.glanceTitle': 'Todo en una tabla',
     'activities.glanceCaption': 'A qué distancia de Sosúa queda cada cosa, por carretera',
     'activities.glanceWhat': 'Plan',
@@ -466,8 +466,8 @@ export const UI = {
     'page.live-music.h1': 'Música en vivo en Sosúa',
     'page.live-music.lead': 'Hay bandas tres noches por semana. El miércoles en The Finish Line, el viernes en el Hard Rock Cafe y el Hotel Voramar, y el sábado en Smiley’s Bar, The Finish Line y el Hard Rock Cafe.',
 
-    'page.activities.title': 'Qué hacer en Sosúa: 15 planes en la playa y cerca',
-    'page.activities.description': 'Quince cosas que hacer en Sosúa, con dónde queda cada una, el mejor momento y lo que cuesta: la bahía, los arrecifes, la música en vivo y las excursiones.',
+    'page.activities.title': 'Qué hacer en Sosúa: 16 planes en la playa y cerca',
+    'page.activities.description': 'Dieciséis cosas que hacer en Sosúa, con dónde queda cada una, el mejor momento y lo que cuesta: la bahía, los arrecifes, la música en vivo y las excursiones.',
     'page.activities.h1': 'Qué hacer en Sosúa',
     'page.activities.lead': 'En Sosúa, empieza por la bahía: báñate en Playa Sosúa, haz snorkel sobre el arrecife y mira el atardecer desde Playa Alicia. De noche hay música en vivo. Si tienes otro día, sal en catamarán, conoce Puerto Plata o baja por los charcos de Damajagua, a poco más de una hora.',
 
