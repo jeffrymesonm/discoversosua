@@ -2,7 +2,7 @@
  * styles.css — Discover Sosúa. Adapted from the team's cream-paper template: handwritten
  * display face, framed hero, photo trail and filterable grid, recoloured for the sea.
  * Order: fonts · tokens · base · shared pieces (card, buttons, label) · backdrop · nav + menu ·
- * hero · mood (photo trail) · guide grid · contact form · footer · animation states · reduced motion.
+ * hero · mood (photo trail) · guide grid · booking form · footer · animation states · reduced motion.
  * The pages' own blocks (page header, info cards, tables) come at the end.
  * Breakpoints (min-width): 768 md · 1024 lg · 1280 xl · 1536 2xl.
  */
@@ -1319,7 +1319,7 @@ html:not(.js) .menu-toggle {
   }
 }
 
-/* ============ Contact form (contact.js) ============ */
+/* ============ Booking form (contact.js) ============ */
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1354,12 +1354,6 @@ html:not(.js) .menu-toggle {
   background: var(--color-white);
   color: var(--color-fg);
   font: inherit;
-}
-
-.contact__input--long {
-  display: block;
-  padding-block: 0.9rem;
-  resize: vertical;
 }
 
 /* A <select> with the arrow of the site. */

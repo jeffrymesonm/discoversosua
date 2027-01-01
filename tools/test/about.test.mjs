@@ -23,7 +23,7 @@ test('the guide says who makes it, on its own page in each language', () => {
   for (const lang of LANGS) {
     assert.match(mainOf(lang), new RegExp(`<h1[^>]*>${TITLE[lang]}</h1>`));
     assert.match(mainOf(lang), /Discover Cabarete Sosúa/);
-    assert.ok(mainOf(lang).includes(EMAIL) && mainOf(lang).includes(`href="${relativeHref('about', lang, 'home', lang)}#contact"`), lang);
+    assert.ok(mainOf(lang).includes(EMAIL), lang);
   }
 });
 

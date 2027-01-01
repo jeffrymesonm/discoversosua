@@ -3,7 +3,7 @@
  *
  * It says what the site does today, plus the advertising statements Google requires of a site with
  * AdSense. Change it, and `updated`, before the site starts doing something else with data: another
- * field in one of the forms, more statistics than assets/js/analytics.js, another ad network, something
+ * field in the booking form, more statistics than assets/js/analytics.js, another ad network, something
  * new kept in the browser (a test looks for the last one).
  */
 import { ANALYTICS_ID, BRAND, EMAIL, SISTER } from '../site.mjs';
@@ -21,9 +21,9 @@ const STATISTICS_COOKIES = ['_ga', ANALYTICS_ID.replace('G-', '_ga_')];
 export const PRIVACY = {
   id: 'privacy',
   /** The day the text last changed, YYYY-MM-DD. */
-  updated: '2026-12-31',
+  updated: '2027-01-01',
   sources: [
-    { by: 'internal', checked: '2026-12-31' },
+    { by: 'internal', checked: '2027-01-01' },
     { url: 'https://formspree.io/legal/privacy-policy/', checked: '2026-12-27' },
     { url: 'https://support.google.com/adsense/answer/1348695', checked: '2026-12-23' },
     { url: 'https://support.google.com/analytics/answer/11397207', checked: '2026-12-23' },
@@ -36,8 +36,8 @@ export const PRIVACY = {
       heading: { en: 'In short', es: 'En corto' },
       body: [{
         list: [
-          { en: 'You do not need an account. Only the contact form and the one to book an excursion ask for your name and email, so that we can answer you.',
-            es: 'No necesitas una cuenta. Solo el formulario de contacto y el de reservar una excursión te piden tu nombre y tu correo, para poder responderte.' },
+          { en: 'You do not need an account. Only the form to book an excursion asks for your name and email, so that we can answer you.',
+            es: 'No necesitas una cuenta. Solo el formulario de reservar una excursión te pide tu nombre y tu correo, para poder responderte.' },
           { en: 'We count visits with Google Analytics, which uses cookies, only if you accept it.',
             es: 'Contamos las visitas con Google Analytics, que usa cookies, solo si lo aceptas.' },
           { en: 'The guide may show Google ads, which use cookies. You can turn off personalized ads.',
@@ -62,12 +62,12 @@ export const PRIVACY = {
       heading: { en: 'The data we receive', es: 'Los datos que nos llegan' },
       body: [
         { p: {
-          en: 'The guide has no accounts or comments, so reading it does not tell us who you are. Apart from the [visit statistics](page:privacy#visit-statistics), we only receive data from you if you write to us, by email, by WhatsApp, with the [contact form](page:home#contact) or with the one to [book an excursion](page:excursions#book): your email address, your name if you give it, and what you tell us. If you ask for an excursion, that includes which one, the day and how many people; if you write by WhatsApp, your phone number. We use it only to help you with what you ask, and we do not sell it.',
-          es: 'La guía no tiene cuentas ni comentarios, así que leerla no nos dice quién eres. Aparte de las [estadísticas de visitas](page:privacy#visit-statistics), solo nos llegan datos tuyos si nos escribes, por correo, por WhatsApp, con el [formulario de contacto](page:home#contact) o con el de [reservar una excursión](page:excursions#book): tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. Si pides una excursión, eso incluye cuál, el día y cuántas personas; si escribes por WhatsApp, tu número de teléfono. Los usamos solo para ayudarte con lo que pides, y no los vendemos.',
+          en: 'The guide has no accounts or comments, so reading it does not tell us who you are. Apart from the [visit statistics](page:privacy#visit-statistics), we only receive data from you if you write to us, by email, by WhatsApp or with the form to [book an excursion](page:excursions#book): your email address, your name if you give it, and what you tell us. If you ask for an excursion, that includes which one, the day and how many people; if you write by WhatsApp, your phone number. We use it only to help you with what you ask, and we do not sell it.',
+          es: 'La guía no tiene cuentas ni comentarios, así que leerla no nos dice quién eres. Aparte de las [estadísticas de visitas](page:privacy#visit-statistics), solo nos llegan datos tuyos si nos escribes, por correo, por WhatsApp o con el formulario de [reservar una excursión](page:excursions#book): tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. Si pides una excursión, eso incluye cuál, el día y cuántas personas; si escribes por WhatsApp, tu número de teléfono. Los usamos solo para ayudarte con lo que pides, y no los vendemos.',
         } },
         { p: {
-          en: 'Both forms work with Formspree, a service from another company that receives what you write, forwards it to our mailbox and keeps a copy under [its privacy policy](https://formspree.io/legal/privacy-policy/). Your browser sends nothing to Formspree until you press the button.',
-          es: 'Los dos formularios funcionan con Formspree, un servicio de otra empresa que recibe lo que escribes, lo reenvía a nuestro correo y guarda una copia según [su política de privacidad](https://formspree.io/legal/privacy-policy/) (en inglés). Tu navegador no envía nada a Formspree hasta que pulsas el botón.',
+          en: 'That form works with Formspree, a service from another company that receives what you write, forwards it to our mailbox and keeps a copy under [its privacy policy](https://formspree.io/legal/privacy-policy/). Your browser sends nothing to Formspree until you press the button.',
+          es: 'Ese formulario funciona con Formspree, un servicio de otra empresa que recibe lo que escribes, lo reenvía a nuestro correo y guarda una copia según [su política de privacidad](https://formspree.io/legal/privacy-policy/) (en inglés). Tu navegador no envía nada a Formspree hasta que pulsas el botón.',
         } },
         { p: {
           en: 'Our mailbox is a Gmail account, so Google stores those emails under [its own privacy policy](https://policies.google.com/privacy). WhatsApp messages go through WhatsApp, which has [its own too](https://www.whatsapp.com/legal/privacy-policy).',

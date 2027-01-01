@@ -1,5 +1,5 @@
 /**
- * contact.js — Sends the contact form ([data-contact-form]) without leaving the page.
+ * contact.js — Sends the booking form ([data-contact-form]) without leaving the page.
  *
  * Without this script the form still works: the browser posts it to Formspree, which shows its own
  * "thank you" page. That is also the way out when Formspree does not take the message from here, as

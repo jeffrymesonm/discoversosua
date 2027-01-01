@@ -29,7 +29,7 @@ export const BRAND = 'Discover Sosúa';
 /** The logo, from the site root: in the bar of every page and in the publisher's structured data. */
 export const LOGO = 'assets/img/logo.webp';
 
-/** Email address of the guide: its contact, with the forms and the WhatsApp of the excursions. */
+/** Email address of the guide: its contact, with the form and the WhatsApp of the excursions. */
 export const EMAIL = 'discovercabaretesosua@gmail.com';
 
 /**
@@ -39,9 +39,9 @@ export const EMAIL = 'discovercabaretesosua@gmail.com';
 export const BOOKING_WHATSAPP = { number: '+1 809 994 0447', url: 'https://wa.me/18099940447' };
 
 /**
- * Where the contact form of the home page and the booking form of the excursions send what the visitor
- * writes: the user's form at Formspree, which forwards it by email. Both guides use the same one; the
- * subject says which guide a message is from, and whether it is a booking.
+ * Where the booking form of the excursions sends what the visitor writes: the user's form at Formspree,
+ * which forwards it by email. Both guides use the same one; the subject says which guide it is from. The
+ * open contact form of the home page is gone since 2027-01-01, because it brought only spam.
  */
 export const CONTACT_FORM = 'https://formspree.io/f/xjyrjqko';
 

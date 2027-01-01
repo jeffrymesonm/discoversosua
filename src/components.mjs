@@ -292,23 +292,3 @@ export function messageForm({ pageId, lang, subject, fields, send, done }) {
         </form>
         <p class="contact contact--done card" tabindex="-1" data-contact-done hidden>${esc(done)}</p>`;
 }
-
-/**
- * The contact form of the home page (id "contact"; every footer leads to it).
- * @param {string} lang - Language code.
- * @returns {string} The section.
- */
-export function contactSection(lang) {
-  const text = (key) => esc(ui(`contact.${key}`, lang));
-  const message = formField('contact-message', ui('contact.message', lang),
-    '<textarea class="contact__input contact__input--long" id="contact-message" name="message" rows="6" required></textarea>', 'contact__field--wide');
-  return `<section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container section__head">
-        <h2 class="section__title display" id="contact-title" data-words>${text('title')}</h2>
-        <p class="section__text">${text('text')}</p>
-      </div>
-      <div class="container">
-        ${messageForm({ pageId: 'home', lang, subject: 'Mensaje', fields: `${whoFields(lang)}\n          ${message}`, send: ui('contact.send', lang), done: ui('contact.done', lang) })}
-      </div>
-    </section>`;
-}

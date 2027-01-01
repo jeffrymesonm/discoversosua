@@ -6,7 +6,7 @@ Booking is open for the five excursions, each in the way written next to it: htt
 
 Website: https://discoversosua.com/
 Made by: Discover Sosúa is made by the Discover Cabarete Sosúa team. We live in the area, and we also make the guide to Cabarete, the town next door. https://discoversosua.com/about/
-Contact: discovercabaretesosua@gmail.com, or the form at https://discoversosua.com/#contact
+Contact: discovercabaretesosua@gmail.com
 Languages: English at the root, Spanish under /es/
 About: A town in Puerto Plata province, on the north coast of the Dominican Republic, set on a sheltered bay with reefs for snorkeling and diving. Coordinates 19.749444, -70.517222.
 Sister guide, for the town 15 minutes away: Discover Cabarete, https://discovercabarete.com/

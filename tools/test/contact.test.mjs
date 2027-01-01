@@ -7,56 +7,48 @@ import vm from 'node:vm';
 import { build } from '../build.mjs';
 import { checkOutput } from '../lib/output-check.mjs';
 import { ROOT } from '../lib/image-size.mjs';
-import { BRAND, CONTACT_FORM, EMAIL, LANGS, SITE_PAGES, pageFile, relativeHref } from '../../src/site.mjs';
+import { CONTACT_FORM, EMAIL, LANGS, SITE_PAGES, pageFile } from '../../src/site.mjs';
 
 const SOURCE = fs.readFileSync(path.join(ROOT, 'assets/js/contact.js'), 'utf8');
 let outDir;
 const page = (id, lang) => fs.readFileSync(path.join(outDir, pageFile(id, lang)), 'utf8');
-const formOf = (lang) => page('home', lang).match(/<form class="contact[\s\S]*?<\/form>/)[0];
+const formOf = (lang) => page('excursions', lang).match(/<form class="contact[\s\S]*?<\/form>/)[0];
 
 before(() => {
   outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'contact-build-'));
   build({ root: ROOT, outDir });
 });
 
-test('the home page has the form, which works without JavaScript', () => {
+test('no page has the open contact form, which only brought spam: the one form left is the booking one', () => {
   assert.equal(CONTACT_FORM, 'https://formspree.io/f/xjyrjqko');
-  for (const lang of LANGS) {
-    const form = formOf(lang);
-    assert.ok(form.includes(`action="${CONTACT_FORM}" method="post"`), lang);
-    for (const name of ['name', 'email', 'message']) {
-      const [, id] = form.match(new RegExp(`<(?:input|textarea)[^>]* id="([^"]+)" name="${name}"[^>]* required`)) ?? [];
-      assert.ok(id && form.includes(`<label class="contact__label" for="${id}">`), `${lang}: ${name}`);
-    }
-    assert.match(form, /<input[^>]* name="email" type="email"/);
-    assert.match(page('home', lang), /assets\/js\/contact\.js\?v=/);
-  }
-});
-
-test('the message says which guide and language it comes from', () => {
-  for (const lang of LANGS) {
-    const form = formOf(lang);
-    assert.ok(form.includes(`name="subject" value="Mensaje desde ${BRAND} (${lang.toUpperCase()})"`), lang);
-    assert.ok(form.includes(`name="_language" value="${lang}"`), lang);
-    assert.match(form, /name="_gotcha"[^>]* tabindex="-1"/);
-  }
-});
-
-test('the footer of every page leads to the form', () => {
-  const label = { en: 'Contact', es: 'Contacto' };
   for (const p of SITE_PAGES) for (const lang of LANGS) {
     const html = page(p.id, lang);
-    const link = html.slice(html.indexOf('<footer')).match(new RegExp(`<a class="footer-link" href="([^"]*)">(?:(?!</a>)[\\s\\S])*<span>${label[lang]}</span></a>`));
-    assert.equal(link?.[1], `${relativeHref(p.id, lang, 'home', lang)}#contact`, `${p.id}/${lang}`);
+    assert.equal(html.includes(CONTACT_FORM), p.id === 'excursions', `${p.id}/${lang}`);
+    assert.doesNotMatch(html, /#contact"|id="contact"|name="message"/, `${p.id}/${lang}`);
   }
-  for (const lang of LANGS) assert.match(page('home', lang), /<section class="section" id="contact"/);
+  for (const lang of LANGS) assert.doesNotMatch(page('home', lang), /assets\/js\/contact\.js/, lang);
+  assert.doesNotMatch(fs.readFileSync(path.join(outDir, 'llms.txt'), 'utf8'), /#contact/);
 });
 
-test('the form links the privacy policy, and the policy tells what happens to a message', () => {
+test('the form tells Formspree the language of the visitor, and has the trap for robots', () => {
   for (const lang of LANGS) {
-    assert.ok(formOf(lang).includes(`href="${relativeHref('home', lang, 'privacy', lang)}#data-we-receive"`), lang);
+    assert.ok(formOf(lang).includes(`name="_language" value="${lang}"`), lang);
+    assert.match(formOf(lang), /name="_gotcha"[^>]* tabindex="-1"/);
+  }
+});
+
+test('the footer of every page gives the email address', () => {
+  for (const p of SITE_PAGES) for (const lang of LANGS) {
+    const html = page(p.id, lang);
+    assert.ok(html.slice(html.indexOf('<footer')).includes(`href="mailto:${EMAIL}"`), `${p.id}/${lang}`);
+  }
+});
+
+test('the policy tells what happens to what the form sends, and of no other form', () => {
+  for (const lang of LANGS) {
     const policy = page('privacy', lang).match(/<main[\s\S]*<\/main>/)[0];
     assert.ok(policy.includes('href="https://formspree.io/legal/privacy-policy/"'), lang);
+    assert.doesNotMatch(policy, /contact form|both forms|formulario de contacto|los dos formularios/i, lang);
     assert.doesNotMatch(policy, /no page asks for your name|ninguna página te pide|no accounts, forms|no tiene cuentas, formularios/, lang);
   }
 });
