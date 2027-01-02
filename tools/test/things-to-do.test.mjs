@@ -144,6 +144,17 @@ test('nothing on the site gives another age for Damajagua', () => {
   }
 });
 
+test('with the drought, every text about Damajagua says that only the route of 7 falls is open', () => {
+  // Until the user says that the routes of 12 and 27 are open again: then this test goes too.
+  for (const pageId of ['activities', 'excursions', 'excursions/damajagua', 'blog/damajagua']) {
+    assert.match(page(pageId, 'en'), /drought/, pageId);
+    assert.match(page(pageId, 'es'), /sequía/, pageId);
+  }
+  for (const f of fs.readdirSync(outDir, { recursive: true }).map(String).filter((x) => /\.(html|txt|xml)$/.test(x))) {
+    assert.doesNotMatch(fs.readFileSync(path.join(outDir, f), 'utf8'), /routes of 7, 12|rutas de 7, 12|12 or 27 if|12 o la de 27 si/, f);
+  }
+});
+
 test('an activity that is an excursion leads to its page, and that page to its article', () => {
   for (const lang of LANGS) {
     const card = page('activities', lang).match(/<article class="info-card card" id="damajagua"[\s\S]*?<\/article>/)[0];

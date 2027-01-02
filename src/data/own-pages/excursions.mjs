@@ -92,8 +92,8 @@ export const EXCURSION_PAGES = [
     },
     know: [
       {
-        en: '**Ask how many falls you will do.** The park is in Imbert, a little over an hour away, and there are routes of 7, 12 and 27. The one of 7 takes 2 to 3 hours and is the usual one on a first visit.',
-        es: '**Pregunta cuántos saltos van a hacer.** El parque está en Imbert, a algo más de una hora, y hay rutas de 7, 12 y 27. La de 7 toma de 2 a 3 horas y es la habitual en una primera visita.',
+        en: '**Count on 2 to 3 hours in the canyon.** That is what the route of 7 falls takes, and the park is in Imbert, a little over an hour away. If you want to do 12 or 27, ask before you book whether those routes have opened again.',
+        es: '**Calcula de 2 a 3 horas en el cañón.** Es lo que toma la ruta de 7 saltos, y el parque está en Imbert, a algo más de una hora. Si quieres hacer 12 o 27, pregunta antes de reservar si esas rutas ya abrieron.',
       },
       {
         en: '**Closed shoes that can get wet.** With sandals they don’t let you in. If you have none, they rent them at the entrance.',

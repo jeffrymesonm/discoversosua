@@ -7,6 +7,7 @@ import { build, BANNER } from '../build.mjs';
 import { SITE_PAGES, LANGS, ORIGIN, EMAIL, SISTER, basePath, pageFile, relativeHref } from '../../src/site.mjs';
 import { ownPageOf } from '../../src/data/own-pages/index.mjs';
 import { TIPS } from '../../src/data/tips.mjs';
+import { checkedOn } from '../lib/freshness.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 
 let outDir;
@@ -212,7 +213,7 @@ test('local scripts and styles carry a content version', () => {
 test('llms.txt and robots.txt', () => {
   const llms = read('llms.txt');
   for (const name of ['Punta Rusia', 'Smiley’s Bar', 'Casa Veintiuno', 'Booking is open for the five excursions', 'Book on Pop Catamaran Tours: https://popcatamarantours.com/catamaran-sosua/']) assert.ok(llms.includes(name), name);
-  for (const part of ['Facts last checked: 2026-', 'Puerto Plata province', '## Frequently asked questions', '### Is the tap water in Sosúa safe to drink?', '## Health and services', 'Centro Médico Bournigal', 'Chill & Grill: ',
+  for (const part of [`Facts last checked: ${checkedOn('home')}`, 'Puerto Plata province', '## Frequently asked questions', '### Is the tap water in Sosúa safe to drink?', '## Health and services', 'Centro Médico Bournigal', 'Chill & Grill: ',
     `Page: ${ORIGIN}/eat/`, `${ORIGIN}/es/tips/`, `Contact: ${EMAIL}`]) assert.ok(llms.includes(part), part);
   const robots = read('robots.txt');
   assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`));

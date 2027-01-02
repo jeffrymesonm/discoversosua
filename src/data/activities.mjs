@@ -163,8 +163,8 @@ export const ACTIVITIES = [
     excursion: 'damajagua',
     name: { en: 'Slide down the 27 waterfalls of Damajagua', es: 'Bajar los 27 Charcos de Damajagua' },
     body: {
-      en: 'You come down each waterfall by sliding, by jumping or, if you prefer, by a ladder. The guide, the helmet and the life jacket come with the entrance. There are routes of 7, 12 and 27 falls, and you have to be at least 12 years old.',
-      es: 'Cada salto se baja resbalando, brincando o, si prefieres, por una escalera. El guía, el casco y el chaleco van con la entrada. Hay rutas de 7, 12 y 27 saltos, y se puede ir a partir de los 12 años.',
+      en: 'You come down each waterfall by sliding, by jumping or, if you prefer, by a ladder. The guide, the helmet and the life jacket come with the entrance. Because of the drought, only the route of 7 falls is open for now. You have to be at least 12 years old.',
+      es: 'Cada salto se baja resbalando, brincando o, si prefieres, por una escalera. El guía, el casco y el chaleco van con la entrada. Por la sequía, ahora solo está abierta la ruta de 7 saltos. Se puede ir a partir de los 12 años.',
     },
     glance: {
       where: { en: 'Imbert, 57 km, a little over an hour by car', es: 'Imbert, a 57 km, algo más de una hora en carro' },
@@ -175,6 +175,7 @@ export const ACTIVITIES = [
       { url: 'https://www.godominicanrepublic.com/things-to-do/27-charcos-de-damajagua', checked },
       OSM,
       { by: 'user', checked },
+      { by: 'user', checked: '2027-01-01' }, // the drought
     ],
   },
   {
