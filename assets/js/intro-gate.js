@@ -4,7 +4,8 @@
  * template's head script.
  *
  * It plays on the first home-page view of the browser session, unless the visitor asked for
- * reduced motion or arrived through a link to a section (#guide). Then <html> gets .is-preloading
+ * reduced motion, arrived through a link to a section (#guide) or is on a phone, where the page
+ * must show as soon as it can. Then <html> gets .is-preloading
  * (the page waits behind the turquoise screen, scroll locked, at the top) and
  * window.siteReleasePage() is defined: preloader.js calls it when the window has landed. A 7 s
  * timer releases the page anyway if that never happens. Without JavaScript nothing of this runs
@@ -17,11 +18,11 @@
 
   /**
    * Whether the opening should play.
-   * @param {{isHome: boolean, hash: string, reducedMotion: boolean, seen: boolean}} visit
-   * @returns {boolean} True only for a first home-page view, without a section link or reduced motion.
+   * @param {{isHome: boolean, hash: string, reducedMotion: boolean, seen: boolean, phone: boolean}} visit
+   * @returns {boolean} True only for a first home-page view, without a section link, reduced motion or a phone.
    */
   function shouldPlay(visit) {
-    return Boolean(visit.isHome && !visit.hash && !visit.reducedMotion && !visit.seen);
+    return Boolean(visit.isHome && !visit.hash && !visit.reducedMotion && !visit.seen && !visit.phone);
   }
 
   window.DSIntro = { shouldPlay: shouldPlay };
@@ -32,9 +33,20 @@
   } catch (error) {
     seen = false;
   }
-  var reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /**
+   * Whether a media query matches now.
+   * @param {string} query - Media query.
+   * @returns {boolean} False in a browser without matchMedia.
+   */
+  function matches(query) {
+    return Boolean(window.matchMedia && window.matchMedia(query).matches);
+  }
+
+  var reducedMotion = matches('(prefers-reduced-motion: reduce)');
+  var phone = matches('(max-width: 480px)'); // the width the phone rules of styles.css use
   var hash = window.location.hash && window.location.hash.length > 1 ? window.location.hash : '';
-  if (!shouldPlay({ isHome: true, hash: hash, reducedMotion: reducedMotion, seen: seen })) return;
+  if (!shouldPlay({ isHome: true, hash: hash, reducedMotion: reducedMotion, seen: seen, phone: phone })) return;
 
   try {
     window.sessionStorage.setItem(STORAGE_KEY, '1');

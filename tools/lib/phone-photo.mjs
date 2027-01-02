@@ -4,8 +4,8 @@
  * A phone shows a photo of the site about 330 CSS pixels wide, so the whole file (up to 1920 px) is mostly
  * wasted there and delays the page. Every heavy photo of MEDIA has a copy under assets/img/phone/,
  * with the same path, made by tools/phone-photos.mjs; img() (src/components.mjs) offers it to screens
- * up to PHONE_MEDIA. The copies are the same picture: only those of the opening and the hero, which a
- * phone shows in a 4:5 frame and nowhere else, are cut to that frame.
+ * up to PHONE_MEDIA. The copies are the same picture: only the one of the hero, which a phone shows in
+ * a 4:5 frame and nowhere else, is cut to that frame.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,7 +35,7 @@ export function phoneFile(file) {
  * @returns {{width: number, height: number, crop: boolean}} Pixels; crop: cut to this shape.
  */
 export function phoneBox(file) {
-  if (file === `${FOLDER}hero-poster.webp` || file.startsWith(`${FOLDER}intro/`)) return { width: 720, height: 900, crop: true };
+  if (file === `${FOLDER}hero-poster.webp`) return { width: 720, height: 900, crop: true };
   if (file.startsWith(`${FOLDER}trail/`)) return { width: 360, height: 480, crop: false };
   return { width: 720, height: 540, crop: false };
 }

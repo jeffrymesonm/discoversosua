@@ -84,3 +84,9 @@ test('no unused scripts ship', () => {
 test('the buttons of excursion and info cards wrap on narrow phones instead of leaving their card', () => {
   assert.match(css, /\.trip__actions \.btn,\s*\.info-card__actions \.btn\s*{[^}]*max-width:\s*100%[^}]*white-space:\s*normal/);
 });
+
+test('the text does not move when its font arrives: the one shown meanwhile takes the same room', () => {
+  const face = css.match(/@font-face\s*{[^}]*font-family: "Inter Fallback";[^}]*}/)?.[0] ?? '';
+  for (const part of [/src: local\("Arial"\), local\("Roboto"\);/, /size-adjust: 107%;/, /ascent-override:/, /descent-override:/, /line-gap-override: 0%;/]) assert.match(face, part);
+  assert.match(css, /--font-body: "Inter", "Inter Fallback", /);
+});

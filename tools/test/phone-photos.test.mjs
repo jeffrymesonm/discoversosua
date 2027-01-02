@@ -45,7 +45,8 @@ test('no version for phones is left over', () => {
   }
 });
 
-test('a phone shows the same part of the photo: only the photos of the 4:5 frame are cropped', () => {
+test('a phone shows the same part of the photo: only the hero, in its 4:5 frame, is cropped', () => {
+  assert.deepEqual(heavy.filter((file) => phoneBox(file).crop), [HERO]);
   for (const file of heavy) {
     const phone = imageSize(phoneFile(file));
     const original = imageSize(file);

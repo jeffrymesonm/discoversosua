@@ -25,6 +25,17 @@
   font-display: swap;
 }
 
+/* Shown until Inter arrives: a font of the device, stretched to Inter's width and height, so the lines
+   do not break elsewhere when it is swapped (Arial: Windows, Apple; Roboto: Android). */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Roboto");
+  size-adjust: 107%;
+  ascent-override: 90.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
 /* ============ Tokens ============ */
 :root {
   --color-bg: #f5f0e8;
@@ -35,7 +46,7 @@
   --color-accent-dark: #095a62;
   --color-muted: rgba(18, 40, 43, 0.72); /* AA (≥ 4.5:1) on the page and on cards */
 
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Shantell Sans", "Segoe Print", "Bradley Hand", cursive;
   /* Shantell Sans axes: informal letterforms and a bouncing baseline (more bounce on wordmarks). */
   --display-axes: "INFM" 100, "BNCE" 60, "SPAC" 0;
@@ -3231,6 +3242,25 @@ button.footer-link {
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Phones get no opening (intro-gate.js) and no entrance either: the hero is there from the first paint.
+   Only the title waits for html.hero-in, because fit-text.js has to measure it first. */
+@media (max-width: 480px) {
+  .js .hero__media,
+  .js .hero__actions,
+  .js .float-card__inner,
+  .js .hero__text .word {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    scale: 1;
+    transition: none;
+  }
+
+  .js .hero__title {
+    transition: none;
+  }
 }
 
 /* ============ Reduced motion: everything is shown at once, nothing drifts ============ */
