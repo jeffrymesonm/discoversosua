@@ -3,7 +3,8 @@
  * display face, framed hero, photo trail and filterable grid, recoloured for the sea.
  * Order: fonts · tokens · base · shared pieces (card, buttons, label) · backdrop · nav + menu ·
  * hero · mood (photo trail) · guide grid · booking form · footer · animation states · reduced motion.
- * The pages' own blocks (page header, info cards, tables) come at the end.
+ * The pages' own blocks (page header, info cards, tables), the blog and the page of each excursion and
+ * activity come at the end.
  * Breakpoints (min-width): 768 md · 1024 lg · 1280 xl · 1536 2xl.
  */
 
@@ -2901,6 +2902,131 @@ button.footer-link {
   }
 
   .toc {
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+
+/* ============ The page of each excursion and activity ============ */
+
+/* Titles of the lists that lead to those pages. */
+.info-card__title a,
+.trip__title a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.info-card__title a:hover,
+.trip__title a:hover {
+  color: var(--color-accent-dark);
+  text-decoration-color: currentColor;
+}
+
+/* The essentials and the text: one above the other on phones, side by side from 1024 px. */
+.own__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-block: 2.5rem 1rem;
+}
+
+.own__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xl);
+}
+
+.own__card-title {
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.own__glance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.own__glance dt {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.own__glance dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.own__note {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.own__prices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+}
+
+.own__prices .table-wrap {
+  padding: 0;
+  border-radius: 0; /* the corner would cut the first letter of the caption */
+}
+
+/* In line with the cells of the table, which have that space at the sides. */
+.own__prices .source-note {
+  padding-left: 0.35rem;
+  font-size: 0.9rem;
+}
+
+/* The photos of the boats are a list of pictures, not of lines of text. */
+.prose .boats {
+  display: grid;
+  gap: var(--gap);
+  padding-left: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .prose .boats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  /* The name beside the photo: some photos are too small for the whole width. */
+  .page-hero--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3.5rem;
+  }
+
+  .page-hero--split .page-hero__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .own__body {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .own__body--plain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .own__card {
     position: sticky;
     top: 6.5rem;
   }

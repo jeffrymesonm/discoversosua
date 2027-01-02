@@ -54,8 +54,8 @@ export const post = {
           ],
         } },
         { p: {
-          en: 'That is about 180 km and 4 hours without stops. Motorbikes, speed bumps and trucks slow you down, so leave early and arrive in daylight. [Laguna Dudú and Playa Grande](page:activities#laguna-dudu-playa-grande) are on the way and make a good break.',
-          es: 'Son unos 180 km y 4 horas sin paradas. Las motos, los policías acostados y los camiones retrasan, así que sal temprano y llega de día. [La laguna Dudú y Playa Grande](page:activities#laguna-dudu-playa-grande) quedan de camino y son una buena parada.',
+          en: 'That is about 180 km and 4 hours without stops. Motorbikes, speed bumps and trucks slow you down, so leave early and arrive in daylight. [Laguna Dudú and Playa Grande](page:activities/laguna-dudu-playa-grande) are on the way and make a good break.',
+          es: 'Son unos 180 km y 4 horas sin paradas. Las motos, los policías acostados y los camiones retrasan, así que sal temprano y llega de día. [La laguna Dudú y Playa Grande](page:activities/laguna-dudu-playa-grande) quedan de camino y son una buena parada.',
         } },
       ],
     },
@@ -103,8 +103,8 @@ export const post = {
       heading: { en: 'Is one day enough?', es: '¿Alcanza con un día?' },
       body: [
         { p: {
-          en: 'On your own, hardly: it is about eight hours of road there and back. Sleep there at least one night. In whale season, from January to March, [an organized trip](page:activities#whale-watching) is the practical way to do it in a day.',
-          es: 'Por tu cuenta, apenas: son unas ocho horas de carretera entre ida y vuelta. Duerme allá al menos una noche. En temporada de ballenas, de enero a marzo, lo práctico para ir en el día es [una excursión organizada](page:activities#whale-watching).',
+          en: 'On your own, hardly: it is about eight hours of road there and back. Sleep there at least one night. In whale season, from January to March, [an organized trip](page:activities/whale-watching) is the practical way to do it in a day.',
+          es: 'Por tu cuenta, apenas: son unas ocho horas de carretera entre ida y vuelta. Duerme allá al menos una noche. En temporada de ballenas, de enero a marzo, lo práctico para ir en el día es [una excursión organizada](page:activities/whale-watching).',
         } },
       ],
     },

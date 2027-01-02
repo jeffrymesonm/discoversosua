@@ -88,8 +88,8 @@ export const post = {
           es: 'Cancelar es gratis hasta 24 horas antes. Pasado ese plazo cobran la mitad, y en las dos últimas horas el precio entero.',
         } },
         { p: {
-          en: 'If an hour and a half is enough and you want to be picked up at your hotel with everything arranged, look at [the ride on our excursions page](page:excursions#horseback). It is a different one, with its own price list.',
-          es: 'Si te basta con hora y media y quieres que te recojan en el hotel con todo organizado, mira [la cabalgata de nuestra página de excursiones](page:excursions#horseback). Es otra distinta, con su propia lista de precios.',
+          en: 'If an hour and a half is enough and you want to be picked up at your hotel with everything arranged, look at [the ride of our excursions](page:excursions/horseback). It is a different one, with its own price list.',
+          es: 'Si te basta con hora y media y quieres que te recojan en el hotel con todo organizado, mira [la cabalgata de nuestras excursiones](page:excursions/horseback). Es otra distinta, con su propia lista de precios.',
         } },
       ],
     },

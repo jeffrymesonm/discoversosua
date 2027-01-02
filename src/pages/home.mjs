@@ -20,6 +20,7 @@ import { RESTAURANTS, OTHER_PLACES } from '../data/restaurants.mjs';
 import { VENUES, DAY_NAMES, musicDays, venueDays } from '../data/music.mjs';
 import { ACTIVITIES } from '../data/activities.mjs';
 import { EXCURSIONS } from '../data/excursions.mjs';
+import { activityPageId, excursionPageId } from '../data/own-pages/index.mjs';
 import { POSTS } from '../data/blog/index.mjs';
 
 /** Photos of the pointer trail (drawings where there is none yet). */
@@ -91,11 +92,11 @@ function guideCards(lang) {
     }))),
     ...VENUES.map((v) => ({ category: 'live-music', href: to(lang, 'live-music', v.id), title: v.name, meta: venueNights(v.id, lang), mark: venueMark(v.id, lang) })),
     ...ACTIVITIES.filter((a) => a.photo && !a.trip && !a.closed).map((a) => ({
-      category: 'activities', href: to(lang, 'activities', a.id), title: t(a.name, lang),
+      category: 'activities', href: to(lang, activityPageId(a)), title: t(a.name, lang),
       meta: ui('nav.activities', lang), photo: a.photo.src,
     })),
     ...EXCURSIONS.map((e) => ({
-      category: 'excursions', href: to(lang, 'excursions', e.id), title: t(e.name, lang),
+      category: 'excursions', href: to(lang, excursionPageId(e)), title: t(e.name, lang),
       meta: `${ui('excursions.from', lang)} ${formatUsd(e.from.usd)}`, photo: e.photo.src,
     })),
   ];
@@ -128,7 +129,7 @@ export function render(lang) {
       </div>
 
       <div class="float-card float-card--left" data-float="1">
-        <a class="float-card__inner card" href="${to(lang, 'activities', 'snorkel-diving')}">
+        <a class="float-card__inner card" href="${to(lang, 'activities/snorkel-diving')}">
           ${img({ file: 'assets/img/snorkel.webp', lang, prefix, className: 'float-card__img', decorative: true })}
           <p class="label card glass"><span class="label__text display">${esc(ui('home.snorkelCard', lang))}</span></p>
         </a>
@@ -205,7 +206,7 @@ export function render(lang) {
       <div class="container">
         <ul class="highlight-grid highlight-grid--five">
           ${EXCURSIONS.map((e, i) => `<li data-reveal style="--delay: ${i * 80}ms">
-            <a class="guide-item__card card" href="${to(lang, 'excursions', e.id)}">
+            <a class="guide-item__card card" href="${to(lang, excursionPageId(e))}">
               ${img({ file: e.photo.src, lang, prefix, className: 'guide-item__img', decorative: true })}
               <span class="guide-item__body">
                 <span class="guide-item__title display">${esc(t(e.name, lang))}</span>

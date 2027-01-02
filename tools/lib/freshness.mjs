@@ -17,6 +17,7 @@ import { SERVICES } from '../../src/data/services.mjs';
 import { TIPS, USEFUL_SITES } from '../../src/data/tips.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
 import { POSTS, postOf } from '../../src/data/blog/index.mjs';
+import { ownPageOf } from '../../src/data/own-pages/index.mjs';
 import { ABOUT } from '../../src/data/about.mjs';
 import { PRIVACY } from '../../src/data/privacy.mjs';
 
@@ -31,6 +32,17 @@ const PAGE_DATA = {
   tips: [...TIPS, ...USEFUL_SITES],
   blog: POSTS,
 };
+
+/**
+ * The entries behind a page that is not in the menu: the post or, for the page of an excursion or an
+ * activity, its own entry and those of what it shows.
+ * @param {string} pageId - Page id.
+ * @returns {object[]} Entries.
+ */
+function entriesOf(pageId) {
+  const own = ownPageOf(pageId);
+  return [postOf(pageId), own, own?.excursion, own?.activity].filter(Boolean);
+}
 
 /**
  * Every `checked` date of some entries: theirs, and their sources'.
@@ -53,7 +65,7 @@ export function checkedOn(pageId) {
   if (text) return text.updated;
   const entries = pageId === 'home'
     ? [SOSUA, ...Object.values(PAGE_DATA).flat(), ...PAGES.flatMap((p) => faqsOf(p.id))]
-    : [...(PAGE_DATA[pageId] || [postOf(pageId)].filter(Boolean)), ...faqsOf(pageId)];
+    : [...(PAGE_DATA[pageId] || entriesOf(pageId)), ...faqsOf(pageId)];
   const dates = datesOf(entries).sort();
   if (!dates.length) throw new Error(`No checked date for page ${pageId}`);
   return dates[dates.length - 1];

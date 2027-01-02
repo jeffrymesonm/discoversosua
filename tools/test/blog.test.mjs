@@ -78,7 +78,7 @@ test('the horse ranch: its seven rides with their prices, the pickup in Sosúa a
   assert.deepEqual(table.rows.map((row) => row[2]), RANCH_RIDES.map((usd) => `US$${usd}`));
   for (const lang of LANGS) {
     const html = unescape(page(postPageId(post.id), lang));
-    for (const text of ['105 kg', 'Veragua', 'href="https://www.ranchoelcontento.com/kontakt/"', `href="${relativeHref(postPageId(post.id), lang, 'excursions', lang)}#horseback"`]) assert.ok(html.includes(text), `${lang}: ${text}`);
+    for (const text of ['105 kg', 'Veragua', 'href="https://www.ranchoelcontento.com/kontakt/"', `href="${relativeHref(postPageId(post.id), lang, 'excursions/horseback', lang)}"`]) assert.ok(html.includes(text), `${lang}: ${text}`);
     for (const usd of [20, Math.min(...RANCH_RIDES), Math.max(...RANCH_RIDES)]) assert.ok(post.answer[lang].includes(`US$${usd}`), `${lang}: ${usd}`);
   }
 });
@@ -182,7 +182,7 @@ test('every link to a part of a page finds it', () => {
   for (const p of SITE_PAGES) for (const lang of LANGS) {
     const file = pageFile(p.id, lang);
     for (const [, href, anchor] of read(file).matchAll(/<a\b[^>]*href="([^"#:]*)#([^"]+)"/g)) {
-      const target = href ? path.posix.join(path.posix.dirname(file), href, 'index.html') : file;
+      const target = href ? path.posix.join(path.posix.dirname(file), href.split('?')[0], 'index.html') : file;
       assert.ok(idsOf(target).has(anchor), `${file}: ${href}#${anchor}`);
     }
   }

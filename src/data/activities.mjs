@@ -12,7 +12,6 @@
  *   the list in its JSON-LD. Distances and driving times: OpenStreetMap, from the center of Sosúa.
  * - "excursion": it is one of the guide's excursions, by id. Its photo and its price come from
  *   there, so no price is written here.
- * - "post": the article that tells more, by id.
  * - "closed": it cannot be visited for now (the user, 2026-12-27). It has no "glance", so it is not on
  *   the list of things to do, and the home page leaves it out; its card stays and says so.
  * Photo alt texts live in media.mjs, next to the file they describe.
@@ -79,7 +78,6 @@ export const ACTIVITIES = [
       when: { en: 'March to September, in the morning', es: 'De marzo a septiembre, por la mañana' },
       cost: { en: 'Free with your own mask; dives are paid', es: 'Gratis con tu máscara; las inmersiones se pagan' },
     },
-    post: 'reefs',
     photo: { src: 'assets/img/activities/snorkel-diving.webp' },
     sources: [GODR_BEACH, GODR_WALL, DRR],
   },
@@ -92,7 +90,6 @@ export const ACTIVITIES = [
       en: 'Closed for now. In the 1940s, Jewish refugees who had fled Nazi Europe settled in Sosúa and built up its dairy and meat industry. The museum, beside the synagogue, tells their story with photographs and letters. In 2026 the government gave the first money to renovate it.',
       es: 'Cerrado por el momento. En los años 40, refugiados judíos que huyeron de la Europa nazi se establecieron en Sosúa y levantaron su industria de lácteos y carne. El museo, junto a la sinagoga, cuenta su historia con fotografías y cartas. En 2026 el Gobierno entregó los primeros fondos para renovarlo.',
     },
-    post: 'history',
     photo: { src: 'assets/img/activities/jewish-museum.webp' },
     sources: [GODR_MUSEUM, WIKIPEDIA, DRR, { url: 'https://adssosua.com/gobierno-entrega-rd25-millones/', checked }, { by: 'user', checked }],
   },
@@ -164,11 +161,10 @@ export const ACTIVITIES = [
     bookable: false,
     trip: true,
     excursion: 'damajagua',
-    post: 'damajagua',
     name: { en: 'Slide down the 27 waterfalls of Damajagua', es: 'Bajar los 27 Charcos de Damajagua' },
     body: {
-      en: 'A river in a narrow canyon, with waterfalls that you come down by sliding, jumping or, if you prefer, by a ladder. The guide, the helmet and the life jacket come with the entrance. There are routes of 7, 12 and 27 falls, and you have to be at least 12 years old.',
-      es: 'Un río dentro de un cañón estrecho, con saltos que se bajan resbalando, brincando o, si prefieres, por una escalera. El guía, el casco y el chaleco van con la entrada. Hay rutas de 7, 12 y 27 saltos, y se puede ir a partir de los 12 años.',
+      en: 'You come down each waterfall by sliding, by jumping or, if you prefer, by a ladder. The guide, the helmet and the life jacket come with the entrance. There are routes of 7, 12 and 27 falls, and you have to be at least 12 years old.',
+      es: 'Cada salto se baja resbalando, brincando o, si prefieres, por una escalera. El guía, el casco y el chaleco van con la entrada. Hay rutas de 7, 12 y 27 saltos, y se puede ir a partir de los 12 años.',
     },
     glance: {
       where: { en: 'Imbert, 57 km, a little over an hour by car', es: 'Imbert, a 57 km, algo más de una hora en carro' },
@@ -255,7 +251,6 @@ export const ACTIVITIES = [
     id: 'scuba-diving',
     bookable: true,
     booking: { site: 'Superior Dive', url: { en: 'https://superiordivesosua.com/scuba-diving-in-sosua-contact-us-at-superior-dive-sosua/', es: 'https://superiordivesosua.com/scuba-diving-in-sosua-contact-us-at-superior-dive-sosua/' } },
-    post: 'reefs',
     name: { en: 'Scuba diving with Superior Dive', es: 'Buceo con Superior Dive' },
     body: {
       en: 'Superior Dive is a dive center beside Playa Sosúa. If you have never dived, you can try it in one day: a lesson on land, practice in shallow water and a dive on the reef with your instructor. If you are certified, you go out in a small group, and there are courses to get your card. Always book ahead.',
@@ -294,7 +289,6 @@ export const ACTIVITIES = [
     id: 'horse-ranch',
     bookable: true,
     booking: { site: 'Rancho El Contento', url: { en: 'https://www.ranchoelcontento.com/kontakt/', es: 'https://www.ranchoelcontento.com/kontakt/' } },
-    post: 'horse-ranch',
     name: { en: 'Horse rides at Rancho El Contento', es: 'A caballo en Rancho El Contento' },
     body: {
       en: 'Seven rides, from an hour on the beach to a whole day between mountains, river and waterfall, on horses that live loose in a herd. Most are open to beginners, and there is one without galloping for families. They pick you up in Sosúa if you are two or more. Write in English or Spanish, the day before at the latest.',

@@ -61,12 +61,12 @@ export const post = {
           ],
         } },
         { p: {
-          en: 'Caletón and Playa Grande fit in one day, with [the boat of Laguna Gri-Gri](page:activities#rio-san-juan) in the middle. For Cabarete a [guagua](page:getting-around) is enough.',
-          es: 'Caletón y Playa Grande caben en un mismo día, con [el bote de la Laguna Gri-Gri](page:activities#rio-san-juan) en medio. Para Cabarete basta una [guagua](page:getting-around).',
+          en: 'Caletón and Playa Grande fit in one day, with [the boat of Laguna Gri-Gri](page:activities/rio-san-juan) in the middle. For Cabarete a [guagua](page:getting-around) is enough.',
+          es: 'Caletón y Playa Grande caben en un mismo día, con [el bote de la Laguna Gri-Gri](page:activities/rio-san-juan) en medio. Para Cabarete basta una [guagua](page:getting-around).',
         } },
         { p: {
-          en: 'Playa Dorada is also where the [Puerto Plata City Tour](page:excursions#city-tour) ends, with free time on the sand before the ride back to your hotel.',
-          es: 'En Playa Dorada termina también el [City Tour por Puerto Plata](page:excursions#city-tour), con tiempo libre en la arena antes de volver a tu hotel.',
+          en: 'Playa Dorada is also where the [Puerto Plata City Tour](page:excursions/city-tour) ends, with free time on the sand before the ride back to your hotel.',
+          es: 'En Playa Dorada termina también el [City Tour por Puerto Plata](page:excursions/city-tour), con tiempo libre en la arena antes de volver a tu hotel.',
         } },
       ],
     },

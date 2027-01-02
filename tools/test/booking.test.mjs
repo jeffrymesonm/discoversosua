@@ -9,6 +9,7 @@ import { checkOutput } from '../lib/output-check.mjs';
 import { excursionListNode } from '../lib/schema.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
+import { excursionPageId } from '../../src/data/own-pages/index.mjs';
 import { BOOKING_WHATSAPP, BRAND, CONTACT_FORM, EMAIL, LANGS, ORIGIN, pageFile, pagePath, relativeHref } from '../../src/site.mjs';
 
 const SOURCE = fs.readFileSync(path.join(ROOT, 'assets/js/booking.js'), 'utf8');
@@ -79,7 +80,7 @@ test('next to the form, the WhatsApp number and the email can be read', () => {
 });
 
 test('search engines and assistants learn where each excursion is booked', () => {
-  const offers = Object.fromEntries(excursionListNode('es').itemListElement.map(({ item }) => [item['@id'].split('#')[1], item.offers.url]));
+  const offers = Object.fromEntries(excursionListNode('es').itemListElement.map(({ item }) => [EXCURSIONS.find((e) => item.url === `${ORIGIN}${pagePath(excursionPageId(e), 'es')}`).id, item.offers.url]));
   for (const id of OURS) assert.equal(offers[id], `${ORIGIN}${pagePath('excursions', 'es')}#book`);
   assert.match(offers.catamaran, /^https:\/\/popcatamarantours\.com\/es\//);
   const llms = fs.readFileSync(path.join(outDir, 'llms.txt'), 'utf8');
@@ -104,8 +105,9 @@ test('the WhatsApp of the excursions passes the last check, with or without a me
 });
 
 /** Runs assets/js/booking.js in a fake browser on the evening of 5 January 2027, local time. */
-function run() {
-  const [excursion, day] = [{ value: '' }, { min: '' }];
+function run(search = '') {
+  const options = [['', null], ['City Tour', 'city-tour'], ['Cabalgata', 'horseback']].map(([value, id]) => ({ value, getAttribute: () => id }));
+  const [excursion, day] = [{ value: '', options }, { min: '' }];
   const buttons = ['City Tour', 'Cabalgata'].map((name) => ({
     getAttribute: () => name,
     addEventListener(type, listener) { this.click = listener; },
@@ -115,7 +117,7 @@ function run() {
     querySelectorAll: () => buttons,
   };
   const Date = class { getFullYear() { return 2027; } getMonth() { return 0; } getDate() { return 5; } };
-  vm.runInContext(SOURCE, vm.createContext({ document, Date }));
+  vm.runInContext(SOURCE, vm.createContext({ document, Date, window: { location: { search } } }));
   return { excursion, day, buttons };
 }
 
@@ -124,6 +126,12 @@ test('the button of a card chooses its excursion in the form', () => {
   assert.equal(excursion.value, '');
   buttons[1].click();
   assert.equal(excursion.value, 'Cabalgata');
+});
+
+test('whoever comes from the page of an excursion finds it chosen, and an unknown one chooses none', () => {
+  assert.equal(run('?excursion=horseback').excursion.value, 'Cabalgata');
+  assert.equal(run('?utm_source=x&excursion=city-tour').excursion.value, 'City Tour');
+  for (const search of ['?excursion=nope', '?excursion=', '?other=horseback']) assert.equal(run(search).excursion.value, '', search);
 });
 
 test('no day before today, the visitor’s own today, can be asked for', () => {

@@ -1,7 +1,9 @@
 /**
- * rich-text.mjs — The little markup the blog posts use inside their texts:
+ * rich-text.mjs — The little markup that the blog posts and the pages of the excursions and activities
+ * use inside their texts:
  * - **bold**;
- * - [text](page:activities#jewish-museum), a page of the guide, optionally one of its anchors;
+ * - [text](page:activities/jewish-museum) or [text](page:tips#sea), a page of the guide, optionally
+ *   one of its anchors;
  * - [text](post:history), another post;
  * - [text](https://…), another site.
  * Links between pages are written by id, so a renamed page or post breaks the build, not the link.
@@ -22,7 +24,7 @@ const BOLD = /\*\*([^*]+)\*\*/g;
  */
 function hrefOf(target, { pageId, lang }) {
   if (target.startsWith('https://')) return target;
-  const [, kind, id, anchor] = target.match(/^(page|post):([a-z-]+)(#[a-z0-9-]+)?$/) ?? [];
+  const [, kind, id, anchor] = target.match(/^(page|post):([a-z/-]+)(#[a-z0-9-]+)?$/) ?? [];
   if (!kind) throw new Error(`${pageId}: unknown link target ${target}`);
   return relativeHref(pageId, lang, kind === 'post' ? postPageId(id) : id, lang) + (anchor ?? '');
 }

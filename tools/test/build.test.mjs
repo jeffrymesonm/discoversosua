@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { build, BANNER } from '../build.mjs';
-import { SITE_PAGES, LANGS, ORIGIN, EMAIL, SISTER, basePath, pageFile } from '../../src/site.mjs';
+import { SITE_PAGES, LANGS, ORIGIN, EMAIL, SISTER, basePath, pageFile, relativeHref } from '../../src/site.mjs';
+import { ownPageOf } from '../../src/data/own-pages/index.mjs';
 import { TIPS } from '../../src/data/tips.mjs';
 import { ROOT } from '../lib/image-size.mjs';
 
@@ -23,8 +24,8 @@ before(() => {
   ({ files } = build({ root: ROOT, outDir }));
 });
 
-test('writes the 46 pages and the site files', () => {
-  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 46);
+test('writes the 84 pages and the site files', () => {
+  assert.equal(files.filter((f) => f.endsWith('index.html')).length, 84);
   for (const p of SITE_PAGES) for (const l of LANGS) assert.ok(files.includes(pageFile(p.id, l)), pageFile(p.id, l));
   for (const f of ['404.html', 'sitemap.xml', 'robots.txt', 'llms.txt', 'feed.xml', 'es/feed.xml']) assert.ok(files.includes(f), f);
 });
@@ -97,21 +98,21 @@ test('activities: the label only on the four the user will sell', () => {
   assert.match(page('activities', 'es'), /id="dance-classes"[\s\S]*?<a class="btn btn--primary" href="https:\/\/salsabachatacabarete\.com\/" rel="noopener">Reservar en Salsa Bachata Cabarete<\/a>/);
 });
 
-test('diving is booked on the site of Superior Dive, and its card leads to the article too', () => {
+test('diving is booked on the site of Superior Dive, and its card leads to its page', () => {
   const card = (lang) => page('activities', lang).match(/<article class="info-card card" id="scuba-diving"[\s\S]*?<\/article>/)[0];
   assert.match(card('en'), /<a class="btn btn--primary" href="https:\/\/superiordivesosua\.com\/[^"]+" rel="noopener">Book on Superior Dive<\/a>/);
   assert.match(card('es'), /<a class="btn btn--primary" href="https:\/\/superiordivesosua\.com\/[^"]+" rel="noopener">Reservar en Superior Dive<\/a>/);
-  assert.match(card('en'), /href="[^"]*blog\/snorkeling-and-diving-in-sosua\/"/);
-  assert.match(card('es'), /href="[^"]*blog\/snorkel-y-buceo-en-sosua\/"/);
+  assert.match(card('en'), /href="[^"]*scuba-diving-superior-dive\/"/);
+  assert.match(card('es'), /href="[^"]*buceo-superior-dive\/"/);
   assert.match(read('llms.txt'), /Scuba diving with Superior Dive: .*Book on Superior Dive: https:\/\/superiordivesosua\.com\//);
 });
 
-test('the horse ranch is booked on its contact page, and its card leads to the article', () => {
+test('the horse ranch is booked on its contact page, and its card leads to its page', () => {
   const card = (lang) => page('activities', lang).match(/<article class="info-card card" id="horse-ranch"[\s\S]*?<\/article>/)[0];
   assert.match(card('en'), /<a class="btn btn--primary" href="https:\/\/www\.ranchoelcontento\.com\/kontakt\/" rel="noopener">Book on Rancho El Contento<\/a>/);
   assert.match(card('es'), /<a class="btn btn--primary" href="https:\/\/www\.ranchoelcontento\.com\/kontakt\/" rel="noopener">Reservar en Rancho El Contento<\/a>/);
-  assert.match(card('en'), /href="[^"]*blog\/horseback-riding-near-sosua\/"/);
-  assert.match(card('es'), /href="[^"]*blog\/montar-a-caballo-cerca-de-sosua\/"/);
+  assert.match(card('en'), /href="[^"]*horse-ranch-el-contento\/"/);
+  assert.match(card('es'), /href="[^"]*rancho-el-contento\/"/);
 });
 
 test('live music: the three days in order, each with its places, and where the nights come from', () => {
@@ -233,8 +234,10 @@ test('every page: one JSON-LD graph whose questions are the visible ones', () =>
     const webPage = nodes.find((n) => [].concat(n['@type']).includes('WebPage'));
     assert.ok(webPage && nodes.some((n) => n['@type'] === 'BreadcrumbList'), `${p.id}/${l}`);
     const visible = [...html.matchAll(/<h3 class="faq__question">([^<]+)<\/h3>/g)].map((m) => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
-    assert.equal(visible.length > 0, !['blog', 'about', 'privacy'].includes(p.id), `${p.id}/${l}`);
-    assert.deepEqual((webPage.mainEntity ?? []).map((q) => q.name), visible, `${p.id}/${l}`);
+    // The page of an excursion or a place has that as its main entity, not questions.
+    const own = Boolean(ownPageOf(p.id));
+    assert.equal(visible.length > 0, !own && !['blog', 'about', 'privacy'].includes(p.id), `${p.id}/${l}`);
+    assert.deepEqual((own ? [] : webPage.mainEntity ?? []).map((q) => q.name), visible, `${p.id}/${l}`);
   }
 });
 
@@ -301,14 +304,14 @@ test('a card without a photo of its place shows an icon', () => {
   }
 });
 
-test('Creative Commons photos carry their author and license, with links on their own page', () => {
+test('Creative Commons photos carry their author and license, with links outside the home page', () => {
   const credits = { 'playa-alicia': ['Phyrexian', 'CC BY-SA 4.0', 'by-sa/4.0'], 'jewish-museum': ['Phyrexian', 'CC BY-SA 4.0', 'by-sa/4.0'], 'snorkel-diving': ['Rob', 'CC BY 2.0', 'by/2.0'] };
   for (const [id, [author, license, slug]] of Object.entries(credits)) {
     for (const [lang, label, cropped] of [['en', 'Photo', 'cropped'], ['es', 'Foto', 'recortada']]) {
       assert.match(activityCard(id, lang), new RegExp(`${label}: <a href="https://commons\\.wikimedia\\.org/[^"]+" rel="noopener">${author}</a>, <a href="https://creativecommons\\.org/licenses/${slug}/" rel="noopener">${license}</a>, ${cropped}<`), `${id}/${lang}`);
       if (id === 'jewish-museum') continue; // Closed for now, so the home page leaves it out.
       const home = page('home', lang);
-      assert.match(home, new RegExp(`activities/#${id}"[\\s\\S]*?<span class="photo-note">${label}: ${author}, ${license}, ${cropped}</span>[\\s\\S]*?</a>`), `home ${id}/${lang}`);
+      assert.match(home, new RegExp(`href="${relativeHref('home', lang, `activities/${id}`, lang)}"[\\s\\S]*?<span class="photo-note">${label}: ${author}, ${license}, ${cropped}</span>[\\s\\S]*?</a>`), `home ${id}/${lang}`);
     }
   }
 });
@@ -319,7 +322,10 @@ test('the top 5 shows no rank numbers', () => {
 });
 
 test('nothing left of the Cabarete guide: its places, its dance nights, its opening', () => {
+  // The page about going to Cabarete names two of its beaches, and that is all.
+  const visit = LANGS.map((l) => pageFile('activities/cabarete', l));
   for (const file of files.filter((f) => /\.(html|txt|css)$/.test(f))) {
-    assert.doesNotMatch(read(file), /Ojo Club|Novus|Ultra Infinity|Kite Beach|Encuentro|El Choco|Casita de Papi|--kite-|dc-intro|Master of the Ocean/, file);
+    const text = visit.includes(file) ? read(file).replace(/Kite Beach|Playa Encuentro/g, '') : read(file);
+    assert.doesNotMatch(text, /Ojo Club|Novus|Ultra Infinity|Kite Beach|Encuentro|El Choco|Casita de Papi|--kite-|dc-intro|Master of the Ocean/, file);
   }
 });

@@ -4,6 +4,7 @@ import { seoHeadTags, sitemapXml, jsonLdScript, absoluteUrl } from '../lib/seo.m
 import { breadcrumbNode, organizationNode, websiteNode, restaurantListNode, excursionListNode, placeNode, webPageNode, venueListNode } from '../lib/schema.mjs';
 import { checkedOn } from '../lib/freshness.mjs';
 import { SITE_PAGES, PAGES, LEGAL_PAGES, LANGS, ORIGIN } from '../../src/site.mjs';
+import { ownPageOf } from '../../src/data/own-pages/index.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
@@ -18,10 +19,10 @@ test('canonical and reciprocal hreflang alternates', () => {
   assert.ok(tags.includes('<meta property="og:locale" content="es_ES">'));
 });
 
-test('sitemap lists the 46 pages, each with the day its facts were checked', () => {
+test('sitemap lists the 84 pages, each with the day its facts were checked', () => {
   const xml = sitemapXml();
-  assert.equal((xml.match(/<loc>/g) || []).length, 46);
-  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 46);
+  assert.equal((xml.match(/<loc>/g) || []).length, 84);
+  assert.equal((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, 84);
   assert.ok(xml.includes(`<loc>${ORIGIN}/getting-around/</loc>\n    <lastmod>${checkedOn('getting-around')}</lastmod>`));
 });
 
@@ -54,7 +55,7 @@ test('Sosúa is identified by Wikipedia and Wikidata, with its coordinates and p
   assert.deepEqual([place.geo.latitude, place.geo.longitude], [19.749444, -70.517222]);
   assert.equal(place.containedInPlace.name, 'Puerto Plata');
   assert.deepEqual(place.includesAttraction.map((a) => a.url), [
-    `${ORIGIN}/activities/#playa-sosua`, `${ORIGIN}/activities/#playa-alicia`]);
+    `${ORIGIN}/activities/playa-sosua/`, `${ORIGIN}/activities/playa-alicia/`]);
   assert.equal(placeNode('es')['@id'], place['@id']);
 });
 
@@ -62,12 +63,13 @@ test('every page is a dated WebPage about Sosúa, with its questions', () => {
   for (const p of SITE_PAGES) for (const lang of LANGS) {
     const node = webPageNode({ pageId: p.id, lang, title: 'T', description: 'D', image: 'assets/img/hero-poster.webp' });
     const questions = faqsOf(p.id).length;
-    // Only the list of posts, "About us" and the privacy policy have no questions of their own.
-    assert.equal(questions > 0, !['blog', 'about', 'privacy'].includes(p.id), p.id);
+    // The list of posts, the page of each excursion and activity, "About us" and the privacy policy have no questions.
+    const own = Boolean(ownPageOf(p.id));
+    assert.equal(questions > 0, !own && !['blog', 'about', 'privacy'].includes(p.id), p.id);
     assert.deepEqual(node['@type'], questions ? ['WebPage', 'FAQPage'] : 'WebPage', p.id);
     assert.equal(node.dateModified, checkedOn(p.id));
     assert.equal(node.inLanguage, lang);
-    assert.equal((node.mainEntity ?? []).length, questions);
+    if (!own) assert.equal((node.mainEntity ?? []).length, questions);
     assert.ok(node.speakable.cssSelector.length > 0);
     assert.equal(node.primaryImageOfPage.width, 1394);
   }

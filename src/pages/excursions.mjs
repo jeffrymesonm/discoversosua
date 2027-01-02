@@ -1,16 +1,18 @@
 /**
- * excursions.mjs — /excursions/: the five excursions with their lowest price, the full price table
- * and how to book each one: the catamaran on its own site, and the others with the guide, by the form
- * under the list (contact.js sends it, booking.js helps to fill it in), WhatsApp or email.
+ * excursions.mjs — /excursions/: the five excursions with their lowest price, the full price table,
+ * the way to the page of each one (own-page.mjs, which uses the same pieces) and how to book it: the
+ * catamaran on its own site, and the others with the guide, by the form under the list (contact.js
+ * sends it, booking.js helps to fill it in), WhatsApp or email.
  * No deposits, payment methods or boat details beyond the table.
  */
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { excursionListNode } from '../../tools/lib/schema.mjs';
 import { pageHero, nextLinks, img, bookingAction, formatUsd, faqSection, postsSection, formField, whoFields, messageForm } from '../components.mjs';
-import { BOOKING_WHATSAPP, BRAND, EMAIL, rootPrefix } from '../site.mjs';
+import { BOOKING_WHATSAPP, BRAND, EMAIL, relativeHref, rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { EXCURSIONS } from '../data/excursions.mjs';
+import { excursionPageId } from '../data/own-pages/index.mjs';
 
 /**
  * Price table of an excursion: by group size, with one more column if it has an option, or by boat.
@@ -18,7 +20,7 @@ import { EXCURSIONS } from '../data/excursions.mjs';
  * @param {string} lang - Language code.
  * @returns {string} A <table>.
  */
-function priceTable(e, lang) {
+export function priceTable(e, lang) {
   const caption = `<caption>${esc(t(e.priceUnit, lang))}</caption>`;
   if (e.boats) {
     const rows = e.boats.map((b) => `<tr><th scope="row">${esc(t(b.name, lang))}</th><td>${formatUsd(b.usd)}</td><td>${b.included}</td><td>+${formatUsd(b.extraUsd)}</td></tr>`).join('\n              ');
@@ -41,25 +43,44 @@ function priceTable(e, lang) {
             </table></div>`;
 }
 
+/**
+ * The photo of each boat of an excursion, which opens the boat's page on the site that books it.
+ * @param {object} e - Excursion with boats.
+ * @param {string} lang - Language code.
+ * @param {string} prefix - Path from the page back to the site root.
+ * @returns {string} A list.
+ */
+export function boatList(e, lang, prefix) {
+  return `<ul class="boats">
+              ${e.boats.map((b) => `<li class="boats__item"><a class="boats__link" href="${attr(t(b.url, lang))}" rel="noopener"><figure>${img({ file: b.photo.src, lang, prefix, className: 'boats__img' })}<figcaption>${esc(t(b.name, lang))}</figcaption></figure></a></li>`).join('\n              ')}
+            </ul>`;
+}
+
 /** The guide's email address, as a link. */
 const EMAIL_LINK = `<a href="mailto:${attr(EMAIL)}">${esc(EMAIL)}</a>`;
 
 /**
- * What closes the card of an excursion: the button to the site that books it or, for those booked with
- * the guide, the form, WhatsApp (with the message begun) and the email. The name of the excursion
- * follows each label for screen readers, which may read the links of a page out of their cards.
+ * How to book an excursion: the button to the site that books it or, for those booked with the guide,
+ * the form, WhatsApp (with the message begun) and the email. The name of the excursion follows each
+ * label for screen readers, which may read the links of a page out of their cards. The form is only on
+ * this page: from here its button also chooses the excursion (data-book), and from the page of the
+ * excursion it arrives with it in the address (?excursion=<id>); booking.js reads both.
  * @param {object} e - Excursion.
  * @param {string} lang - Language code.
+ * @param {string} [pageId] - Page the buttons are on.
  * @returns {string} Markup.
  */
-function tripActions(e, lang) {
-  if (e.booking) return `<div class="trip__actions">${bookingAction(e, lang)}</div>`;
+export function tripActions(e, lang, pageId = 'excursions') {
+  const listed = pageId === 'excursions';
   const name = t(e.name, lang);
+  const details = listed ? `\n              <a class="btn btn--secondary" href="${attr(relativeHref(pageId, lang, excursionPageId(e), lang))}">${esc(ui('own.details', lang))}<span class="sr-only">: ${esc(name)}</span></a>` : '';
+  if (e.booking) return `<div class="trip__actions">${bookingAction(e, lang)}${details}</div>`;
+  const form = listed ? `href="#book" data-book="${attr(e.name.es)}"` : `href="${attr(`${relativeHref(pageId, lang, 'excursions', lang)}?excursion=${e.id}#book`)}"`;
   const hello = ui('booking.hello', lang).replace('{excursion}', name).replace('{brand}', BRAND);
   const which = `<span class="sr-only">: ${esc(name)}</span>`;
   return `<div class="trip__actions">
-              <a class="btn btn--primary" href="#book" data-book="${attr(e.name.es)}">${esc(ui('booking.here', lang))}${which}</a>
-              <a class="btn btn--secondary" href="${attr(`${BOOKING_WHATSAPP.url}?text=${encodeURIComponent(hello)}`)}" rel="noopener">${esc(ui('booking.whatsapp', lang))}${which}</a>
+              <a class="btn btn--primary" ${form}>${esc(ui('booking.here', lang))}${which}</a>
+              <a class="btn btn--secondary" href="${attr(`${BOOKING_WHATSAPP.url}?text=${encodeURIComponent(hello)}`)}" rel="noopener">${esc(ui('booking.whatsapp', lang))}${which}</a>${details}
             </div>
             <p class="trip__email">${esc(ui('booking.email', lang))} ${EMAIL_LINK}</p>`;
 }
@@ -72,7 +93,7 @@ function tripActions(e, lang) {
  */
 function bookingSection(lang) {
   const text = (key) => ui(`booking.${key}`, lang);
-  const options = EXCURSIONS.filter((e) => !e.booking).map((e) => `<option value="${attr(e.name.es)}">${esc(t(e.name, lang))}</option>`).join('');
+  const options = EXCURSIONS.filter((e) => !e.booking).map((e) => `<option value="${attr(e.name.es)}" data-id="${attr(e.id)}">${esc(t(e.name, lang))}</option>`).join('');
   const fields = [
     formField('book-excursion', text('excursion'), `<span class="select"><select class="contact__input" id="book-excursion" name="excursion" autocomplete="off" required data-booking-excursion><option value="">${esc(text('choose'))}</option>${options}</select><svg aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg></span>`, 'contact__field--wide'),
     formField('book-people', text('people'), '<input class="contact__input" id="book-people" name="personas" type="number" min="1" step="1" inputmode="numeric" required>'),
@@ -100,13 +121,11 @@ export function render(lang) {
   const prefix = rootPrefix('excursions', lang);
   const trips = EXCURSIONS.map((e) => {
     const boats = e.boats ? `
-            <ul class="boats">
-              ${e.boats.map((b) => `<li class="boats__item"><a class="boats__link" href="${attr(t(b.url, lang))}" rel="noopener"><figure>${img({ file: b.photo.src, lang, prefix, className: 'boats__img' })}<figcaption>${esc(t(b.name, lang))}</figcaption></figure></a></li>`).join('\n              ')}
-            </ul>` : '';
+            ${boatList(e, lang, prefix)}` : '';
     return `<article class="trip card" id="${attr(e.id)}" data-reveal>
           <div class="trip__media" data-zoom>${img({ file: e.photo.src, lang, prefix })}</div>
           <div class="trip__body">
-            <h3 class="trip__title display">${esc(t(e.name, lang))}</h3>
+            <h3 class="trip__title display"><a href="${attr(relativeHref('excursions', lang, excursionPageId(e), lang))}">${esc(t(e.name, lang))}</a></h3>
             <p class="trip__summary">${esc(t(e.summary, lang))}</p>
             <ul class="facts">
               ${e.facts.map((f) => `<li>${esc(t(f, lang))}</li>`).join('\n              ')}

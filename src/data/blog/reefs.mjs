@@ -35,8 +35,8 @@ export const post = {
           es: '**Playa Alicia.** Sigue las rocas del borde de la playa. Es más tranquila, pero tiene pocos servicios: lleva agua y algo para la sombra.',
         } },
         { p: {
-          en: 'If you would rather go out by boat, the [private catamaran](page:excursions#catamaran) leaves from Playa Sosúa and includes snorkeling. It suits a group, because you rent the whole boat.',
-          es: 'Si prefieres salir en barco, el [catamarán privado](page:excursions#catamaran) sale de Playa Sosúa e incluye el snorkel. Conviene a un grupo, porque se alquila el barco entero.',
+          en: 'If you would rather go out by boat, the [private catamaran](page:excursions/catamaran) leaves from Playa Sosúa and includes snorkeling. It suits a group, because you rent the whole boat.',
+          es: 'Si prefieres salir en barco, el [catamarán privado](page:excursions/catamaran) sale de Playa Sosúa e incluye el snorkel. Conviene a un grupo, porque se alquila el barco entero.',
         } },
       ],
     },
@@ -96,8 +96,8 @@ export const post = {
           es: 'La mejor visibilidad es de marzo a septiembre, y de junio a septiembre es cuando menos llueve. Ve por la mañana, antes de que se llene la playa, y si ha llovido fuerte espera uno o dos días, porque el agua se pone turbia.',
         } },
         { p: {
-          en: 'In winter, humpback whales pass along this coast. To see them up close, go to [Samaná Bay](page:activities#whale-watching), where the boats run from January to March.',
-          es: 'En invierno pasan ballenas jorobadas por esta costa. Para verlas de cerca hay que ir a la [bahía de Samaná](page:activities#whale-watching), donde los barcos salen de enero a marzo.',
+          en: 'In winter, humpback whales pass along this coast. To see them up close, go to [Samaná Bay](page:activities/whale-watching), where the boats run from January to March.',
+          es: 'En invierno pasan ballenas jorobadas por esta costa. Para verlas de cerca hay que ir a la [bahía de Samaná](page:activities/whale-watching), donde los barcos salen de enero a marzo.',
         } },
       ],
     },

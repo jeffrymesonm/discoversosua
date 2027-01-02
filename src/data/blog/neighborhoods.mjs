@@ -82,8 +82,8 @@ export const post = {
           es: 'A principios de este siglo no había playa debajo de El Batey, solo un acantilado con varios metros de agua al pie. Hacia 2002 o 2003, el mar empezó a dejar arena allí, año tras año, hasta formar una playa. La gente del lugar lo atribuye a las tormentas y las corrientes; un geólogo dominicano señala también movimientos de la corteza terrestre.',
         } },
         { p: {
-          en: 'What the sea gives it can take back: Hurricane María carried off much of the sand in 2017, and the width of [Playa Alicia](page:activities#playa-alicia) still changes.',
-          es: 'Lo que el mar da, lo puede quitar: el huracán María se llevó buena parte de la arena en 2017, y el ancho de [Playa Alicia](page:activities#playa-alicia) sigue cambiando.',
+          en: 'What the sea gives it can take back: Hurricane María carried off much of the sand in 2017, and the width of [Playa Alicia](page:activities/playa-alicia) still changes.',
+          es: 'Lo que el mar da, lo puede quitar: el huracán María se llevó buena parte de la arena en 2017, y el ancho de [Playa Alicia](page:activities/playa-alicia) sigue cambiando.',
         } },
       ],
     },

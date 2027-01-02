@@ -6,9 +6,10 @@ import { imageSize } from '../tools/lib/image-size.mjs';
 import { media } from './data/media.mjs';
 import { neededPhoto } from './data/photos-needed.mjs';
 import { iconSvg } from './icons.mjs';
-import { BRAND, CONTACT_FORM, EMAIL, rootPrefix, relativeHref } from './site.mjs';
+import { BRAND, CONTACT_FORM, EMAIL, pageTrail, rootPrefix, relativeHref } from './site.mjs';
 import { t } from './text.mjs';
 import { ui } from './i18n/ui.mjs';
+import { pageName } from './i18n/page-name.mjs';
 import { longDate } from './format.mjs';
 import { faqsOf } from './data/faq.mjs';
 import { postPageId, postsFor } from './data/blog/index.mjs';
@@ -137,6 +138,19 @@ export function heroPhoto(file, pageId, lang) {
 }
 
 /**
+ * Where a page under another one is, e.g. Home / Blog / this post.
+ * @param {string} pageId - Page id.
+ * @param {string} lang - Language code.
+ * @returns {string} Markup.
+ */
+export function breadcrumb(pageId, lang) {
+  const items = pageTrail(pageId).map((id) => (id === pageId
+    ? `<li aria-current="page">${esc(pageName(id, lang))}</li>`
+    : `<li><a href="${attr(relativeHref(pageId, lang, id, lang))}">${esc(pageName(id, lang))}</a></li>`));
+  return `<nav class="crumbs" aria-label="${attr(ui('nav.breadcrumb', lang))}"><ol>${items.join('')}</ol></nav>`;
+}
+
+/**
  * Header of an inner page: the handwritten <h1>, the quick answer, when its facts were checked and
  * the page photo.
  * @param {{pageId: string, lang: string}} options
@@ -154,37 +168,50 @@ export function pageHero({ pageId, lang }) {
 }
 
 /**
- * Cards that lead to blog posts: photo, topic, heading and what each one tells.
- * @param {object[]} posts - Posts.
+ * Cards that lead to other pages: photo, topic, heading and what each one tells.
+ * @param {Array<{pageId: string, photo: string, topic: string, title: string, text: string}>} items -
+ *   What each card says, in the language of the page, and the page it leads to.
  * @param {string} fromPageId - Page the cards are on.
  * @param {string} lang - Language code.
  * @returns {string} A list; one or two cards take the whole width too.
  */
-export function postCards(posts, fromPageId, lang) {
+export function pageCards(items, fromPageId, lang) {
   const prefix = rootPrefix(fromPageId, lang);
-  const cards = posts.map((post, i) => `<li data-reveal style="--delay: ${(i % 3) * 80}ms">
+  const cards = items.map(({ pageId, photo, topic, title, text }, i) => `<li data-reveal style="--delay: ${(i % 3) * 80}ms">
           <article class="post-card card">
-            ${picture({ file: post.photo, lang, prefix, className: 'post-card__img', decorative: true })}
+            ${picture({ file: photo, lang, prefix, className: 'post-card__img', decorative: true })}
             <div class="post-card__body">
-              <p class="post-card__topic">${esc(t(post.topic, lang))}</p>
-              <h3 class="post-card__title display"><a class="post-card__link" href="${attr(relativeHref(fromPageId, lang, postPageId(post.id), lang))}">${esc(t(post.h1, lang))}</a></h3>
-              <p class="post-card__text">${esc(t(post.description, lang))}</p>${photoNote(post.photo, lang, 'span')}
+              <p class="post-card__topic">${esc(topic)}</p>
+              <h3 class="post-card__title display"><a class="post-card__link" href="${attr(relativeHref(fromPageId, lang, pageId, lang))}">${esc(title)}</a></h3>
+              <p class="post-card__text">${esc(text)}</p>${photoNote(photo, lang, 'span')}
             </div>
           </article>
         </li>`).join('\n        ');
-  return `<ul class="post-grid post-grid--${Math.min(posts.length, 3)}">
+  return `<ul class="post-grid post-grid--${Math.min(items.length, 3)}">
         ${cards}
       </ul>`;
+}
+
+/**
+ * Cards that lead to blog posts.
+ * @param {object[]} posts - Posts.
+ * @param {string} fromPageId - Page the cards are on.
+ * @param {string} lang - Language code.
+ * @returns {string} A list.
+ */
+export function postCards(posts, fromPageId, lang) {
+  const items = posts.map((post) => ({ pageId: postPageId(post.id), photo: post.photo, topic: t(post.topic, lang), title: t(post.h1, lang), text: t(post.description, lang) }));
+  return pageCards(items, fromPageId, lang);
 }
 
 /**
  * The blog posts that go deeper into what a page tells.
  * @param {string} pageId - Page id.
  * @param {string} lang - Language code.
+ * @param {object[]} [posts] - The posts: by default, those that name the page.
  * @returns {string} The section, or "" for a page no post is about.
  */
-export function postsSection(pageId, lang) {
-  const posts = postsFor(pageId);
+export function postsSection(pageId, lang, posts = postsFor(pageId)) {
   if (!posts.length) return '';
   return `<section class="block container" id="blog" aria-labelledby="blog-title">
       <h2 class="block__title display" id="blog-title" data-words>${esc(ui('blog.moreTitle', lang))}</h2>

@@ -72,12 +72,12 @@ export const post = {
       heading: { en: 'With a tour, by car or by taxi', es: 'Con excursión, en carro o en taxi' },
       body: [
         { p: {
-          en: 'With a tour you don’t have to think about anything. [Ours](page:excursions#damajagua) comes to your hotel, includes a buffet lunch and lets you add a zipline. By car, go through Puerto Plata and take the road to Santiago; the turn is at Llanos de Pérez, before Imbert, and it has a sign. A [taxi](page:getting-around#taxi) also works if you agree on the price of the whole trip, with the wait included.',
-          es: 'Con una excursión no tienes que pensar en nada. [La nuestra](page:excursions#damajagua) te recoge en el hotel, incluye un almuerzo buffet y deja añadir el zipline. En carro, pasa por Puerto Plata y toma la carretera de Santiago; el desvío está en Llanos de Pérez, antes de Imbert, y tiene letrero. En [taxi](page:getting-around#taxi) también se puede, si acuerdas el precio de todo el viaje con la espera incluida.',
+          en: 'With a tour you don’t have to think about anything. [Ours](page:excursions/damajagua) comes to your hotel, includes a buffet lunch and lets you add a zipline. By car, go through Puerto Plata and take the road to Santiago; the turn is at Llanos de Pérez, before Imbert, and it has a sign. A [taxi](page:getting-around#taxi) also works if you agree on the price of the whole trip, with the wait included.',
+          es: 'Con una excursión no tienes que pensar en nada. [La nuestra](page:excursions/damajagua) te recoge en el hotel, incluye un almuerzo buffet y deja añadir el zipline. En carro, pasa por Puerto Plata y toma la carretera de Santiago; el desvío está en Llanos de Pérez, antes de Imbert, y tiene letrero. En [taxi](page:getting-around#taxi) también se puede, si acuerdas el precio de todo el viaje con la espera incluida.',
         } },
         { p: {
-          en: 'You will be back in the early afternoon if you leave early. On the way there is the old town of [Puerto Plata](page:activities#puerto-plata), if you still have energy.',
-          es: 'Si sales temprano, estarás de vuelta a primera hora de la tarde. En el camino queda el centro antiguo de [Puerto Plata](page:activities#puerto-plata), si te quedan fuerzas.',
+          en: 'You will be back in the early afternoon if you leave early. On the way there is the old town of [Puerto Plata](page:excursions/city-tour), if you still have energy.',
+          es: 'Si sales temprano, estarás de vuelta a primera hora de la tarde. En el camino queda el centro antiguo de [Puerto Plata](page:excursions/city-tour), si te quedan fuerzas.',
         } },
       ],
     },

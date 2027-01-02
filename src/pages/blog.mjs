@@ -6,10 +6,9 @@
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { checkedOn } from '../../tools/lib/freshness.mjs';
 import { organizationNode, blogNode, blogPostingNode } from '../../tools/lib/schema.mjs';
-import { pageHero, heroPhoto, dateLine, nextLinks, faqSection, postCards, photoNote, img } from '../components.mjs';
-import { pageTrail, relativeHref, rootPrefix } from '../site.mjs';
+import { pageHero, heroPhoto, breadcrumb, dateLine, nextLinks, faqSection, postCards, photoNote, img } from '../components.mjs';
+import { rootPrefix } from '../site.mjs';
 import { ui } from '../i18n/ui.mjs';
-import { pageName } from '../i18n/page-name.mjs';
 import { rich, plain } from '../rich-text.mjs';
 import { t } from '../text.mjs';
 import { POSTS, postPageId } from '../data/blog/index.mjs';
@@ -118,19 +117,6 @@ export function articleBody(sections, from, contentsKey = 'blog.contents') {
         </section>`).join('\n        ')}
         </div>
       </div>`;
-}
-
-/**
- * Home › Blog › this post.
- * @param {string} pageId - Page id.
- * @param {string} lang - Language code.
- * @returns {string} Markup.
- */
-function breadcrumb(pageId, lang) {
-  const items = pageTrail(pageId).map((id) => (id === pageId
-    ? `<li aria-current="page">${esc(pageName(id, lang))}</li>`
-    : `<li><a href="${attr(relativeHref(pageId, lang, id, lang))}">${esc(pageName(id, lang))}</a></li>`));
-  return `<nav class="crumbs" aria-label="${attr(ui('nav.breadcrumb', lang))}"><ol>${items.join('')}</ol></nav>`;
 }
 
 /**

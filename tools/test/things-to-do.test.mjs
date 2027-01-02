@@ -10,7 +10,8 @@ import { EXCURSIONS } from '../../src/data/excursions.mjs';
 import { FAQS } from '../../src/data/faq.mjs';
 import { POSTS } from '../../src/data/blog/index.mjs';
 import { formatUsd } from '../../src/format.mjs';
-import { LANGS, ORIGIN, pageFile, pagePath } from '../../src/site.mjs';
+import { activityPageId } from '../../src/data/own-pages/index.mjs';
+import { LANGS, ORIGIN, pageFile, pagePath, relativeHref } from '../../src/site.mjs';
 import { ui } from '../../src/i18n/ui.mjs';
 
 /**
@@ -43,11 +44,11 @@ test('the page goes from the list to the town, the day trips and what can be boo
   }
 });
 
-test('the list says of each thing where it is, when to go and what it costs, and leads to its card', () => {
+test('the list says of each thing where it is, when to go and what it costs, and leads to its page', () => {
   for (const lang of LANGS) {
     const table = glance(lang);
-    const rows = [...table.matchAll(/<tr><th scope="row"><a href="#([^"]+)">([^<]+)<\/a><\/th>((?:<td[^>]*>[^<]+<\/td>){3})<\/tr>/g)];
-    assert.deepEqual(rows.map((r) => r[1]), listed.map((a) => a.id), lang);
+    const rows = [...table.matchAll(/<tr><th scope="row"><a href="([^"]+)">([^<]+)<\/a><\/th>((?:<td[^>]*>[^<]+<\/td>){3})<\/tr>/g)];
+    assert.deepEqual(rows.map((r) => r[1]), listed.map((a) => relativeHref('activities', lang, activityPageId(a), lang)), lang);
     assert.ok(rows.length, lang);
     rows.forEach((r, i) => {
       assert.equal(r[2], listed[i].name[lang]);
@@ -71,7 +72,7 @@ test('an activity that is an excursion shows its photo and leads to its prices',
   for (const a of ACTIVITIES.filter((x) => x.excursion)) {
     const card = page('activities', 'en').match(new RegExp(`<article class="info-card card" id="${a.id}"[\\s\\S]*?</article>`))[0];
     assert.ok(card.includes(EXCURSIONS.find((e) => e.id === a.excursion).photo.src), a.id);
-    assert.match(card, new RegExp(`href="[^"]*excursions/#${a.excursion}"`), a.id);
+    assert.ok(card.includes(`href="${relativeHref('activities', 'en', `excursions/${a.excursion}`, 'en')}"`), a.id);
   }
 });
 
@@ -82,7 +83,7 @@ test('the structured data has the same list, in the same order', () => {
     assert.equal(list.name, ui('page.activities.h1', lang));
     assert.equal(list.numberOfItems, listed.length);
     assert.deepEqual(list.itemListElement.map((x) => [x['@type'], x.position, x.name, x.description, x.url]),
-      listed.map((a, i) => ['ListItem', i + 1, a.name[lang], a.body[lang], `${ORIGIN}${pagePath('activities', lang)}#${a.id}`]));
+      listed.map((a, i) => ['ListItem', i + 1, a.name[lang], a.body[lang], `${ORIGIN}${pagePath(activityPageId(a), lang)}`]));
   }
 });
 
@@ -99,7 +100,7 @@ test('llms.txt says of each thing where, when and what it costs, as the page doe
 test('the home page keeps its guide short: no day trips among the activities', () => {
   const trips = ACTIVITIES.filter((a) => a.trip);
   assert.ok(trips.length >= 5);
-  for (const lang of LANGS) for (const a of trips) assert.ok(!page('home', lang).includes(`activities/#${a.id}"`) && !page('home', lang).includes(`actividades/#${a.id}"`), a.id);
+  for (const lang of LANGS) for (const a of trips) if (!a.excursion) assert.ok(!page('home', lang).includes(`href="${relativeHref('home', lang, activityPageId(a), lang)}"`), a.id);
 });
 
 test('the questions people ask about what to do are answered on this page', () => {
@@ -134,7 +135,7 @@ test('the Damajagua article gives the rules of the park, the age and the last to
   assert.match(text, /edad mínima es de 12 años/);
   assert.match(text, /last tour leaves at 3 PM/);
   assert.match(text, /último tour sale a las 3 PM/);
-  assert.match(text, /page:excursions#damajagua/);
+  assert.match(text, /page:excursions\/damajagua/);
 });
 
 test('nothing on the site gives another age for Damajagua', () => {
@@ -143,11 +144,11 @@ test('nothing on the site gives another age for Damajagua', () => {
   }
 });
 
-test('an activity with an article and an excursion leads to both', () => {
+test('an activity that is an excursion leads to its page, and that page to its article', () => {
   for (const lang of LANGS) {
     const card = page('activities', lang).match(/<article class="info-card card" id="damajagua"[\s\S]*?<\/article>/)[0];
-    assert.match(card, /href="[^"]*excursions\/#damajagua"/);
-    assert.match(card, /href="[^"]*blog\/[^"]*damajagua[^"]*\/"/);
+    assert.ok(card.includes(`href="${relativeHref('activities', lang, 'excursions/damajagua', lang)}"`), lang);
+    assert.match(page('excursions/damajagua', lang), /href="[^"]*blog\/[^"]*damajagua[^"]*\/"/);
   }
 });
 
@@ -167,8 +168,8 @@ test('on a phone each row of the table is stacked with its labels, so the cost i
 test('what is closed is neither on the list nor on the home page, and Castillo Mundo King is gone', () => {
   assert.ok(ACTIVITIES.some((a) => a.closed));
   for (const a of ACTIVITIES.filter((x) => x.closed)) for (const lang of LANGS) {
-    assert.ok(!glance(lang).includes(`#${a.id}"`), a.id);
-    assert.doesNotMatch(page('home', lang), new RegExp(`activities/#${a.id}"`), a.id);
+    assert.ok(!glance(lang).includes(`href="${relativeHref('activities', lang, activityPageId(a), lang)}"`), a.id);
+    assert.ok(!page('home', lang).includes(`href="${relativeHref('home', lang, activityPageId(a), lang)}"`), a.id);
   }
   for (const f of fs.readdirSync(outDir, { recursive: true }).map(String).filter((x) => /\.(html|txt|xml)$/.test(x))) {
     assert.doesNotMatch(fs.readFileSync(path.join(outDir, f), 'utf8'), /mundo.?king|\bcastle|castillo/i, f);

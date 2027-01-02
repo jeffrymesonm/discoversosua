@@ -12,14 +12,14 @@ import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { excursionOf, costOf } from '../activity-cost.mjs';
 import { ACTIVITIES } from '../data/activities.mjs';
-import { postPageId } from '../data/blog/index.mjs';
+import { activityPageId } from '../data/own-pages/index.mjs';
 import { activityListNode } from '../../tools/lib/schema.mjs';
 
 /** Link from this page to another page of the guide. */
 const to = (lang, pageId) => relativeHref('activities', lang, pageId, lang);
 
 /**
- * Everything there is to do, in one table: where, when and what it costs. Each name leads to its card.
+ * Everything there is to do, in one table: where, when and what it costs. Each name leads to its page.
  * On a phone the rows are stacked, and every cell shows the name of its column (data-label).
  * @param {string} lang - Language code.
  * @returns {string} Markup.
@@ -28,7 +28,7 @@ function glanceTable(lang) {
   const caption = ui('activities.glanceCaption', lang);
   const [what, ...labels] = ['What', 'Where', 'When', 'Cost'].map((name) => ui(`activities.glance${name}`, lang));
   const head = [what, ...labels].map((label) => `<th scope="col">${esc(label)}</th>`).join('');
-  const rows = ACTIVITIES.filter((a) => a.glance).map((a) => `<tr><th scope="row"><a href="#${attr(a.id)}">${esc(t(a.name, lang))}</a></th>${[t(a.glance.where, lang), t(a.glance.when, lang), costOf(a, lang)].map((value, i) => `<td data-label="${attr(labels[i])}">${esc(value)}</td>`).join('')}</tr>`);
+  const rows = ACTIVITIES.filter((a) => a.glance).map((a) => `<tr><th scope="row"><a href="${attr(to(lang, activityPageId(a)))}">${esc(t(a.name, lang))}</a></th>${[t(a.glance.where, lang), t(a.glance.when, lang), costOf(a, lang)].map((value, i) => `<td data-label="${attr(labels[i])}">${esc(value)}</td>`).join('')}</tr>`);
   return `<div class="table-wrap card glance" tabindex="0" role="region" aria-label="${attr(caption)}">
         <table class="post-table">
           <caption>${esc(caption)}</caption>
@@ -41,22 +41,16 @@ function glanceTable(lang) {
 }
 
 /**
- * The buttons of an activity: where to book it and where to read more, if there are such places.
+ * The buttons of an activity: how to book it, if it is booked somewhere else, and its page, which for
+ * an excursion is the one with the prices.
  * @param {object} a - Activity.
  * @param {string} lang - Language code.
- * @returns {string} Markup, or "".
+ * @returns {string} Markup.
  */
-function action(a, lang) {
-  if (a.bookable && !a.booking) return bookingSoon(lang);
-  const link = (href, key) => `<a class="btn btn--secondary" href="${attr(href)}">${esc(ui(key, lang))}<span class="sr-only">: ${esc(t(a.name, lang))}</span></a>`;
-  const links = [
-    ...(a.booking ? [bookingAction(a, lang)] : []),
-    ...(a.excursion ? [link(`${to(lang, 'excursions')}#${a.excursion}`, 'activities.seeExcursion')] : []),
-    ...(a.post ? [link(to(lang, postPageId(a.post)), 'activities.readPost')] : []),
-  ];
-  if (links.length) return links.join(' ');
-  if (a.page) return `<a class="btn btn--secondary" href="${attr(to(lang, a.page))}">${esc(ui('activities.seeMusic', lang))}</a>`;
-  return '';
+function actions(a, lang) {
+  const booking = a.booking ? `${bookingAction(a, lang)} ` : a.bookable ? `${bookingSoon(lang)} ` : '';
+  const key = a.page ? 'activities.seeMusic' : a.excursion ? 'activities.seeExcursion' : 'own.details';
+  return `${booking}<a class="btn btn--secondary" href="${attr(to(lang, activityPageId(a)))}">${esc(ui(key, lang))}<span class="sr-only">: ${esc(t(a.name, lang))}</span></a>`;
 }
 
 /**
@@ -70,10 +64,10 @@ function card(a, i, lang) {
   const prefix = rootPrefix('activities', lang);
   const file = (a.photo ?? excursionOf(a)?.photo)?.src;
   const photo = file ? `<div class="info-card__media">${picture({ file, lang, prefix })}</div>${photoNote(file, lang)}\n          ` : '';
-  const button = action(a, lang);
   return `<article class="info-card card" id="${attr(a.id)}" data-reveal style="--delay: ${(i % 3) * 80}ms">
-          ${photo}<h3 class="info-card__title display">${esc(t(a.name, lang))}</h3>
-          <p class="info-card__text">${esc(t(a.body, lang))}</p>${button ? `\n          <div class="info-card__actions">${button}</div>` : ''}
+          ${photo}<h3 class="info-card__title display"><a href="${attr(to(lang, activityPageId(a)))}">${esc(t(a.name, lang))}</a></h3>
+          <p class="info-card__text">${esc(t(a.body, lang))}</p>
+          <div class="info-card__actions">${actions(a, lang)}</div>
         </article>`;
 }
 

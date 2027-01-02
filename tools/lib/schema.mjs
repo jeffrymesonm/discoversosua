@@ -24,6 +24,7 @@ import { ACTIVITIES } from '../../src/data/activities.mjs';
 import { EXCURSIONS } from '../../src/data/excursions.mjs';
 import { faqsOf } from '../../src/data/faq.mjs';
 import { POSTS, postPageId } from '../../src/data/blog/index.mjs';
+import { ownPageOf, activityPageId, excursionPageId } from '../../src/data/own-pages/index.mjs';
 
 const CONTEXT = 'https://schema.org';
 
@@ -92,7 +93,6 @@ export function websiteNode(lang) {
 export function placeNode(lang, { full = false } = {}) {
   const base = { '@type': ['City', 'TouristDestination'], '@id': PLACE_ID, name: SOSUA.name, sameAs: SOSUA.sameAs };
   if (!full) return base;
-  const activitiesUrl = pageUrl('activities', lang);
   return {
     ...base,
     description: t(SOSUA.description, lang),
@@ -105,7 +105,7 @@ export function placeNode(lang, { full = false } = {}) {
     includesAttraction: SOSUA.attractions.map((a) => {
       const activity = ACTIVITIES.find((x) => x.id === a.activity);
       if (!activity) throw new Error(`place: no activity ${a.activity}`);
-      return { '@type': 'TouristAttraction', name: t(a.name, lang), description: t(activity.body, lang), url: `${activitiesUrl}#${activity.id}` };
+      return { '@type': 'TouristAttraction', name: t(a.name, lang), description: t(activity.body, lang), url: pageUrl(activityPageId(activity), lang) };
     }),
   };
 }
@@ -121,6 +121,7 @@ export function webPageNode({ pageId, lang, title, description, image }) {
   const url = pageUrl(pageId, lang);
   const { width, height } = imageSize(image);
   const faqs = faqsOf(pageId);
+  const thing = thingNode(pageId, lang)?.['@id'];
   return {
     '@type': faqs.length ? ['WebPage', 'FAQPage'] : 'WebPage', '@id': `${url}#webpage`, url, name: title, description, inLanguage: lang,
     isPartOf: pageId === 'home' ? { '@id': websiteId(lang) } : { '@type': 'WebSite', '@id': websiteId(lang), name: BRAND, url: pageUrl('home', lang) },
@@ -128,6 +129,7 @@ export function webPageNode({ pageId, lang, title, description, image }) {
     primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(`/${image}`), width, height, caption: t(media(image).shows, lang) },
     dateModified: checkedOn(pageId),
     breadcrumb: { '@id': `${url}#breadcrumb` },
+    ...(thing ? { mainEntity: { '@id': thing } } : {}),
     speakable: { '@type': 'SpeakableSpecification', cssSelector: pageId === 'home' ? ['#hero-title', '.hero__text'] : ['.page-hero__title', '.page-hero__lead'] },
     ...(faqs.length ? {
       mainEntity: faqs.map((f) => ({ '@type': 'Question', name: t(f.question, lang), acceptedAnswer: { '@type': 'Answer', text: t(f.answer, lang) } })),
@@ -186,16 +188,47 @@ export function serviceListNode(lang) {
 /**
  * What to do in the town and around it, in the order of the table of the activities page. Some are
  * places and others are things to do in the water or in the street, so each entry says only its name,
- * what it is and where its card is.
+ * what it is and its page.
  * @param {string} lang - Language code.
  * @returns {object} ItemList.
  */
 export function activityListNode(lang) {
-  const url = pageUrl('activities', lang);
   const listed = ACTIVITIES.filter((a) => a.glance);
   return {
     '@type': 'ItemList', name: ui('page.activities.h1', lang), numberOfItems: listed.length,
-    itemListElement: listed.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: t(a.name, lang), description: t(a.body, lang), url: `${url}#${a.id}` })),
+    itemListElement: listed.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: t(a.name, lang), description: t(a.body, lang), url: pageUrl(activityPageId(a), lang) })),
+  };
+}
+
+/**
+ * One excursion, with its price range in US dollars, at its own page.
+ * @param {object} e - Excursion.
+ * @param {string} lang - Language code.
+ * @returns {object} TouristTrip.
+ */
+function tripNode(e, lang) {
+  const url = pageUrl(excursionPageId(e), lang);
+  const all = e.boats ? e.boats.map((b) => b.usd) : e.prices.flatMap((p) => (e.option ? [p.usd, p.optionUsd] : [p.usd]));
+  return {
+    '@type': 'TouristTrip', '@id': `${url}#trip`, url, name: t(e.name, lang), description: t(e.summary, lang), image: absoluteUrl(`/${e.photo.src}`),
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...all), highPrice: Math.max(...all), offerCount: all.length, url: e.booking ? t(e.booking.url, lang) : `${pageUrl('excursions', lang)}#book` },
+  };
+}
+
+/**
+ * What the page of an excursion or an activity is about: the trip or, when the activity is a place,
+ * the place. The other activities are things to do, so their page says it all.
+ * @param {string} pageId - Page id.
+ * @param {string} lang - Language code.
+ * @returns {object|undefined} TouristTrip or place, or undefined for any other page.
+ */
+export function thingNode(pageId, lang) {
+  const own = ownPageOf(pageId);
+  if (own?.excursion) return tripNode(own.excursion, lang);
+  if (!own?.place) return undefined;
+  const url = pageUrl(pageId, lang);
+  return {
+    '@type': own.place, '@id': `${url}#place`, url, name: t(own.name, lang), description: t(own.activity.body, lang), image: absoluteUrl(`/${shareImage(own.photo)}`),
   };
 }
 
@@ -205,19 +238,9 @@ export function activityListNode(lang) {
  * @returns {object} ItemList of TouristTrip.
  */
 export function excursionListNode(lang) {
-  const url = pageUrl('excursions', lang);
   return {
     '@type': 'ItemList', name: ui('page.excursions.h1', lang),
-    itemListElement: EXCURSIONS.map((e, i) => {
-      const all = e.boats ? e.boats.map((b) => b.usd) : e.prices.flatMap((p) => (e.option ? [p.usd, p.optionUsd] : [p.usd]));
-      return {
-        '@type': 'ListItem', position: i + 1,
-        item: {
-          '@type': 'TouristTrip', '@id': `${url}#${e.id}`, url: `${url}#${e.id}`, name: t(e.name, lang), description: t(e.summary, lang), image: absoluteUrl(`/${e.photo.src}`),
-          offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: Math.min(...all), highPrice: Math.max(...all), offerCount: all.length, url: e.booking ? t(e.booking.url, lang) : `${url}#book` },
-        },
-      };
-    }),
+    itemListElement: EXCURSIONS.map((e, i) => ({ '@type': 'ListItem', position: i + 1, item: tripNode(e, lang) })),
   };
 }
 

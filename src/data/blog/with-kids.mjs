@@ -23,8 +23,8 @@ export const post = {
       heading: { en: 'A morning in the bay', es: 'Una mañana en la bahía' },
       body: [
         { p: {
-          en: '[Playa Sosúa](page:activities#playa-sosua) has what you need with children: flat water, shade for rent, food behind the sand, restrooms and a small park. Sit toward the east end, which is quieter. From Monday to Friday there is room; on Sundays there is hardly any.',
-          es: '[Playa Sosúa](page:activities#playa-sosua) tiene lo que hace falta con niños: agua quieta, sombra de alquiler, comida detrás de la arena, baños y un parque pequeño. Siéntate hacia el extremo este, que es más tranquilo. De lunes a viernes hay sitio; los domingos, casi nada.',
+          en: '[Playa Sosúa](page:activities/playa-sosua) has what you need with children: flat water, shade for rent, food behind the sand, restrooms and a small park. Sit toward the east end, which is quieter. From Monday to Friday there is room; on Sundays there is hardly any.',
+          es: '[Playa Sosúa](page:activities/playa-sosua) tiene lo que hace falta con niños: agua quieta, sombra de alquiler, comida detrás de la arena, baños y un parque pequeño. Siéntate hacia el extremo este, que es más tranquilo. De lunes a viernes hay sitio; los domingos, casi nada.',
         } },
         { p: {
           en: 'If they already swim, bring masks. By the rocks they will see their first fish without a boat. Older children and teenagers can go farther with [what we tell about the reefs](post:reefs). Playa Alicia is pretty, but it has a long staircase and no services, so leave it for the sunset.',
@@ -51,9 +51,9 @@ export const post = {
           caption: { en: 'Which trip for which age', es: 'Qué excursión para qué edad' },
           head: [{ en: 'Trip', es: 'Excursión' }, { en: 'Age', es: 'Edad' }, { en: 'Why', es: 'Por qué' }],
           rows: [
-            [{ en: '[Boat in Laguna Gri-Gri](page:activities#rio-san-juan)', es: '[Bote en la Laguna Gri-Gri](page:activities#rio-san-juan)' }, { en: 'Any', es: 'Cualquiera' }, { en: 'Birds, a cave and a shallow beach at the end. It is over an hour by car', es: 'Aves, una cueva y una playa de agua baja al final. Es más de una hora en carro' }],
-            [{ en: '[Puerto Plata](page:activities#puerto-plata)', es: '[Puerto Plata](page:activities#puerto-plata)' }, { en: 'Any', es: 'Cualquiera' }, { en: 'A fort, insects inside amber and a street of umbrellas, in half a day', es: 'Una fortaleza, insectos dentro del ámbar y una calle de sombrillas, en medio día' }],
-            [{ en: '[Catamaran](page:excursions#catamaran)', es: '[Catamarán](page:excursions#catamaran)' }, { en: 'Those who like boats', es: 'Los que disfrutan del barco' }, { en: 'Four hours with only your family on board', es: 'Cuatro horas con solo tu familia a bordo' }],
+            [{ en: '[Boat in Laguna Gri-Gri](page:activities/rio-san-juan)', es: '[Bote en la Laguna Gri-Gri](page:activities/rio-san-juan)' }, { en: 'Any', es: 'Cualquiera' }, { en: 'Birds, a cave and a shallow beach at the end. It is over an hour by car', es: 'Aves, una cueva y una playa de agua baja al final. Es más de una hora en carro' }],
+            [{ en: '[Puerto Plata](page:excursions/city-tour)', es: '[Puerto Plata](page:excursions/city-tour)' }, { en: 'Any', es: 'Cualquiera' }, { en: 'A fort, insects inside amber and a street of umbrellas, in half a day', es: 'Una fortaleza, insectos dentro del ámbar y una calle de sombrillas, en medio día' }],
+            [{ en: '[Catamaran](page:excursions/catamaran)', es: '[Catamarán](page:excursions/catamaran)' }, { en: 'Those who like boats', es: 'Los que disfrutan del barco' }, { en: 'Four hours with only your family on board', es: 'Cuatro horas con solo tu familia a bordo' }],
             [{ en: '[Damajagua](post:damajagua)', es: '[Damajagua](post:damajagua)' }, { en: 'From 12', es: 'Desde los 12 años' }, { en: 'Deep water and a walk uphill, with a helmet and a life jacket', es: 'Agua profunda y una subida a pie, con casco y chaleco' }],
           ],
         } },

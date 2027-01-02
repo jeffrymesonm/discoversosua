@@ -3,10 +3,12 @@
  *
  * English is served from the root and Spanish from /es/, with the same slugs in both languages.
  * Every page is a folder with an index.html, so URLs stay clean on GitHub Pages ("/eat/").
- * Blog posts live under /blog/, each with a slug written in the language of the page, since the slug
- * is part of what people search for.
+ * Blog posts live under /blog/, and the page of each excursion and activity under /excursions/ and
+ * /activities/, each with a slug written in the language of the page, since the slug is part of what
+ * people search for.
  */
 import { POSTS, postPageId } from './data/blog/index.mjs';
+import { OWN_PAGES } from './data/own-pages/index.mjs';
 
 /**
  * Address the site is published at, without a final slash. The single place to change it: the
@@ -102,10 +104,24 @@ export const PAGES = [
 /** @type {PageDef[]} Pages every site has to have, linked from the footer and left out of the menu. */
 export const LEGAL_PAGES = [{ id: 'about', slug: 'about' }, { id: 'privacy', slug: 'privacy' }];
 
-/** @type {PageDef[]} Every page the build writes: those of the menu, the blog posts and the legal pages. */
+/**
+ * A page under another one, e.g. "blog/history": the slug of the parent, the same in both languages,
+ * and its own.
+ * @param {string} id - Page id.
+ * @param {{en: string, es: string}} slug - Its own slug.
+ * @returns {PageDef} The page.
+ */
+function childPage(id, slug) {
+  const parent = id.split('/')[0];
+  return { id, slug: { en: `${parent}/${slug.en}`, es: `${parent}/${slug.es}` } };
+}
+
+/** @type {PageDef[]} Every page the build writes: those of the menu, the blog posts, the page of each
+ *   excursion and activity, and the legal pages. */
 export const SITE_PAGES = [
   ...PAGES,
-  ...POSTS.map((post) => ({ id: postPageId(post.id), slug: { en: `blog/${post.slug.en}`, es: `blog/${post.slug.es}` } })),
+  ...POSTS.map((post) => childPage(postPageId(post.id), post.slug)),
+  ...OWN_PAGES.map((page) => childPage(page.id, page.slug)),
   ...LEGAL_PAGES,
 ];
 
@@ -116,7 +132,7 @@ export const SITE_PAGES = [
  */
 export function pageTrail(id) {
   if (id === 'home') return ['home'];
-  return id.startsWith('blog/') ? ['home', 'blog', id] : ['home', id];
+  return id.includes('/') ? ['home', id.split('/')[0], id] : ['home', id];
 }
 
 /**

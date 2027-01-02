@@ -23,7 +23,7 @@ export const post = {
       heading: { en: 'First day: the town and its bay', es: 'Primer día: el pueblo y su bahía' },
       body: [
         { steps: [
-          { en: '**9 AM, the beach.** Go to [Playa Sosúa](page:activities#playa-sosua) before the people arrive. Rent a mask and go in [by the rocks of the east end](post:reefs).', es: '**9 AM, la playa.** Ve a [Playa Sosúa](page:activities#playa-sosua) antes de que llegue la gente. Alquila una máscara y entra [por las rocas del extremo este](post:reefs).' },
+          { en: '**9 AM, the beach.** Go to [Playa Sosúa](page:activities/playa-sosua) before the people arrive. Rent a mask and go in [by the rocks of the east end](post:reefs).', es: '**9 AM, la playa.** Ve a [Playa Sosúa](page:activities/playa-sosua) antes de que llegue la gente. Alquila una máscara y entra [por las rocas del extremo este](post:reefs).' },
           { en: '**Noon, lunch by the sand.** The new beachfront has dozens of food stalls. Ask for the price of the fish before you order.', es: '**Mediodía, almuerzo junto a la arena.** El paseo nuevo tiene decenas de puestos de comida. Pregunta el precio del pescado antes de pedir.' },
           { en: '**4 PM, the two neighborhoods.** Walk through [El Batey and Los Charamicos](post:neighborhoods) by daylight. The Jewish Museum is closed for now.', es: '**4 PM, los dos barrios.** Camina por [El Batey y Los Charamicos](post:neighborhoods) con luz de día. El Museo Judío está cerrado por el momento.' },
           { en: '**Sunset, Playa Alicia.** Go down the staircase or book a table above, at one of the [restaurants with a view](page:eat).', es: '**Atardecer, Playa Alicia.** Baja por la escalera o reserva mesa arriba, en uno de los [restaurantes con vista](page:eat).' },
@@ -44,8 +44,8 @@ export const post = {
           head: [{ en: 'Where', es: 'Adónde' }, { en: 'How far', es: 'Qué tan lejos' }, { en: 'For those who want', es: 'Para quien quiere' }],
           rows: [
             [{ en: '[Damajagua](post:damajagua)', es: '[Damajagua](post:damajagua)' }, { en: '57 km, a little over an hour', es: '57 km, algo más de una hora' }, { en: 'To get wet, climb and jump', es: 'Mojarse, subir y saltar' }],
-            [{ en: '[Cayo Arena](page:excursions#punta-rusia)', es: '[Cayo Arena](page:excursions#punta-rusia)' }, { en: 'From 8:00 AM to 5:30 PM, with pickup', es: 'De 8:00 AM a 5:30 PM, con recogida' }, { en: 'Clear water and fish', es: 'Agua clara y peces' }],
-            [{ en: '[Puerto Plata](page:activities#puerto-plata)', es: '[Puerto Plata](page:activities#puerto-plata)' }, { en: '25 km, a little over half an hour', es: '25 km, algo más de media hora' }, { en: 'Museums, history and a city', es: 'Museos, historia y ciudad' }],
+            [{ en: '[Cayo Arena](page:excursions/punta-rusia)', es: '[Cayo Arena](page:excursions/punta-rusia)' }, { en: 'From 8:00 AM to 5:30 PM, with pickup', es: 'De 8:00 AM a 5:30 PM, con recogida' }, { en: 'Clear water and fish', es: 'Agua clara y peces' }],
+            [{ en: '[Puerto Plata](page:excursions/city-tour)', es: '[Puerto Plata](page:excursions/city-tour)' }, { en: '25 km, a little over half an hour', es: '25 km, algo más de media hora' }, { en: 'Museums, history and a city', es: 'Museos, historia y ciudad' }],
           ],
         } },
       ],
@@ -55,7 +55,7 @@ export const post = {
       heading: { en: 'Third day: the sea and Cabarete', es: 'Tercer día: el mar y Cabarete' },
       body: [
         { list: [
-          { en: '**In the morning, on the water.** A [catamaran](page:excursions#catamaran) if you are a group, or a dive with one of the centers of El Batey. If you fly the next day, remember to leave [at least 18 hours after the last dive](post:reefs).', es: '**Por la mañana, al agua.** Un [catamarán](page:excursions#catamaran) si van en grupo, o una inmersión con uno de los centros de El Batey. Si vuelas al día siguiente, recuerda dejar [al menos 18 horas desde la última inmersión](post:reefs).' },
+          { en: '**In the morning, on the water.** A [catamaran](page:excursions/catamaran) if you are a group, or a dive with one of the centers of El Batey. If you fly the next day, remember to leave [at least 18 hours after the last dive](post:reefs).', es: '**Por la mañana, al agua.** Un [catamarán](page:excursions/catamaran) si van en grupo, o una inmersión con uno de los centros de El Batey. Si vuelas al día siguiente, recuerda dejar [al menos 18 horas desde la última inmersión](post:reefs).' },
           { en: '**In the afternoon, Cabarete.** It is 14 km by [guagua or taxi](page:getting-around). You will see the kites with the best wind of the day.', es: '**Por la tarde, Cabarete.** Son 14 km en [guagua o taxi](page:getting-around). Verás las cometas con el mejor viento del día.' },
           { en: '**For dinner, stay there.** Many restaurants put the tables on the sand. Come back by taxi.', es: '**Para cenar, quédate allí.** Muchos restaurantes ponen las mesas en la arena. Vuelve en taxi.' },
         ] },
