@@ -42,7 +42,7 @@ test('each one opens with the name and the text of its card in the list, next to
     assert.ok(main.includes(`data-words>${own.name[lang]}</h1>`), label);
     assert.ok(main.includes(`<p class="page-hero__lead">${(own.excursion ? own.excursion.summary : own.activity.body)[lang]}</p>`), label);
     if (own.excursion) assert.ok(main.includes(`<p>${own.activity.body[lang]}</p>`), label);
-    assert.match(main, /<div class="page-hero__frame[^>]*>\s*<(img|span class="art")/, label);
+    assert.match(main, /<div class="page-hero__frame[^>]*>\s*<(img|picture|span class="art")/, label);
   });
 });
 

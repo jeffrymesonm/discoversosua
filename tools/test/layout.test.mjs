@@ -122,7 +122,7 @@ test('a photo still to take shows its icon, hidden from screen readers and witho
   const options = { file: 'assets/img/pages/live-music.webp', lang: 'en', prefix: '../', className: 'guide-item__img' };
   assert.match(picture(options), /^<span class="art guide-item__img" aria-hidden="true"><svg\b[\s\S]*<\/svg><\/span>$/);
   assert.equal(photoNote(options.file, 'en'), '');
-  assert.match(picture({ ...options, file: 'assets/img/pages/services.webp' }), /^<img class="guide-item__img"/);
+  assert.match(picture({ ...options, file: 'assets/img/pages/services.webp' }), /^(<picture><source [^>]*>)?<img class="guide-item__img"/);
   const html = pageHero({ pageId: 'live-music', lang: 'en' });
   assert.match(html, /page-hero__frame--art[\s\S]*?class="art"/);
   assert.doesNotMatch(html, /<img\b/);

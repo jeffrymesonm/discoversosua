@@ -18,7 +18,8 @@ const walk = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true
 test('every media entry exists and every image or video file is listed', () => {
   for (const m of MEDIA) assert.ok(fs.existsSync(path.join(root, m.file)), m.file);
   const listed = new Set(MEDIA.map((m) => m.file));
-  const onDisk = [...walk('assets/img'), ...(fs.existsSync(path.join(root, 'assets/video')) ? walk('assets/video') : [])];
+  // The versions for phones are not photos of their own: phone-photos.test.mjs checks them.
+  const onDisk = [...walk('assets/img').filter((f) => !f.startsWith('assets/img/phone/')), ...(fs.existsSync(path.join(root, 'assets/video')) ? walk('assets/video') : [])];
   for (const f of onDisk) assert.ok(listed.has(f), `${f} is not in MEDIA`);
 });
 

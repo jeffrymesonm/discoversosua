@@ -6,6 +6,8 @@
  * shrinks and fades away. Each new photo is stacked on top of the previous ones.
  * - Mouse and pen: moving inside the section. Touch: tapping (and dragging until the page scrolls).
  * - Reduced motion: photos only fade in and out in place, without gliding or shrinking.
+ * The photos wait in a <template> ([data-trail-photos]), so they do not compete with the hero photo for
+ * the connection: they come in once the page has loaded and the section is on screen or close to it.
  * Uses the Web Animations API; without it the section simply has no trail.
  */
 (function () {
@@ -14,14 +16,41 @@
   var section = document.querySelector('[data-trail]');
   if (!section) return;
 
-  var items = Array.prototype.slice.call(section.querySelectorAll('[data-trail-item]'));
-  if (!items.length || typeof items[0].animate !== 'function') return;
-
+  var items = [];
+  var NEAR = '300px 0px';
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var LIFETIME_MS = 900;
   var nextIndex = 0;
   var stackLevel = 1;
   var lastPoint = null;
+
+  /**
+   * Puts the photos in the page, which makes the browser download them.
+   * @returns {void}
+   */
+  function placePhotos() {
+    var template = section.querySelector('[data-trail-photos]');
+    if (template) template.replaceWith(template.content);
+    var photos = Array.prototype.slice.call(section.querySelectorAll('[data-trail-item]'));
+    if (photos.length && typeof photos[0].animate === 'function') items = photos;
+  }
+
+  /**
+   * Places the photos when the section is on screen or close to it (at once in old browsers).
+   * @returns {void}
+   */
+  function placeWhenNear() {
+    if (!window.IntersectionObserver) {
+      placePhotos();
+      return;
+    }
+    var observer = new window.IntersectionObserver(function (entries) {
+      if (!entries[entries.length - 1].isIntersecting) return;
+      observer.disconnect();
+      placePhotos();
+    }, { rootMargin: NEAR });
+    observer.observe(section);
+  }
 
   /**
    * Pointer distance needed before the next photo appears (shorter on small screens).
@@ -61,6 +90,7 @@
    * @returns {void}
    */
   function spawn(from, to) {
+    if (!items.length) return;
     var item = items[nextIndex];
     nextIndex = (nextIndex + 1) % items.length;
     stackLevel += 1;
@@ -115,4 +145,7 @@
   section.addEventListener('pointerleave', function () {
     lastPoint = null;
   });
+
+  if (document.readyState === 'complete') placeWhenNear();
+  else window.addEventListener('load', placeWhenNear);
 })();

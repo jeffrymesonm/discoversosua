@@ -145,7 +145,7 @@ export function render(lang) {
 
   const mood = `<section class="mood" aria-labelledby="mood-title" data-trail>
       <div class="trail" aria-hidden="true">
-        ${TRAIL.map((file) => `<div class="trail__item" data-trail-item>${picture({ file, lang, prefix, decorative: true })}</div>`).join('\n        ')}
+        <template data-trail-photos>${TRAIL.map((file) => `<div class="trail__item" data-trail-item>${picture({ file, lang, prefix, decorative: true })}</div>`).join('\n        ')}</template>
       </div>
       <div class="container mood__inner">
         <h2 class="mood__title display" id="mood-title" data-words>${esc(ui('home.moodTitle', lang))}</h2>

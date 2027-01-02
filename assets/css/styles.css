@@ -142,6 +142,11 @@ svg {
   max-width: 100%;
 }
 
+/* Only chooses the file: the <img> inside is laid out as if it were alone. */
+picture {
+  display: contents;
+}
+
 button {
   font: inherit;
   color: inherit;
@@ -317,6 +322,11 @@ button {
   line-height: 1.5rem;
   text-wrap: balance;
   overflow-wrap: anywhere;
+}
+
+/* The small floating cards: "Snorkeling" has to fit on one line. */
+.float-card .label__text {
+  font-size: 0.875rem;
 }
 
 @media (min-width: 768px) {

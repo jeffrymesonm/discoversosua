@@ -3,6 +3,7 @@
  */
 import { esc, attr } from '../tools/lib/html.mjs';
 import { imageSize } from '../tools/lib/image-size.mjs';
+import { PHONE_MEDIA, needsPhoneVersion, phoneFile } from '../tools/lib/phone-photo.mjs';
 import { media } from './data/media.mjs';
 import { neededPhoto } from './data/photos-needed.mjs';
 import { iconSvg } from './icons.mjs';
@@ -51,7 +52,8 @@ export function mapAction({ query, kind = 'place' }, name, lang) {
 }
 
 /**
- * An <img> of a site photo, with its alt text from MEDIA and its real size.
+ * An <img> of a site photo, with its alt text from MEDIA and its real size. A heavy one comes in a
+ * <picture> that gives phones their lighter version (tools/lib/phone-photo.mjs).
  * @param {{file: string, lang: string, prefix: string, className?: string, loading?: 'lazy'|'eager',
  *   decorative?: boolean, sizes?: string}} options - decorative: empty alt (the photo adds nothing to read).
  * @returns {string} The tag.
@@ -62,7 +64,11 @@ export function img({ file, lang, prefix, className, loading = 'lazy', decorativ
   const alt = decorative ? '' : t(entry.shows, lang);
   const cls = className ? ` class="${attr(className)}"` : '';
   const fetch = loading === 'eager' ? ' fetchpriority="high"' : '';
-  return `<img${cls} src="${attr(prefix + file)}" width="${width}" height="${height}" alt="${attr(alt)}" loading="${loading}" decoding="async"${fetch}>`;
+  const tag = `<img${cls} src="${attr(prefix + file)}" width="${width}" height="${height}" alt="${attr(alt)}" loading="${loading}" decoding="async"${fetch}>`;
+  if (!needsPhoneVersion(file)) return tag;
+  const phone = phoneFile(file);
+  const size = imageSize(phone);
+  return `<picture><source media="${PHONE_MEDIA}" srcset="${attr(prefix + phone)}" width="${size.width}" height="${size.height}">${tag}</picture>`;
 }
 
 /**
