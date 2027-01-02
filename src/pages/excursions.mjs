@@ -8,7 +8,8 @@
 import { esc, attr } from '../../tools/lib/html.mjs';
 import { excursionListNode } from '../../tools/lib/schema.mjs';
 import { pageHero, nextLinks, img, bookingAction, formatUsd, faqSection, postsSection, formField, whoFields, messageForm } from '../components.mjs';
-import { BOOKING_WHATSAPP, BRAND, EMAIL, relativeHref, rootPrefix } from '../site.mjs';
+import { BOOKING_WHATSAPP, BRAND, relativeHref, rootPrefix } from '../site.mjs';
+import { emailLink } from '../email-link.mjs';
 import { ui } from '../i18n/ui.mjs';
 import { t } from '../text.mjs';
 import { EXCURSIONS } from '../data/excursions.mjs';
@@ -56,12 +57,9 @@ export function boatList(e, lang, prefix) {
             </ul>`;
 }
 
-/** The guide's email address, as a link. */
-const EMAIL_LINK = `<a href="mailto:${attr(EMAIL)}">${esc(EMAIL)}</a>`;
-
 /**
  * How to book an excursion: the button to the site that books it or, for those booked with the guide,
- * the form, WhatsApp (with the message begun) and the email. The name of the excursion follows each
+ * the form, WhatsApp (with the message begun) and the email, which opens the popup to write to us. The name of the excursion follows each
  * label for screen readers, which may read the links of a page out of their cards. The form is only on
  * this page: from here its button also chooses the excursion (data-book), and from the page of the
  * excursion it arrives with it in the address (?excursion=<id>); booking.js reads both.
@@ -82,7 +80,7 @@ export function tripActions(e, lang, pageId = 'excursions') {
               <a class="btn btn--primary" ${form}>${esc(ui('booking.here', lang))}${which}</a>
               <a class="btn btn--secondary" href="${attr(`${BOOKING_WHATSAPP.url}?text=${encodeURIComponent(hello)}`)}" rel="noopener">${esc(ui('booking.whatsapp', lang))}${which}</a>${details}
             </div>
-            <p class="trip__email">${esc(ui('booking.email', lang))} ${EMAIL_LINK}</p>`;
+            <p class="trip__email">${esc(ui('booking.email', lang))} ${emailLink({ excursion: { value: e.name.es, name, message: hello } })}</p>`;
 }
 
 /**
@@ -102,7 +100,7 @@ function bookingSection(lang) {
   ].join('\n          ');
   const direct = esc(text('direct'))
     .replace('{whatsapp}', `<a href="${attr(BOOKING_WHATSAPP.url)}" rel="noopener">${esc(BOOKING_WHATSAPP.number)}</a>`)
-    .replace('{email}', EMAIL_LINK);
+    .replace('{email}', emailLink());
   return `<section class="block container booking" id="book" aria-labelledby="book-title">
       <h2 class="block__title display" id="book-title" data-words>${esc(text('title'))}</h2>
       <p class="block__text">${esc(text('text'))}</p>
@@ -157,6 +155,6 @@ export function render(lang) {
   </main>`;
   return {
     title: ui('page.excursions.title', lang), description: ui('page.excursions.description', lang), main,
-    jsonLd: [excursionListNode(lang)], scripts: ['booking', 'contact'],
+    jsonLd: [excursionListNode(lang)], scripts: ['booking'],
   };
 }

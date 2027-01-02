@@ -89,8 +89,8 @@ export const ABOUT = {
       heading: { en: 'Talk to us', es: 'Habla con nosotros' },
       body: [{
         p: {
-          en: `If something here is wrong or out of date, tell us and we will correct it. Our email address is **${EMAIL}**.`,
-          es: `Si algo está mal o se quedó viejo, avísanos y lo corregimos. Nuestro correo es **${EMAIL}**.`,
+          en: `If something here is wrong or out of date, tell us and we will correct it. Press our email address to write to us: [${EMAIL}](email).`,
+          es: `Si algo está mal o se quedó viejo, avísanos y lo corregimos. Pulsa nuestro correo para escribirnos: [${EMAIL}](email).`,
         },
       }],
     },

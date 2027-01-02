@@ -2,7 +2,7 @@
  * styles.css — Discover Sosúa. Adapted from the team's cream-paper template: handwritten
  * display face, framed hero, photo trail and filterable grid, recoloured for the sea.
  * Order: fonts · tokens · base · shared pieces (card, buttons, label) · backdrop · nav + menu ·
- * hero · mood (photo trail) · guide grid · booking form · footer · animation states · reduced motion.
+ * hero · mood (photo trail) · guide grid · forms · footer · animation states · reduced motion.
  * The pages' own blocks (page header, info cards, tables), the blog and the page of each excursion and
  * activity come at the end.
  * Breakpoints (min-width): 768 md · 1024 lg · 1280 xl · 1536 2xl.
@@ -1320,7 +1320,7 @@ html:not(.js) .menu-toggle {
   }
 }
 
-/* ============ Booking form (contact.js) ============ */
+/* ============ Forms: booking, and the popup of the email address (contact.js, write.js) ============ */
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1355,6 +1355,26 @@ html:not(.js) .menu-toggle {
   background: var(--color-white);
   color: var(--color-fg);
   font: inherit;
+}
+
+.contact__input--long {
+  display: block;
+  padding-block: 0.9rem;
+  resize: vertical;
+}
+
+/* The day and the people, when the popup is about an excursion. */
+.contact__trip {
+  display: grid;
+  gap: inherit;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact__trip[hidden] {
+  display: none;
 }
 
 /* A <select> with the arrow of the site. */
@@ -1441,6 +1461,11 @@ html:not(.js) .menu-toggle {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .contact__trip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact__trip,
   .contact__field--wide,
   .contact__end,
   .contact__status {
@@ -1455,6 +1480,98 @@ html:not(.js) .menu-toggle {
 
   .contact__end .btn {
     flex-shrink: 0;
+  }
+}
+
+/* The popup: a sheet of the site's paper over the page. On touch screens the page behind stays still;
+   with a mouse it keeps its scrollbar, whose empty space would be a light strip next to the veil. */
+@media (hover: none) {
+  html:has(.write[open]) {
+    overflow: hidden;
+  }
+}
+
+.write {
+  width: min(44rem, 100% - 2rem);
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0; /* so that a click on the dialog itself is a click outside (write.js) */
+  border: 0;
+  border-radius: var(--radius);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  box-shadow: var(--shadow-xl);
+}
+
+.write[open] {
+  animation: consent-in 0.35s var(--ease-out);
+}
+
+.write::backdrop {
+  background: rgba(18, 40, 43, 0.6);
+}
+
+.write__body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.write__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.write__title {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* It takes the focus when the popup opens, for screen readers; it is not a control. */
+.write__title:focus-visible {
+  outline: none;
+}
+
+.write__close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--color-card);
+  cursor: pointer;
+}
+
+.write__close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.write__text {
+  color: var(--color-muted);
+}
+
+.write .contact {
+  max-width: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.write .contact--done {
+  padding-block: 2rem;
+}
+
+@media (min-width: 768px) {
+  .write__body {
+    padding: 2rem;
   }
 }
 

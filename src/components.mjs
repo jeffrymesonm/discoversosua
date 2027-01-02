@@ -287,29 +287,40 @@ export function formField(id, label, control, className = '') {
           </div>`;
 }
 
-/** The two fields every form asks for: who writes, and where the answer goes. */
-export function whoFields(lang) {
-  return `${formField('contact-name', ui('contact.name', lang), '<input class="contact__input" id="contact-name" name="name" type="text" autocomplete="name" required>')}
-          ${formField('contact-email', ui('contact.email', lang), '<input class="contact__input" id="contact-email" name="email" type="email" autocomplete="email" required>')}`;
+/**
+ * The two fields every form asks for: who writes, and where the answer goes.
+ * @param {string} lang - Language code.
+ * @param {string} [prefix] - Start of their ids, which are unique in the page.
+ * @returns {string} Markup.
+ */
+export function whoFields(lang, prefix = 'contact') {
+  return `${formField(`${prefix}-name`, ui('contact.name', lang), `<input class="contact__input" id="${prefix}-name" name="name" type="text" autocomplete="name" required>`)}
+          ${formField(`${prefix}-email`, ui('contact.email', lang), `<input class="contact__input" id="${prefix}-email" name="email" type="email" autocomplete="email" required>`)}`;
 }
 
+/** The subject of the email: what it is about, the guide and the language of the visitor. */
+const fullSubject = (subject, lang) => `${subject} desde ${BRAND} (${lang.toUpperCase()})`;
+
 /**
- * A form that writes to the guide, one per page, and the thanks that take its place. It posts to
+ * A form that writes to the guide, and the thanks that take its place. It posts to
  * Formspree, and assets/js/contact.js sends it without leaving the page. Formspree gives a meaning to
  * some names: "email" is who the answer goes to, "subject" the subject of the email, "_language" the
  * language of its own pages, and a message with "_gotcha" filled in, which only robots see, is thrown away.
- * @param {{pageId: string, lang: string, subject: string, fields: string, send: string, done: string}} options -
+ * @param {{pageId: string, lang: string, subject: string, fields: string, send: string, done: string, popup?: boolean}} options -
  *   pageId: the page it is on; subject: in Spanish, for the user; fields: their markup; send: the
- *   label of the button; done: the thanks.
+ *   label of the button; done: the thanks; popup: it is the one of writeDialog, which opens with
+ *   JavaScript, so write.js says where it posts to and the page does not (robots would use it for spam).
  * @returns {string} Markup.
  */
-export function messageForm({ pageId, lang, subject, fields, send, done }) {
+export function messageForm({ pageId, lang, subject, fields, send, done, popup = false }) {
   const text = (key) => esc(ui(`contact.${key}`, lang));
   const says = ['sending', 'invalid', 'busy', 'failed'].map((key) => `data-${key}="${attr(ui(`contact.${key}`, lang).replace('{email}', EMAIL))}"`).join(' ');
-  return `<form class="contact card" action="${attr(CONTACT_FORM)}" method="post" ${says} data-contact-form data-reveal>
-          <input type="hidden" name="subject" value="${attr(`${subject} desde ${BRAND} (${lang.toUpperCase()})`)}">
+  const trap = popup ? 'write-trap' : 'contact-trap';
+  const start = popup ? `class="contact" data-form="${attr(CONTACT_FORM.split('/').pop())}"` : `class="contact card" action="${attr(CONTACT_FORM)}"`;
+  return `<form ${start} method="post" ${says} data-contact-form${popup ? '' : ' data-reveal'}>
+          <input type="hidden" name="subject" value="${attr(fullSubject(subject, lang))}">
           <input type="hidden" name="_language" value="${attr(lang)}">
-          <div class="contact__trap" aria-hidden="true"><label for="contact-trap">${text('trap')}</label><input id="contact-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="contact__trap" aria-hidden="true"><label for="${trap}">${text('trap')}</label><input id="${trap}" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
           ${fields}
           <div class="contact__end">
             <button class="btn btn--primary" type="submit" data-contact-send>${esc(send)}</button>
@@ -317,5 +328,37 @@ export function messageForm({ pageId, lang, subject, fields, send, done }) {
           </div>
           <p class="contact__status" role="status" data-contact-status></p>
         </form>
-        <p class="contact contact--done card" tabindex="-1" data-contact-done hidden>${esc(done)}</p>`;
+        <p class="contact contact--done${popup ? '' : ' card'}" tabindex="-1" data-contact-done hidden>${esc(done)}</p>`;
+}
+
+/**
+ * The popup that every email address of the guide opens (email-link.mjs, assets/js/write.js): the form to
+ * write to us. Next to an excursion it also asks for the day and the people. It is on every page; the
+ * home page had the same form open at the end, which the user removed (2027-01-01).
+ * @param {string} pageId - Page it is on.
+ * @param {string} lang - Language code.
+ * @param {boolean} withTrips - Whether the page has an address next to an excursion.
+ * @returns {string} Markup.
+ */
+export function writeDialog(pageId, lang, withTrips) {
+  const text = (key) => esc(ui(`contact.${key}`, lang));
+  const trip = withTrips ? `<fieldset class="contact__trip" data-write-trip data-text="${attr(ui('contact.tripText', lang))}" data-subject="${attr(fullSubject('Reserva de excursión', lang))}" disabled hidden>
+            <input type="hidden" name="excursion">
+            ${formField('write-people', ui('booking.people', lang), '<input class="contact__input" id="write-people" name="personas" type="number" min="1" step="1" inputmode="numeric" required>')}
+            ${formField('write-day', ui('booking.day', lang), '<input class="contact__input" id="write-day" name="dia" type="date" required>')}
+          </fieldset>
+          ` : '';
+  const message = formField('write-message', ui('contact.message', lang), '<textarea class="contact__input contact__input--long" id="write-message" name="message" rows="4" required data-write-message></textarea>', 'contact__field--wide');
+  return `<dialog class="write" aria-labelledby="write-title" aria-describedby="write-text" data-write>
+    <div class="write__body">
+      <div class="write__head">
+        <h2 class="write__title display" id="write-title" tabindex="-1" autofocus data-write-title>${text('title')}</h2>
+        <button class="write__close" type="button" aria-label="${attr(ui('contact.close', lang))}" data-write-close><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="write__text" id="write-text" data-write-text>${text('text')}</p>
+      <div>
+        ${messageForm({ pageId, lang, subject: 'Mensaje', fields: `${trip}${whoFields(lang, 'write')}\n          ${message}`, send: ui('contact.send', lang), done: ui('contact.done', lang), popup: true })}
+      </div>
+    </div>
+  </dialog>`;
 }

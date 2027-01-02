@@ -36,7 +36,7 @@ test('the footer of every page gives the email address, and it is the only one',
   for (const p of PAGES) for (const lang of LANGS) {
     const html = doc(p.id, lang);
     assert.deepEqual(html.match(/mailto:[^"]*/g), [`mailto:${EMAIL}`], `${p.id}/${lang}`);
-    assert.ok(html.slice(html.indexOf('<footer')).includes(`${ui('footer.email', lang)} <a class="site-footer__email" href="mailto:${EMAIL}">${EMAIL}</a>`), `${p.id}/${lang}`);
+    assert.ok(html.slice(html.indexOf('<footer')).includes(`${ui('footer.email', lang)} <a class="site-footer__email" href="mailto:${EMAIL}" aria-haspopup="dialog" data-write-open>${EMAIL}</a>`), `${p.id}/${lang}`);
   }
 });
 

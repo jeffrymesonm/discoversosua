@@ -42,7 +42,7 @@
   </script>
   <link rel="preload" href="../../../assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../assets/css/styles.css?v=b5af666b92">
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=dc609b5cf7">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://discoversosua.com/es/activities/rancho-el-contento/#webpage","url":"https://discoversosua.com/es/activities/rancho-el-contento/","name":"Rancho El Contento: a caballo con recogida en Sosúa","description":"A caballo en Rancho El Contento desde Sosúa: qué ruta elegir según tu nivel, cuánto cuesta la recogida, el peso máximo y qué saber antes de escribirles.","inLanguage":"es","isPartOf":{"@type":"WebSite","@id":"https://discoversosua.com/es/#website","name":"Discover Sosúa","url":"https://discoversosua.com/es/"},"about":{"@type":["City","TouristDestination"],"@id":"https://discoversosua.com/#sosua","name":"Sosúa","sameAs":["https://en.wikipedia.org/wiki/Sos%C3%BAa","https://www.wikidata.org/wiki/Q1639488"]},"primaryImageOfPage":{"@type":"ImageObject","url":"https://discoversosua.com/assets/img/activities/horse-ranch.webp","width":1200,"height":900,"caption":"Una persona de espaldas sobre un caballo marrón cruza un río claro y poco profundo"},"dateModified":"2026-12-30","breadcrumb":{"@id":"https://discoversosua.com/es/activities/rancho-el-contento/#breadcrumb"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".page-hero__title",".page-hero__lead"]}},{"@type":"BreadcrumbList","@id":"https://discoversosua.com/es/activities/rancho-el-contento/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://discoversosua.com/es/"},{"@type":"ListItem","position":2,"name":"Actividades","item":"https://discoversosua.com/es/activities/"},{"@type":"ListItem","position":3,"name":"A caballo en Rancho El Contento","item":"https://discoversosua.com/es/activities/rancho-el-contento/"}]}]}</script>
 </head>
 <body>
@@ -283,11 +283,46 @@
           </ul>
         </nav>
         <p class="site-footer__sister">Nuestra guía de Cabarete: <a href="https://discovercabarete.com/es/" rel="noopener">Discover Cabarete</a></p>
-        <p class="site-footer__contact">Escríbenos: <a class="site-footer__email" href="mailto:discovercabaretesosua@gmail.com">discovercabaretesosua@gmail.com</a></p>
+        <p class="site-footer__contact">Escríbenos: <a class="site-footer__email" href="mailto:discovercabaretesosua@gmail.com" aria-haspopup="dialog" data-write-open>discovercabaretesosua@gmail.com</a></p>
         <p class="site-footer__legal">© <span data-year>2026</span> Discover Sosúa · Una guía de Sosúa, República Dominicana, para quien la visita.</p>
       </div>
     </div>
   </footer>
+
+  <dialog class="write" aria-labelledby="write-title" aria-describedby="write-text" data-write>
+    <div class="write__body">
+      <div class="write__head">
+        <h2 class="write__title display" id="write-title" tabindex="-1" autofocus data-write-title>Contáctanos</h2>
+        <button class="write__close" type="button" aria-label="Cerrar" data-write-close><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="write__text" id="write-text" data-write-text>Pregúntanos sobre Sosúa, avísanos de lo que haya cambiado o recomiéndanos un lugar. Respondemos por correo.</p>
+      <div>
+        <form class="contact" data-form="xjyrjqko" method="post" data-sending="Enviando tu mensaje…" data-invalid="No se envió. Revisa que tu correo esté completo e inténtalo de nuevo." data-busy="Están llegando demasiados mensajes ahora mismo. Espera un minuto e inténtalo de nuevo." data-failed="No se pudo enviar. Inténtalo de nuevo o escríbenos a discovercabaretesosua@gmail.com." data-contact-form>
+          <input type="hidden" name="subject" value="Mensaje desde Discover Sosúa (ES)">
+          <input type="hidden" name="_language" value="es">
+          <div class="contact__trap" aria-hidden="true"><label for="write-trap">Deja esto vacío</label><input id="write-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="contact__field">
+            <label class="contact__label" for="write-name">Tu nombre</label>
+            <input class="contact__input" id="write-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="contact__field">
+            <label class="contact__label" for="write-email">Tu correo</label>
+            <input class="contact__input" id="write-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="contact__field contact__field--wide">
+            <label class="contact__label" for="write-message">Mensaje</label>
+            <textarea class="contact__input contact__input--long" id="write-message" name="message" rows="4" required data-write-message></textarea>
+          </div>
+          <div class="contact__end">
+            <button class="btn btn--primary" type="submit" data-contact-send>Enviar mensaje</button>
+            <p class="contact__privacy">Usamos tus datos solo para responderte. El formulario se envía a través de Formspree. <a href="../../privacy/#data-we-receive">Política de privacidad</a></p>
+          </div>
+          <p class="contact__status" role="status" data-contact-status></p>
+        </form>
+        <p class="contact contact--done" tabindex="-1" data-contact-done hidden>¡Gracias! Tu mensaje se envió y te responderemos por correo.</p>
+      </div>
+    </div>
+  </dialog>
 
   <script src="../../../assets/js/fit-text.js?v=68af005f19"></script>
   <script src="../../../assets/js/words.js?v=61d566e81c"></script>
@@ -296,5 +331,7 @@
   <script src="../../../assets/js/reveal.js?v=f956ab79bd"></script>
   <script src="../../../assets/js/footer-year.js?v=d34a11d116"></script>
   <script src="../../../assets/js/analytics.js?v=c028d281ae"></script>
+  <script src="../../../assets/js/write.js?v=f93115f7fe"></script>
+  <script src="../../../assets/js/contact.js?v=3707744ae1"></script>
 </body>
 </html>

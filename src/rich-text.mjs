@@ -5,11 +5,13 @@
  * - [text](page:activities/jewish-museum) or [text](page:tips#sea), a page of the guide, optionally
  *   one of its anchors;
  * - [text](post:history), another post;
- * - [text](https://…), another site.
+ * - [text](https://…), another site;
+ * - [text](email), the guide's email address, which opens the popup to write to us (its text is the address).
  * Links between pages are written by id, so a renamed page or post breaks the build, not the link.
  */
 import { esc } from '../tools/lib/html.mjs';
 import { postPageId } from './data/blog/index.mjs';
+import { emailLink } from './email-link.mjs';
 import { relativeHref } from './site.mjs';
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
@@ -39,6 +41,7 @@ export function rich(text, from) {
   return esc(text)
     .replace(BOLD, '<strong>$1</strong>')
     .replace(LINK, (_, label, target) => {
+      if (target === 'email') return emailLink();
       const rel = target.startsWith('https://') ? ' rel="noopener"' : '';
       // The text is escaped already, "&" included, so only the quotes are left.
       return `<a href="${hrefOf(target, from).replace(/"/g, '&quot;')}"${rel}>${label}</a>`;

@@ -42,7 +42,7 @@
   </script>
   <link rel="preload" href="assets/fonts/shantell-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=b5af666b92">
+  <link rel="stylesheet" href="assets/css/styles.css?v=dc609b5cf7">
   <link rel="stylesheet" href="assets/css/preloader.css?v=a6df89f427">
   <link rel="stylesheet" href="assets/css/mask.css?v=ad9822f17a">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebPage","FAQPage"],"@id":"https://discoversosua.com/#webpage","url":"https://discoversosua.com/","name":"Discover Sosúa: beaches, food, live music and trips","description":"A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, where to eat, live music each week, excursions with prices and how to get around.","inLanguage":"en","isPartOf":{"@id":"https://discoversosua.com/#website"},"about":{"@id":"https://discoversosua.com/#sosua"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://discoversosua.com/assets/img/hero-poster.webp","width":1394,"height":784,"caption":"Playa Sosúa from the air: the turquoise bay, rows of umbrellas on the sand and the hotels of the town behind"},"dateModified":"2026-12-31","breadcrumb":{"@id":"https://discoversosua.com/#breadcrumb"},"speakable":{"@type":"SpeakableSpecification","cssSelector":["#hero-title",".hero__text"]},"mainEntity":[{"@type":"Question","name":"Where is Sosúa?","acceptedAnswer":{"@type":"Answer","text":"On the north coast of the Dominican Republic, in Puerto Plata province, 15 to 20 minutes from the Puerto Plata airport and about 15 minutes from Cabarete."}},{"@type":"Question","name":"What is Sosúa known for?","acceptedAnswer":{"@type":"Answer","text":"For its bay: calm, clear water where you can swim, snorkel and dive on reefs near the shore. The town also has an unusual history, since Jewish refugees from Europe settled here in the 1940s."}},{"@type":"Question","name":"Should I stay in Sosúa or Cabarete?","acceptedAnswer":{"@type":"Answer","text":"They are about 15 minutes apart, so you can visit both. Sosúa suits you if you want a calm bay for swimming, snorkeling and diving. Cabarete is built around kitesurfing and has the livelier beach bars."}}]},{"@type":"BreadcrumbList","@id":"https://discoversosua.com/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://discoversosua.com/"}]},{"@type":"Organization","@id":"https://discoversosua.com/#organization","name":"Discover Sosúa","url":"https://discoversosua.com/","email":"discovercabaretesosua@gmail.com","logo":{"@type":"ImageObject","url":"https://discoversosua.com/assets/img/logo.webp","width":400,"height":353}},{"@type":"WebSite","@id":"https://discoversosua.com/#website","name":"Discover Sosúa","url":"https://discoversosua.com/","inLanguage":"en","description":"A visitor’s guide to Sosúa, Dominican Republic: its beaches and reefs, where to eat, live music each week, excursions with prices and how to get around.","publisher":{"@id":"https://discoversosua.com/#organization"},"about":{"@id":"https://discoversosua.com/#sosua"}},{"@type":["City","TouristDestination"],"@id":"https://discoversosua.com/#sosua","name":"Sosúa","sameAs":["https://en.wikipedia.org/wiki/Sos%C3%BAa","https://www.wikidata.org/wiki/Q1639488"],"description":"A town in Puerto Plata province, on the north coast of the Dominican Republic, set on a sheltered bay with reefs for snorkeling and diving.","geo":{"@type":"GeoCoordinates","latitude":19.749444,"longitude":-70.517222},"address":{"@type":"PostalAddress","addressLocality":"Sosúa","addressRegion":"Puerto Plata","addressCountry":"DO"},"containedInPlace":{"@type":"AdministrativeArea","name":"Puerto Plata","containedInPlace":{"@type":"Country","name":"Dominican Republic","identifier":"DO"}},"includesAttraction":[{"@type":"TouristAttraction","name":"Playa Sosúa","description":"A crescent of golden sand about a kilometer long. The bay shelters it from the waves, so the water is calm and shallow, and bars, restaurants and shops line the back of the beach. Weekends and holidays are the busy days.","url":"https://discoversosua.com/activities/playa-sosua/"},{"@type":"TouristAttraction","name":"Playa Alicia","description":"The quieter beach, about five minutes on foot from the main one and at the bottom of a long staircase. It faces west, so people come for the sunset.","url":"https://discoversosua.com/activities/playa-alicia/"}]}]}</script>
@@ -743,11 +743,46 @@
           </ul>
         </nav>
         <p class="site-footer__sister">Our guide to Cabarete: <a href="https://discovercabarete.com/" rel="noopener">Discover Cabarete</a></p>
-        <p class="site-footer__contact">Email us: <a class="site-footer__email" href="mailto:discovercabaretesosua@gmail.com">discovercabaretesosua@gmail.com</a></p>
+        <p class="site-footer__contact">Email us: <a class="site-footer__email" href="mailto:discovercabaretesosua@gmail.com" aria-haspopup="dialog" data-write-open>discovercabaretesosua@gmail.com</a></p>
         <p class="site-footer__legal">© <span data-year>2026</span> Discover Sosúa · A visitor’s guide to Sosúa, Dominican Republic.</p>
       </div>
     </div>
   </footer>
+
+  <dialog class="write" aria-labelledby="write-title" aria-describedby="write-text" data-write>
+    <div class="write__body">
+      <div class="write__head">
+        <h2 class="write__title display" id="write-title" tabindex="-1" autofocus data-write-title>Get in touch</h2>
+        <button class="write__close" type="button" aria-label="Close" data-write-close><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="write__text" id="write-text" data-write-text>Ask us about Sosúa, tell us what has changed or recommend a place. We answer by email.</p>
+      <div>
+        <form class="contact" data-form="xjyrjqko" method="post" data-sending="Sending your message…" data-invalid="It was not sent. Check that your email address is complete and try again." data-busy="Too many messages are arriving right now. Wait a minute and try again." data-failed="It could not be sent. Try again or email us at discovercabaretesosua@gmail.com." data-contact-form>
+          <input type="hidden" name="subject" value="Mensaje desde Discover Sosúa (EN)">
+          <input type="hidden" name="_language" value="en">
+          <div class="contact__trap" aria-hidden="true"><label for="write-trap">Leave this empty</label><input id="write-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="contact__field">
+            <label class="contact__label" for="write-name">Your name</label>
+            <input class="contact__input" id="write-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="contact__field">
+            <label class="contact__label" for="write-email">Your email</label>
+            <input class="contact__input" id="write-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="contact__field contact__field--wide">
+            <label class="contact__label" for="write-message">Message</label>
+            <textarea class="contact__input contact__input--long" id="write-message" name="message" rows="4" required data-write-message></textarea>
+          </div>
+          <div class="contact__end">
+            <button class="btn btn--primary" type="submit" data-contact-send>Send message</button>
+            <p class="contact__privacy">We use your data only to answer you. The form is sent through Formspree. <a href="privacy/#data-we-receive">Privacy policy</a></p>
+          </div>
+          <p class="contact__status" role="status" data-contact-status></p>
+        </form>
+        <p class="contact contact--done" tabindex="-1" data-contact-done hidden>Thank you! Your message has been sent, and we will answer you by email.</p>
+      </div>
+    </div>
+  </dialog>
 
   <script src="assets/js/fit-text.js?v=68af005f19"></script>
   <script src="assets/js/words.js?v=61d566e81c"></script>
@@ -761,5 +796,7 @@
   <script src="assets/js/reveal.js?v=f956ab79bd"></script>
   <script src="assets/js/footer-year.js?v=d34a11d116"></script>
   <script src="assets/js/analytics.js?v=c028d281ae"></script>
+  <script src="assets/js/write.js?v=f93115f7fe"></script>
+  <script src="assets/js/contact.js?v=3707744ae1"></script>
 </body>
 </html>

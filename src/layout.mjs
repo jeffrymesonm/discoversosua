@@ -10,13 +10,15 @@ import { seoHeadTags, jsonLdScript, absoluteUrl } from '../tools/lib/seo.mjs';
 import { graph, webPageNode, breadcrumbNode } from '../tools/lib/schema.mjs';
 import { feedLink } from '../tools/lib/feed.mjs';
 import { imageSize } from '../tools/lib/image-size.mjs';
-import { BRAND, LOGO, EMAIL, SISTER, PAGES, LANGS, ORIGIN, ANALYTICS_ID, ADSENSE_CLIENT, ADSENSE_SCRIPT, relativeHref, rootPrefix } from './site.mjs';
+import { BRAND, LOGO, SISTER, PAGES, LANGS, ORIGIN, ANALYTICS_ID, ADSENSE_CLIENT, ADSENSE_SCRIPT, relativeHref, rootPrefix } from './site.mjs';
 import { ui } from './i18n/ui.mjs';
 import { t } from './text.mjs';
 import { media, shareImage } from './data/media.mjs';
+import { emailLink } from './email-link.mjs';
+import { writeDialog } from './components.mjs';
 
 /** Scripts every page loads, in order; a page's own scripts go before "menu". */
-const COMMON_SCRIPTS = { before: ['fit-text', 'words'], after: ['menu', 'scroll-effects', 'reveal', 'footer-year', 'analytics'] };
+const COMMON_SCRIPTS = { before: ['fit-text', 'words'], after: ['menu', 'scroll-effects', 'reveal', 'footer-year', 'analytics', 'write', 'contact'] };
 
 /**
  * Google AdSense: the account the site belongs to, and its tag, which shows the ads that the AdSense
@@ -171,7 +173,7 @@ function footer(pageId, lang) {
           </ul>
         </nav>
         <p class="site-footer__sister">${esc(ui('footer.sister', lang))} <a href="${attr(t(SISTER.url, lang))}" rel="noopener">${esc(SISTER.name)}</a></p>
-        <p class="site-footer__contact">${esc(ui('footer.email', lang))} <a class="site-footer__email" href="mailto:${attr(EMAIL)}">${esc(EMAIL)}</a></p>
+        <p class="site-footer__contact">${esc(ui('footer.email', lang))} ${emailLink({ className: 'site-footer__email' })}</p>
         <p class="site-footer__legal">© <span data-year>2026</span> ${esc(BRAND)} · ${esc(ui('footer.note', lang))}</p>
       </div>
     </div>
@@ -264,6 +266,8 @@ export function renderDocument({ pageId, lang, title, description, main, jsonLd,
   ${main}
 
   ${footer(pageId, lang)}
+
+  ${writeDialog(pageId, lang, main.includes('data-write-open data-excursion='))}
 
   ${scriptTags}
 </body>

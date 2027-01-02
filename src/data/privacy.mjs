@@ -3,7 +3,7 @@
  *
  * It says what the site does today, plus the advertising statements Google requires of a site with
  * AdSense. Change it, and `updated`, before the site starts doing something else with data: another
- * field in the booking form, more statistics than assets/js/analytics.js, another ad network, something
+ * field in one of the forms, more statistics than assets/js/analytics.js, another ad network, something
  * new kept in the browser (a test looks for the last one).
  */
 import { ANALYTICS_ID, BRAND, EMAIL, SISTER } from '../site.mjs';
@@ -36,8 +36,8 @@ export const PRIVACY = {
       heading: { en: 'In short', es: 'En corto' },
       body: [{
         list: [
-          { en: 'You do not need an account. Only the form to book an excursion asks for your name and email, so that we can answer you.',
-            es: 'No necesitas una cuenta. Solo el formulario de reservar una excursión te pide tu nombre y tu correo, para poder responderte.' },
+          { en: 'You do not need an account. Only the form to write to us and the one to book an excursion ask for your name and email, so that we can answer you.',
+            es: 'No necesitas una cuenta. Solo el formulario para escribirnos y el de reservar una excursión te piden tu nombre y tu correo, para poder responderte.' },
           { en: 'We count visits with Google Analytics, which uses cookies, only if you accept it.',
             es: 'Contamos las visitas con Google Analytics, que usa cookies, solo si lo aceptas.' },
           { en: 'The guide may show Google ads, which use cookies. You can turn off personalized ads.',
@@ -52,8 +52,8 @@ export const PRIVACY = {
       heading: { en: 'Who we are', es: 'Quiénes somos' },
       body: [{
         p: {
-          en: `${BRAND} is a visitor’s guide to ${TOWN}, Dominican Republic, made together with its sister guide, [${SISTER.name}](${SISTER.url.en}). In this policy, “we” means the [people who make both guides](page:about). If you have a question about your data, write to **${EMAIL}**.`,
-          es: `${BRAND} es una guía de ${TOWN}, República Dominicana, hecha junto con su guía hermana, [${SISTER.name}](${SISTER.url.es}). En esta política, «nosotros» somos [quienes hacemos las dos guías](page:about). Si tienes una pregunta sobre tus datos, escribe a **${EMAIL}**.`,
+          en: `${BRAND} is a visitor’s guide to ${TOWN}, Dominican Republic, made together with its sister guide, [${SISTER.name}](${SISTER.url.en}). In this policy, “we” means the [people who make both guides](page:about). If you have a question about your data, write to [${EMAIL}](email).`,
+          es: `${BRAND} es una guía de ${TOWN}, República Dominicana, hecha junto con su guía hermana, [${SISTER.name}](${SISTER.url.es}). En esta política, «nosotros» somos [quienes hacemos las dos guías](page:about). Si tienes una pregunta sobre tus datos, escribe a [${EMAIL}](email).`,
         },
       }],
     },
@@ -62,12 +62,12 @@ export const PRIVACY = {
       heading: { en: 'The data we receive', es: 'Los datos que nos llegan' },
       body: [
         { p: {
-          en: 'The guide has no accounts or comments, so reading it does not tell us who you are. Apart from the [visit statistics](page:privacy#visit-statistics), we only receive data from you if you write to us, by email, by WhatsApp or with the form to [book an excursion](page:excursions#book): your email address, your name if you give it, and what you tell us. If you ask for an excursion, that includes which one, the day and how many people; if you write by WhatsApp, your phone number. We use it only to help you with what you ask, and we do not sell it.',
-          es: 'La guía no tiene cuentas ni comentarios, así que leerla no nos dice quién eres. Aparte de las [estadísticas de visitas](page:privacy#visit-statistics), solo nos llegan datos tuyos si nos escribes, por correo, por WhatsApp o con el formulario de [reservar una excursión](page:excursions#book): tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. Si pides una excursión, eso incluye cuál, el día y cuántas personas; si escribes por WhatsApp, tu número de teléfono. Los usamos solo para ayudarte con lo que pides, y no los vendemos.',
+          en: 'The guide has no accounts or comments, so reading it does not tell us who you are. Apart from the [visit statistics](page:privacy#visit-statistics), we only receive data from you if you write to us, by email, by WhatsApp, with the form that opens when you press our email address or with the one to [book an excursion](page:excursions#book): your email address, your name if you give it, and what you tell us. If you ask for an excursion, that includes which one, the day and how many people; if you write by WhatsApp, your phone number. We use it only to help you with what you ask, and we do not sell it.',
+          es: 'La guía no tiene cuentas ni comentarios, así que leerla no nos dice quién eres. Aparte de las [estadísticas de visitas](page:privacy#visit-statistics), solo nos llegan datos tuyos si nos escribes, por correo, por WhatsApp, con el formulario que se abre al pulsar nuestro correo o con el de [reservar una excursión](page:excursions#book): tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. Si pides una excursión, eso incluye cuál, el día y cuántas personas; si escribes por WhatsApp, tu número de teléfono. Los usamos solo para ayudarte con lo que pides, y no los vendemos.',
         } },
         { p: {
-          en: 'That form works with Formspree, a service from another company that receives what you write, forwards it to our mailbox and keeps a copy under [its privacy policy](https://formspree.io/legal/privacy-policy/). Your browser sends nothing to Formspree until you press the button.',
-          es: 'Ese formulario funciona con Formspree, un servicio de otra empresa que recibe lo que escribes, lo reenvía a nuestro correo y guarda una copia según [su política de privacidad](https://formspree.io/legal/privacy-policy/) (en inglés). Tu navegador no envía nada a Formspree hasta que pulsas el botón.',
+          en: 'Both forms work with Formspree, a service from another company that receives what you write, forwards it to our mailbox and keeps a copy under [its privacy policy](https://formspree.io/legal/privacy-policy/). Your browser sends nothing to Formspree until you press the button.',
+          es: 'Los dos formularios funcionan con Formspree, un servicio de otra empresa que recibe lo que escribes, lo reenvía a nuestro correo y guarda una copia según [su política de privacidad](https://formspree.io/legal/privacy-policy/) (en inglés). Tu navegador no envía nada a Formspree hasta que pulsas el botón.',
         } },
         { p: {
           en: 'Our mailbox is a Gmail account, so Google stores those emails under [its own privacy policy](https://policies.google.com/privacy). WhatsApp messages go through WhatsApp, which has [its own too](https://www.whatsapp.com/legal/privacy-policy).',
@@ -174,8 +174,8 @@ export const PRIVACY = {
       heading: { en: 'Your rights', es: 'Tus derechos' },
       body: [{
         p: {
-          en: `You can ask us what data of yours we have, and ask us to correct it or delete it, by writing to ${EMAIL}. If you have never written to us, we have none that carries your name. Data protection laws give you these rights in many countries, such as Law 172-13 in the Dominican Republic and the GDPR in the European Union.`,
-          es: `Puedes preguntarnos qué datos tuyos tenemos, y pedirnos que los corrijamos o los borremos, escribiendo a ${EMAIL}. Si nunca nos has escrito, no tenemos ninguno que lleve tu nombre. Estos derechos los dan las leyes de protección de datos de muchos países, como la Ley 172-13 en la República Dominicana y el RGPD en la Unión Europea.`,
+          en: `You can ask us what data of yours we have, and ask us to correct it or delete it, by writing to [${EMAIL}](email). If you have never written to us, we have none that carries your name. Data protection laws give you these rights in many countries, such as Law 172-13 in the Dominican Republic and the GDPR in the European Union.`,
+          es: `Puedes preguntarnos qué datos tuyos tenemos, y pedirnos que los corrijamos o los borremos, escribiendo a [${EMAIL}](email). Si nunca nos has escrito, no tenemos ninguno que lleve tu nombre. Estos derechos los dan las leyes de protección de datos de muchos países, como la Ley 172-13 en la República Dominicana y el RGPD en la Unión Europea.`,
         },
       }],
     },
